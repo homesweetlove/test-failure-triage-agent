@@ -29,11 +29,15 @@ have something real to show:
   OpenAI-compatible backend (`--llm openai`, works with OpenAI or local Ollama)
   records the provider's `usage` values instead. **No real-LLM run has been
   performed yet.**
-* **Sentry destination.** If `SENTRY_DSN` is unset, `sentry-sdk` still creates
-  the spans, but a local capture transport records them to JSONL and **nothing
-  is sent to Sentry**. Those files and the HTML viewer are *local captures*,
-  **not Sentry Cloud traces or screenshots**. **No data has been sent to Sentry
-  Cloud yet** (no DSN was available while building this).
+* **Sentry destination.** When `SENTRY_DSN` is set, real `sentry-sdk 3.1.0`
+  spans are sent to Sentry Cloud (verified in project
+  `test-failure-triage-agent`, environment `demo-clean`: buggy trace
+  `179e5677c7fe43f6a188af9c1c8d3767`, fixed trace
+  `a84fba3b1a724e0bb5a70b57e84cf33a`). If `SENTRY_DSN` is unset, the SDK still
+  creates the spans, and a local capture transport records them to JSONL without
+  making network requests. The interactive HTML viewer at
+  [homesweetlove.github.io/test-failure-triage-agent](https://homesweetlove.github.io/test-failure-triage-agent/)
+  renders those local JSONL captures alongside the 7-run median benchmark.
 * **Inputs are synthetic.** `examples/sample_repo` is a tiny made-up project. The
   pytest log was produced by a real local pytest run, with only the source-frame
   path rewritten to a CI-style absolute path. `examples/cargo_failure.log` is a
@@ -98,7 +102,7 @@ python scripts/build_viewer.py           # regenerates demo/trace_viewer.html
 python -m pytest                         # test suite
 ```
 
-Open `demo/trace_viewer.html` in a browser to compare the two traces.
+Open `demo/trace_viewer.html` locally — or view the hosted version at https://homesweetlove.github.io/test-failure-triage-agent/ — to compare the two traces.
 
 ## Sending traces to Sentry (free Developer plan is enough)
 
@@ -112,6 +116,17 @@ With a DSN set, the capture transport forwards every envelope to Sentry's HTTP
 transport and still writes the local JSONL copy. In Sentry, open
 **Dashboards → AI Agents** (Overview / Models / Tools), the trace's **AI Spans**
 view, or **Conversations** (conversation ids `triage-buggy` / `triage-fixed`).
+
+## Live Sentry Cloud verification
+
+Two single-run mock-LLM traces were sent directly via `sentry-sdk 3.1.0` to Sentry Cloud (environment `demo-clean`, `Explore → Agents` and `Explore → Traces`):
+
+| Run | Conversation ID | Trace ID | LLM Calls | Tool Calls | Tool Errors | Tokens (mock est.) | Root Duration |
+|---|---|---|---:|---:|---:|---:|---:|
+| buggy | `triage-buggy-clean-01` | `179e5677c7fe43f6a188af9c1c8d3767` | 7 | 6 | 4 | 6.8K | 188.35 ms |
+| fixed | `triage-fixed-clean-01` | `a84fba3b1a724e0bb5a70b57e84cf33a` | 5 | 4 | 0 | 4.6K | 344.80 ms |
+
+*(Both live runs used the short task prompt `"Triage the failing test run."`, so their estimated token counts are slightly lower than the 7-run CLI benchmark's 6456 / 4247 input tokens.)*
 
 ## Real model (optional)
 

@@ -127,7 +127,7 @@ function render(view){
 
 (function(){
   const dest = DATA.buggy.result.sentry_destination;
-  document.getElementById('note').innerHTML = `<b>Data source:</b> ${esc(dest)}. This page is a local viewer of spans emitted by sentry-sdk; it is <b>not</b> a Sentry dashboard screenshot. ` +
+  document.getElementById('note').innerHTML = `<b>Data source:</b> ${esc(dest)} — local JSONL capture from the 7-run CLI benchmark (same sentry-sdk 3.1.0 schema verified live in Sentry Cloud <code>demo-clean</code>: buggy trace <code>179e5677c7fe43f6a188af9c1c8d3767</code>, fixed trace <code>a84fba3b1a724e0bb5a70b57e84cf33a</code>). ` +
     `Model backend: <b>${esc(DATA.buggy.result.llm_backend)}</b> (${esc(DATA.buggy.result.model)}). Token counts from the mock backend are estimates (characters/4), not real tokenizer or provider usage. ` +
     `Wall-clock time is dominated by pytest subprocesses: the fixed run executes pytest twice (agent check + independent verification), so it is slower end-to-end even though it makes fewer model/tool calls.`;
 })();
