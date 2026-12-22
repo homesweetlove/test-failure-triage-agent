@@ -99,16 +99,31 @@ def init_tracing(jsonl_path: Path | str | None = None, environment: str | None =
     """Initialise sentry-sdk once and return the capture transport."""
     global _transport
     dsn = os.environ.get("SENTRY_DSN", "").strip()
-    forward = HttpTransport({"dsn": dsn}) if dsn else None
-    _transport = CaptureTransport(Path(jsonl_path) if jsonl_path else None, forward=forward)
-    sentry_sdk.init(
-        dsn=dsn or _LOCAL_PLACEHOLDER_DSN,
-        transport=_transport,
-        traces_sample_rate=1.0,
-        environment=environment or os.environ.get("SENTRY_ENVIRONMENT", "demo"),
-    )
-    return _transport
+    out_path = Path(jsonl_path) if jsonl_path else None
+    if dsn:
+        holder: list[CaptureTransport] = []
 
+        class _ForwardingCaptureTransport(CaptureTransport):
+            def __init__(self, options: dict[str, Any]):
+                super().__init__(out_path, forward=HttpTransport(options))
+                holder.append(self)
+
+        sentry_sdk.init(
+            dsn=dsn,
+            transport=_ForwardingCaptureTransport,
+            traces_sample_rate=1.0,
+            environment=environment or os.environ.get("SENTRY_ENVIRONMENT", "demo"),
+        )
+        _transport = holder[0] if holder else CaptureTransport(out_path)
+    else:
+        _transport = CaptureTransport(out_path, forward=None)
+        sentry_sdk.init(
+            dsn=_LOCAL_PLACEHOLDER_DSN,
+            transport=_transport,
+            traces_sample_rate=1.0,
+            environment=environment or os.environ.get("SENTRY_ENVIRONMENT", "demo"),
+        )
+    return _transport
 
 def sentry_cloud_enabled() -> bool:
     return bool(os.environ.get("SENTRY_DSN", "").strip())
