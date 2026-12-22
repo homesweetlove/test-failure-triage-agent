@@ -1,0 +1,208 @@
+"""The agent loop, instrumented with Sentry AI Agent Tracing spans.
+
+Span tree (per Sentry manual instrumentation, Python SDK 3.x):
+
+    triage.run                          (segment / transaction)
+    └── invoke_agent TestFailureTriageAgent      op=gen_ai.invoke_agent
+        ├── chat <model>                         op=gen_ai.chat
+        ├── execute_tool <tool>                  op=gen_ai.execute_tool
+        ├── ...
+        └── verify_fix                  (plain span, deterministic verification)
+"""
+from __future__ import annotations
+
+import json
+import time
+import uuid
+from pathlib import Path
+from typing import Any
+
+import sentry_sdk
+import sentry_sdk.ai
+
+from .llm import LLMError, SYSTEM_PROMPT, parse_action
+from .tools import TOOL_DEFINITIONS, ToolError, Toolbox
+
+AGENT_NAME = "TestFailureTriageAgent"
+
+
+def _msg(role: str, text: str) -> dict[str, Any]:
+    return {"role": role, "parts": [{"type": "text", "content": text}]}
+
+
+class TriageAgent:
+    def __init__(self, llm, toolbox: Toolbox, max_steps: int = 12, conversation_id: str | None = None):
+        self.llm = llm
+        self.toolbox = toolbox
+        self.max_steps = max_steps
+        self.conversation_id = conversation_id or f"triage-{uuid.uuid4().hex[:12]}"
+
+    def run(self, task: str) -> dict[str, Any]:
+        sentry_sdk.ai.set_conversation_id(self.conversation_id)
+        messages: list[dict[str, str]] = [{"role": "user", "content": task}]
+        model = getattr(self.llm, "model", "unknown")
+        stats: dict[str, Any] = {
+            "llm_calls": 0, "tool_calls": 0, "tool_errors": 0, "retries": 0,
+            "input_tokens": 0, "output_tokens": 0, "llm_errors": 0,
+            "token_source": getattr(self.llm, "token_source", "unknown"),
+        }
+        last_failed_call: tuple[str, str] | None = None
+        final: dict[str, Any] | None = None
+        steps = 0
+        t0 = time.perf_counter()
+
+        with sentry_sdk.start_span(name="triage.run", attributes={"sentry.op": "agent.run", "triage.scenario": self.toolbox.scenario}) as root:
+            with sentry_sdk.start_span(
+                name=f"invoke_agent {AGENT_NAME}",
+                attributes={
+                    "sentry.op": "gen_ai.invoke_agent",
+                    "gen_ai.operation.name": "invoke_agent",
+                    "gen_ai.agent.name": AGENT_NAME,
+                    "gen_ai.system_instructions": SYSTEM_PROMPT,
+                    "gen_ai.tool.definitions": json.dumps(TOOL_DEFINITIONS),
+                    "gen_ai.input.messages": json.dumps([_msg("user", task)]),
+                    "triage.scenario": self.toolbox.scenario,
+                    "triage.llm_backend": getattr(self.llm, "provider", "unknown"),
+                },
+            ) as agent_span:
+                while steps < self.max_steps:
+                    steps += 1
+                    try:
+                        action_text = self._chat(messages, model, stats)
+                        action = parse_action(action_text)
+                    except LLMError as exc:
+                        stats["llm_errors"] += 1
+                        final = {"category": "llm_error", "root_cause": str(exc), "confidence": "low", "patch": None}
+                        break
+                    messages.append({"role": "assistant", "content": action_text})
+                    if "final" in action:
+                        final = action["final"]
+                        break
+                    name = str(action.get("tool"))
+                    args = action.get("arguments") or {}
+                    result, ok = self._tool(name, args, last_failed_call, stats)
+                    if not ok and last_failed_call == (name, json.dumps(args, sort_keys=True)):
+                        stats["retries"] += 1
+                    last_failed_call = None if ok else (name, json.dumps(args, sort_keys=True))
+                    messages.append({"role": "tool", "content": json.dumps({"tool": name, "ok": ok, **result})})
+                else:
+                    final = {"category": "max_steps_exceeded", "root_cause": f"no final answer within {self.max_steps} steps", "confidence": "low", "patch": None}
+
+                verification = self._verify(final or {})
+                agent_span.set_attribute("gen_ai.output.messages", json.dumps([_msg("assistant", json.dumps(final))]))
+                agent_span.set_attribute("gen_ai.usage.input_tokens", stats["input_tokens"])
+                agent_span.set_attribute("gen_ai.usage.output_tokens", stats["output_tokens"])
+                agent_span.set_attribute("triage.tool_calls", stats["tool_calls"])
+                agent_span.set_attribute("triage.tool_errors", stats["tool_errors"])
+                agent_span.set_attribute("triage.retries", stats["retries"])
+                agent_span.set_attribute("triage.token_source", stats["token_source"])
+                agent_span.set_attribute("triage.verified", bool(verification.get("passed")))
+            root.set_attribute("triage.verified", bool(verification.get("passed")))
+            trace_id = root.trace_id
+
+        wall_ms = round((time.perf_counter() - t0) * 1000, 3)
+        return {
+            "scenario": self.toolbox.scenario,
+            "llm_backend": getattr(self.llm, "provider", "unknown"),
+            "model": model,
+            "conversation_id": self.conversation_id,
+            "trace_id": trace_id,
+            "steps": steps,
+            "diagnosis": final,
+            "verification": verification,
+            "stats": stats,
+            "wall_ms": wall_ms,
+        }
+
+    # ------------------------------------------------------------------
+    def _chat(self, messages, model, stats) -> str:
+        with sentry_sdk.start_span(
+            name=f"chat {model}",
+            attributes={
+                "sentry.op": "gen_ai.chat",
+                "gen_ai.operation.name": "chat",
+                "gen_ai.request.model": model,
+                "gen_ai.provider.name": getattr(self.llm, "provider", "unknown"),
+                "gen_ai.agent.name": AGENT_NAME,
+                "gen_ai.input.messages": json.dumps([
+                    _msg("tool" if m["role"] == "tool" else m["role"], m["content"]) for m in messages
+                ]),
+            },
+        ) as span:
+            stats["llm_calls"] += 1
+            try:
+                resp = self.llm.complete(messages)
+            except Exception as exc:
+                span.status = "error"
+                span.set_attribute("error.type", type(exc).__name__)
+                raise
+            span.set_attribute("gen_ai.response.model", resp.model)
+            if resp.response_id:
+                span.set_attribute("gen_ai.response.id", resp.response_id)
+            if resp.finish_reason:
+                span.set_attribute("gen_ai.response.finish_reasons", json.dumps([resp.finish_reason]))
+            span.set_attribute("gen_ai.output.messages", json.dumps([_msg("assistant", resp.text)]))
+            span.set_attribute("gen_ai.usage.input_tokens", resp.input_tokens)
+            span.set_attribute("gen_ai.usage.output_tokens", resp.output_tokens)
+            span.set_attribute("triage.token_source", resp.token_source)
+            stats["input_tokens"] += resp.input_tokens
+            stats["output_tokens"] += resp.output_tokens
+            stats["token_source"] = resp.token_source
+            return resp.text
+
+    def _tool(self, name, args, last_failed_call, stats):
+        stats["tool_calls"] += 1
+        key = (name, json.dumps(args, sort_keys=True))
+        with sentry_sdk.start_span(
+            name=f"execute_tool {name}",
+            attributes={
+                "sentry.op": "gen_ai.execute_tool",
+                "gen_ai.operation.name": "execute_tool",
+                "gen_ai.agent.name": AGENT_NAME,
+                "gen_ai.tool.name": name,
+                "gen_ai.tool.call.arguments": json.dumps(_redact_args(args)),
+                "triage.retry_of_failed_call": last_failed_call == key,
+            },
+        ) as span:
+            try:
+                result = self.toolbox.call(name, args)
+            except ToolError as exc:
+                stats["tool_errors"] += 1
+                span.status = "error"
+                span.set_attribute("error.type", exc.error_type)
+                span.set_attribute("sentry.status.message", str(exc))
+                return {"error": str(exc), "error_type": exc.error_type}, False
+            span.set_attribute("gen_ai.tool.call.result", json.dumps(_summarize(name, result))[:4000])
+            return {"result": result}, True
+
+    def _verify(self, final: dict[str, Any]) -> dict[str, Any]:
+        """Deterministic post-check, independent of the model's own claims."""
+        patch = final.get("patch") if isinstance(final, dict) else None
+        with sentry_sdk.start_span(name="verify_fix", attributes={"sentry.op": "triage.verify", "triage.patch_proposed": bool(patch)}) as span:
+            if not patch:
+                baseline = self.toolbox.run_tests(None)
+                out = {"passed": False, "patch_proposed": False, "baseline_suite_passes": baseline["passed"], "reason": "agent proposed no patch"}
+            else:
+                res = self.toolbox.run_tests(patch)
+                out = {"passed": bool(res["passed"] and res.get("applied")), "patch_proposed": True, **res}
+            span.set_attribute("triage.verified", out["passed"])
+            if not out["passed"]:
+                span.set_attribute("triage.verify_reason", str(out.get("reason") or out.get("summary")))
+            return out
+
+
+def _redact_args(args: dict[str, Any]) -> dict[str, Any]:
+    """Keep tool args small on spans (a full log would bloat every span)."""
+    out = dict(args)
+    if isinstance(out.get("log"), str) and len(out["log"]) > 200:
+        out["log"] = out["log"][:200] + f"... <{len(out['log'])} chars total>"
+    return out
+
+
+def _summarize(name: str, result: dict[str, Any]) -> dict[str, Any]:
+    r = dict(result)
+    if "log" in r:
+        r["log"] = f"<{len(r['log'])} chars>"
+    if "raw_lines" in r:
+        r.pop("raw_lines")
+    return r
