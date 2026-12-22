@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/sentry-agent-tracing-challenge/examples/sample_repo
+configfile: pytest.ini
+collected 2 items
+
+tests/test_calc.py F.                                                    [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_add ___________________________________
+
+    def test_add():
+>       assert add(2, 3) == 5
+               ^^^^^^^^^
+
+tests/test_calc.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = 2, b = 3
+
+    def add(a, b):
+>       return a + b[0]  # BUG: b is an int, not a sequence; should be a + b
+                   ^^^^
+E       TypeError: 'int' object is not subscriptable
+
+/home/runner/work/sample_repo/sample_repo/src/calc.py:5: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_calc.py::test_add - TypeError: 'int' object is not subscrip...
+========================= 1 failed, 1 passed in 0.02s ==========================
