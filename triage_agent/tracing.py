@@ -1,0 +1,118 @@
+"""Sentry AI Agent Tracing setup and a local span-capture transport.
+
+* If ``SENTRY_DSN`` is set, spans are sent to that Sentry project by the normal
+  HTTP transport (and ALSO copied to a local JSONL file for inspection).
+* If ``SENTRY_DSN`` is unset, the SDK still runs for real, but its transport is
+  replaced by :class:`CaptureTransport`, which only records envelopes locally.
+  Nothing leaves the machine in that mode, and a local file is NOT a Sentry
+  Cloud trace.
+
+The captured records are the exact span payloads produced by ``sentry-sdk``
+(streamed span envelope items, SDK 3.x format).
+"""
+from __future__ import annotations
+
+import json
+import os
+import threading
+from pathlib import Path
+from typing import Any
+
+import sentry_sdk
+from sentry_sdk.transport import HttpTransport, Transport
+
+# Placeholder DSN used ONLY when SENTRY_DSN is unset. It is never contacted:
+# the capture transport does not perform network I/O.
+_LOCAL_PLACEHOLDER_DSN = "https://local@localhost.invalid/0"
+
+
+def _attr_value(v: Any) -> Any:
+    if isinstance(v, dict) and "value" in v:
+        return v["value"]
+    return v
+
+
+class CaptureTransport(Transport):
+    """Records every envelope item locally; optionally forwards to Sentry."""
+
+    def __init__(self, jsonl_path: Path | None, forward: Transport | None = None):
+        super().__init__()
+        self.jsonl_path = Path(jsonl_path) if jsonl_path else None
+        self.forward = forward
+        self.spans: list[dict[str, Any]] = []
+        self.events: list[dict[str, Any]] = []
+        self._lock = threading.Lock()
+        if self.jsonl_path:
+            self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+            self.jsonl_path.write_text("")
+
+    def capture_envelope(self, envelope) -> None:
+        records = []
+        for item in envelope.items:
+            payload = item.payload.json
+            if item.type == "span" and isinstance(payload, dict):
+                for raw in payload.get("items", []):
+                    records.append(self._span_record(raw))
+            elif item.type in ("transaction", "event") and isinstance(payload, dict):
+                with self._lock:
+                    self.events.append({"type": item.type, "event_id": payload.get("event_id")})
+        records = [r for r in records if r]
+        with self._lock:
+            self.spans.extend(records)
+            if self.jsonl_path and records:
+                with self.jsonl_path.open("a") as fh:
+                    for r in records:
+                        fh.write(json.dumps(r, default=str) + "\n")
+        if self.forward is not None:
+            self.forward.capture_envelope(envelope)
+
+    @staticmethod
+    def _span_record(raw: dict[str, Any]) -> dict[str, Any] | None:
+        if not isinstance(raw, dict):
+            return None
+        attrs = {k: _attr_value(v) for k, v in (raw.get("attributes") or {}).items()}
+        start = raw.get("start_timestamp")
+        end = raw.get("end_timestamp")
+        return {
+            "trace_id": raw.get("trace_id"),
+            "span_id": raw.get("span_id"),
+            "parent_span_id": raw.get("parent_span_id"),
+            "name": raw.get("name"),
+            "op": attrs.get("sentry.op"),
+            "status": raw.get("status"),
+            "is_segment": raw.get("is_segment", False),
+            "start_timestamp": start,
+            "end_timestamp": end,
+            "duration_ms": round((end - start) * 1000, 3) if start is not None and end is not None else None,
+            "attributes": attrs,
+        }
+
+    def flush(self, timeout, callback=None) -> None:
+        if self.forward is not None:
+            self.forward.flush(timeout, callback)
+
+
+_transport: CaptureTransport | None = None
+
+
+def init_tracing(jsonl_path: Path | str | None = None, environment: str | None = None) -> CaptureTransport:
+    """Initialise sentry-sdk once and return the capture transport."""
+    global _transport
+    dsn = os.environ.get("SENTRY_DSN", "").strip()
+    forward = HttpTransport({"dsn": dsn}) if dsn else None
+    _transport = CaptureTransport(Path(jsonl_path) if jsonl_path else None, forward=forward)
+    sentry_sdk.init(
+        dsn=dsn or _LOCAL_PLACEHOLDER_DSN,
+        transport=_transport,
+        traces_sample_rate=1.0,
+        environment=environment or os.environ.get("SENTRY_ENVIRONMENT", "demo"),
+    )
+    return _transport
+
+
+def sentry_cloud_enabled() -> bool:
+    return bool(os.environ.get("SENTRY_DSN", "").strip())
+
+
+def flush() -> None:
+    sentry_sdk.flush(timeout=10)

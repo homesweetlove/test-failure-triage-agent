@@ -1,0 +1,93 @@
+"""Command-line interface.
+
+Examples:
+    python -m triage_agent --demo                      # both scenarios, mock model, local spans
+    python -m triage_agent --scenario buggy --mock-llm
+    python -m triage_agent --scenario fixed --llm openai   # needs OPENAI_API_KEY (or Ollama)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from collections import Counter
+from pathlib import Path
+
+from . import tracing
+from .agent import TriageAgent
+from .llm import MockLLM, OpenAICompatLLM
+from .tools import Toolbox
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_REPO = ROOT / "examples" / "sample_repo"
+DEFAULT_LOG = ROOT / "examples" / "pytest_failure.log"
+TASK = "Triage the failing test run in the log at {log}. Find the root cause, propose a minimal fix, and verify it."
+
+
+def summarize_spans(spans: list[dict], trace_id: str | None) -> dict:
+    mine = [s for s in spans if trace_id is None or s.get("trace_id") == trace_id]
+    ops = Counter(s.get("op") or "(none)" for s in mine)
+    tool_spans = [s for s in mine if s.get("op") == "gen_ai.execute_tool"]
+    return {
+        "spans_total": len(mine),
+        "spans_by_op": dict(sorted(ops.items())),
+        "tool_spans": len(tool_spans),
+        "tool_error_spans": sum(1 for s in tool_spans if s.get("status") != "ok"),
+        "retry_tool_spans": sum(1 for s in tool_spans if s.get("attributes", {}).get("triage.retry_of_failed_call")),
+        "chat_spans": ops.get("gen_ai.chat", 0),
+    }
+
+
+def run_one(scenario: str, llm, repo: Path, log: Path, out_dir: Path, label: str) -> dict:
+    jsonl = out_dir / f"spans_{label}.jsonl"
+    cap = tracing.init_tracing(jsonl)
+    agent = TriageAgent(llm, Toolbox(repo, log, scenario), conversation_id=f"triage-{label}")
+    result = agent.run(TASK.format(log=log.name))
+    tracing.flush()
+    result["span_summary"] = summarize_spans(cap.spans, result["trace_id"])
+    result["spans_file"] = str(jsonl.relative_to(ROOT)) if jsonl.is_relative_to(ROOT) else str(jsonl)
+    result["sentry_destination"] = "sentry_cloud (SENTRY_DSN set)" if tracing.sentry_cloud_enabled() else "local_capture_only (SENTRY_DSN unset; nothing sent to Sentry)"
+    (out_dir / f"result_{label}.json").write_text(json.dumps(result, indent=2, default=str))
+    return result
+
+
+def make_llm(kind: str):
+    if kind == "mock":
+        return MockLLM()
+    return OpenAICompatLLM()
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="triage_agent", description="Trace test-failure triage with Sentry AI Agent Tracing.")
+    ap.add_argument("--scenario", choices=["buggy", "fixed"], default="fixed")
+    ap.add_argument("--demo", action="store_true", help="run buggy and fixed back to back and write a comparison")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--mock-llm", dest="llm", action="store_const", const="mock", help="deterministic offline model stand-in (default)")
+    g.add_argument("--llm", dest="llm", choices=["mock", "openai"], help="'openai' = any OpenAI-compatible endpoint")
+    ap.set_defaults(llm="mock")
+    ap.add_argument("--repo", type=Path, default=DEFAULT_REPO)
+    ap.add_argument("--log", type=Path, default=DEFAULT_LOG)
+    ap.add_argument("--out", type=Path, default=ROOT / "artifacts")
+    a = ap.parse_args(argv)
+    a.out.mkdir(parents=True, exist_ok=True)
+
+    scenarios = ["buggy", "fixed"] if a.demo else [a.scenario]
+    results = {}
+    for sc in scenarios:
+        label = sc if a.llm == "mock" else f"{sc}_{a.llm}"
+        results[sc] = run_one(sc, make_llm(a.llm), a.repo, a.log, a.out, label)
+        r = results[sc]
+        print(f"[{label}] verified={r['verification']['passed']} llm_calls={r['stats']['llm_calls']} "
+              f"tool_calls={r['stats']['tool_calls']} tool_errors={r['stats']['tool_errors']} retries={r['stats']['retries']} "
+              f"tokens_in={r['stats']['input_tokens']} tokens_out={r['stats']['output_tokens']} ({r['stats']['token_source']}) "
+              f"wall_ms={r['wall_ms']} spans={r['span_summary']['spans_total']}")
+        print(f"    destination: {r['sentry_destination']}")
+    if a.demo:
+        comp = {"llm_backend": a.llm, "scenarios": results}
+        (a.out / f"comparison{'' if a.llm == 'mock' else '_' + a.llm}.json").write_text(json.dumps(comp, indent=2, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
