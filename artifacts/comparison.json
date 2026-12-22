@@ -1,0 +1,117 @@
+{
+  "llm_backend": "mock",
+  "scenarios": {
+    "buggy": {
+      "scenario": "buggy",
+      "llm_backend": "mock",
+      "model": "mock-triage-rules-v1",
+      "conversation_id": "triage-buggy",
+      "trace_id": "aadfe33334684d40bdf6572f797f2311",
+      "steps": 7,
+      "diagnosis": {
+        "category": "unresolved_source_lookup",
+        "root_cause": "tests/test_calc.py::test_add failed with TypeError: 'int' object is not subscriptable. Source file '/home/runner/work/sample_repo/sample_repo/src/calc.py' could not be read, so the cause is unconfirmed.",
+        "file": "/home/runner/work/sample_repo/sample_repo/src/calc.py",
+        "line": 5,
+        "suggested_fix": "Inspect the failing frame manually; the agent could not open the source file.",
+        "patch": null,
+        "confidence": "low"
+      },
+      "verification": {
+        "passed": false,
+        "patch_proposed": false,
+        "baseline_suite_passes": false,
+        "reason": "agent proposed no patch"
+      },
+      "stats": {
+        "llm_calls": 7,
+        "tool_calls": 6,
+        "tool_errors": 4,
+        "retries": 3,
+        "input_tokens": 6456,
+        "output_tokens": 553,
+        "llm_errors": 0,
+        "token_source": "mock_estimate_chars_div_4"
+      },
+      "wall_ms": 181.43,
+      "span_summary": {
+        "spans_total": 21,
+        "spans_by_op": {
+          "agent.run": 1,
+          "gen_ai.chat": 7,
+          "gen_ai.execute_tool": 6,
+          "gen_ai.invoke_agent": 1,
+          "subprocess": 1,
+          "subprocess.communicate": 1,
+          "subprocess.wait": 3,
+          "triage.verify": 1
+        },
+        "tool_spans": 6,
+        "tool_error_spans": 4,
+        "retry_tool_spans": 3,
+        "chat_spans": 7
+      },
+      "spans_file": "artifacts/spans_buggy.jsonl",
+      "sentry_destination": "local_capture_only (SENTRY_DSN unset; nothing sent to Sentry)"
+    },
+    "fixed": {
+      "scenario": "fixed",
+      "llm_backend": "mock",
+      "model": "mock-triage-rules-v1",
+      "conversation_id": "triage-fixed",
+      "trace_id": "aadfe33334684d40bdf6572f797f2311",
+      "steps": 5,
+      "diagnosis": {
+        "category": "invalid_subscript_on_scalar",
+        "root_cause": "tests/test_calc.py::test_add failed with TypeError: 'int' object is not subscriptable. Line 5 of src/calc.py is `return a + b[0]  # BUG: b is an int, not a sequence; should be a + b`.",
+        "file": "src/calc.py",
+        "line": 5,
+        "suggested_fix": "Replace `return a + b[0]  # BUG: b is an int, not a sequence; should be a + b` with `return a + b`",
+        "patch": {
+          "path": "src/calc.py",
+          "old": "return a + b[0]  # BUG: b is an int, not a sequence; should be a + b",
+          "new": "return a + b"
+        },
+        "verified": true,
+        "confidence": "high"
+      },
+      "verification": {
+        "passed": true,
+        "patch_proposed": true,
+        "applied": true,
+        "summary": "2 passed in 0.01s",
+        "exit_code": 0
+      },
+      "stats": {
+        "llm_calls": 5,
+        "tool_calls": 4,
+        "tool_errors": 0,
+        "retries": 0,
+        "input_tokens": 4247,
+        "output_tokens": 543,
+        "llm_errors": 0,
+        "token_source": "mock_estimate_chars_div_4"
+      },
+      "wall_ms": 343.241,
+      "span_summary": {
+        "spans_total": 22,
+        "spans_by_op": {
+          "agent.run": 1,
+          "gen_ai.chat": 5,
+          "gen_ai.execute_tool": 4,
+          "gen_ai.invoke_agent": 1,
+          "subprocess": 2,
+          "subprocess.communicate": 2,
+          "subprocess.wait": 6,
+          "triage.verify": 1
+        },
+        "tool_spans": 4,
+        "tool_error_spans": 0,
+        "retry_tool_spans": 0,
+        "chat_spans": 5
+      },
+      "spans_file": "artifacts/spans_fixed.jsonl",
+      "sentry_destination": "local_capture_only (SENTRY_DSN unset; nothing sent to Sentry)"
+    }
+  }
+}
