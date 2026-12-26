@@ -1,5 +1,7 @@
 # TestFailureTriageAgent — debugging an agent defect with Sentry AI Agent Tracing
 
+[Compare the failed and corrected runs in the trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/) · Synthetic logs and a deterministic mock model. No account or API key required.
+
 A small Python agent that triages a failing **pytest** (or **cargo test**) run:
 it reads the failure log, finds the failing source frame, reads that source,
 proposes a minimal one-line fix, and then **verifies the fix by actually running
