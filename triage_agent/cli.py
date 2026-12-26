@@ -70,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--log", type=Path, default=DEFAULT_LOG)
     ap.add_argument("--out", type=Path, default=ROOT / "artifacts")
     a = ap.parse_args(argv)
+    if not a.repo.is_dir() or not a.log.is_file():
+        ap.error("provide an existing --repo directory and --log file")
+    if a.demo and (a.repo.resolve() != DEFAULT_REPO.resolve() or a.log.resolve() != DEFAULT_LOG.resolve()):
+        ap.error("--demo is reserved for the bundled example")
     a.out.mkdir(parents=True, exist_ok=True)
 
     scenarios = ["buggy", "fixed"] if a.demo else [a.scenario]
@@ -86,7 +90,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.demo:
         comp = {"llm_backend": a.llm, "scenarios": results}
         (a.out / f"comparison{'' if a.llm == 'mock' else '_' + a.llm}.json").write_text(json.dumps(comp, indent=2, default=str))
-    return 0
+        return int(results["buggy"]["verification"]["passed"] or not results["fixed"]["verification"]["passed"])
+    return 0 if r["verification"]["passed"] else 1
 
 
 if __name__ == "__main__":

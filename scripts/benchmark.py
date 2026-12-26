@@ -21,7 +21,11 @@ def one_run(scenario: str, llm: str) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         cmd = [sys.executable, "-m", "triage_agent", "--scenario", scenario, "--llm", llm, "--out", tmp]
         env = dict(os.environ, SENTRY_AGENT_HINTS="0")
-        subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, env=env)
+        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, env=env)
+        if proc.returncode not in (0, 1):
+            proc.check_returncode()
+        if proc.returncode == 1 and not list(Path(tmp).glob("result_*.json")):
+            proc.check_returncode()
         label = scenario if llm == "mock" else f"{scenario}_{llm}"
         res = json.loads((Path(tmp) / f"result_{label}.json").read_text())
         spans = [json.loads(l) for l in (Path(tmp) / f"spans_{label}.jsonl").read_text().splitlines()]

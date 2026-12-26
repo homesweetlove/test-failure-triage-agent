@@ -28,8 +28,8 @@ SYSTEM_PROMPT = (
     '{"final": {"category": "...", "root_cause": "...", "file": "...", "line": 0, '
     '"suggested_fix": "...", "patch": {"path": "...", "old": "...", "new": "..."} or null, '
     '"confidence": "low|medium|high"}}. '
-    "Tools: read_failure_log {}, parse_failure_log {log}, read_source {path}, run_tests {patch?}. "
-    "If read_source returns an error, retry the same call at most 3 times, then finish with a low-confidence "
+    "Tools: read_failure_log {}, parse_failure_log {log}, read_source {path, line}, run_tests {patch?}. "
+    "If read_source returns an error, do not repeat the same call. Finish with a low-confidence "
     "diagnosis based on the log alone and patch=null. Always verify a patch with run_tests before finishing."
 )
 
@@ -70,6 +70,12 @@ def parse_action(text: str) -> dict[str, Any]:
         raise LLMError(f"model did not return valid JSON action: {exc}") from exc
     if not isinstance(obj, dict) or not ("tool" in obj or "final" in obj):
         raise LLMError("model action must contain 'tool' or 'final'")
+    if ("tool" in obj) == ("final" in obj):
+        raise LLMError("expected exactly one action")
+    if "final" in obj and not isinstance(obj["final"], dict):
+        raise LLMError("expected a final object")
+    if "tool" in obj and (not isinstance(obj["tool"], str) or not isinstance(obj.get("arguments", {}), dict)):
+        raise LLMError("invalid tool or arguments")
     return obj
 
 
@@ -107,6 +113,9 @@ class MockLLM:
 
     def _decide(self, messages: list[dict[str, str]]) -> dict[str, Any]:
         results = self._tool_results(messages)
+        if results and not results[-1].get("ok") and results[-1]["tool"] != "read_source":
+            return {"final": {"category": "tool_error", "root_cause": results[-1].get("error"),
+                              "patch": None, "confidence": "low"}}
         names = [r["tool"] for r in results]
         if "read_failure_log" not in names:
             return {"tool": "read_failure_log", "arguments": {}}
@@ -115,14 +124,18 @@ class MockLLM:
             return {"tool": "parse_failure_log", "arguments": {"log": log}}
         parsed = next(r for r in results if r["tool"] == "parse_failure_log")["result"]
         target = parsed.get("target")
+        if len(parsed.get("failed_tests", [])) > 1:
+            return {"final": {"category": "multiple_failures", "root_cause": "Isolate one failing test first.",
+                              "patch": None, "confidence": "low"}}
         reads = [r for r in results if r["tool"] == "read_source"]
         good_read = next((r for r in reads if r.get("ok")), None)
         if target and good_read is None and len(reads) < self.max_source_attempts:
-            return {"tool": "read_source", "arguments": {"path": target["path"]}}
+            return {"tool": "read_source", "arguments": {"path": target["path"], "line": target["line"]}}
         runs = [r for r in results if r["tool"] == "run_tests"]
         if good_read is not None and not runs:
             patch = self._propose_patch(parsed, good_read["result"])
-            return {"tool": "run_tests", "arguments": {"patch": patch}}
+            if patch is not None and parsed["kind"] == "pytest":
+                return {"tool": "run_tests", "arguments": {"patch": patch}}
         return {"final": self._final(parsed, good_read, runs)}
 
     @staticmethod
@@ -130,7 +143,10 @@ class MockLLM:
         target = parsed.get("target") or {}
         lines = src.get("raw_lines") or []
         ln = target.get("line")
-        if not ln or ln > len(lines):
+        if not ln:
+            return None
+        ln -= src.get("start_line", 1) - 1
+        if not 1 <= ln <= len(lines):
             return None
         old = lines[ln - 1]
         err = " ".join(e.get("message", "") for e in parsed.get("errors", []))
@@ -138,7 +154,7 @@ class MockLLM:
         if "not subscriptable" in err and m:
             new = old.replace(m.group(0), m.group(1), 1)
         else:
-            new = old
+            return None
         new = re.sub(r"\s+# BUG:.*$", "", new)
         if new == old:
             return None
@@ -165,8 +181,10 @@ class MockLLM:
         line_txt = ""
         ln = target.get("line")
         raw = good_read["result"].get("raw_lines") or []
-        if ln and ln <= len(raw):
-            line_txt = raw[ln - 1].strip()
+        if ln:
+            index = ln - good_read["result"].get("start_line", 1)
+            if 0 <= index < len(raw):
+                line_txt = raw[index].strip()
         return {
             "category": "invalid_subscript_on_scalar" if "not subscriptable" in emsg else f"{etype}",
             "root_cause": f"{tests} failed with {etype}: {emsg}. Line {ln} of {good_read['result']['resolved_path']} is `{line_txt}`.",

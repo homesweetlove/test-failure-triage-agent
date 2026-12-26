@@ -22,7 +22,36 @@ have something real to show:
   (longest existing suffix, confined to the repo root). The source is read on the
   first try, a fix is proposed, and verification passes.
 
-## Honesty notes (please read)
+## Using v0.2
+
+Run only on **trusted code and trusted model output** in an isolated, disposable environment.
+pytest executes repository code and proposed changes with the current user's permissions.
+A temporary copy protects the original files from normal patch writes, but it is not a sandbox.
+Keep credentials out of the environment. Never run this on an unreviewed pull request with secrets.
+
+```bash
+python -m triage_agent --repo ./my-project --log ./pytest.log --out ./local-results
+```
+
+Install the target project's dependencies first. Use a complete pytest log with a
+`FAILED path::test_name` summary. The default mock only recognizes the sample scalar
+indexing error. With a proposed patch, verification requires the same test ID to fail
+in a fresh baseline, pass explicitly after patching, and the patched suite to exit 0.
+Multiple reported failures are not auto-verified. Skips, missing tests and timeouts
+do not establish a fix. Results are written to `result_fixed.json` by default.
+
+Single runs return 0 for a verified change and 1 for an unverified outcome.
+`--demo` expects an unverified buggy run and a verified fixed run. Use it from a source checkout.
+The fixed loop stops consecutive identical failed calls. The buggy example retains its retry loop.
+
+The agent records message lengths and selected tool metadata in its manual spans.
+Diagnosis JSON can contain source and logs. Keep outputs private and inspect them before sharing.
+An external model receives prompts, logs and selected source. Setting SENTRY_DSN enables
+trace forwarding. The public [viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
+and checked-in artifacts are historical v0.1 captures with synthetic data and full messages.
+The measurements below predate the new verification checks. Re-run locally for current results.
+
+## Original demo and measurement notes
 
 * **Model backend.** The default `--mock-llm` backend is a deterministic,
   rule-based *stand-in* for a model, not an LLM. Its token counts are an
@@ -44,7 +73,7 @@ have something real to show:
   pytest log was produced by a real local pytest run, with only the source-frame
   path rewritten to a CI-style absolute path. `examples/cargo_failure.log` is a
   hand-written example of cargo output used to test the parser.
-* All numbers in this README come from local runs on this machine (see
+* Historical benchmark numbers come from local runs (see
   `artifacts/`).
 
 ## Architecture
@@ -94,7 +123,8 @@ Custom `triage.*` attributes (`triage.scenario`, `triage.retry_of_failed_call`,
 ## Quickstart (zero keys, offline)
 
 ```bash
-cd sentry-agent-tracing-challenge
+git clone https://github.com/homesweetlove/test-failure-triage-agent.git
+cd test-failure-triage-agent
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 
@@ -181,7 +211,7 @@ How to read this:
 
 ## Tests
 
-`python -m pytest` → 20 passed. They cover log parsing (pytest and cargo),
+Run `python -m pytest -q tests`. Tests cover log parsing (pytest and cargo),
 path normalisation (buggy vs fixed, traversal), deterministic verification, the
 buggy retry loop vs fixed outcome, and — through a custom `sentry_sdk`
 transport — that the expected `gen_ai.invoke_agent`, `gen_ai.chat` and
@@ -195,7 +225,17 @@ transport — that the expected `gen_ai.invoke_agent`, `gen_ai.chat` and
   JSON, latency, real tokenisation). A real-model run is still to do.
 * `run_tests` supports pytest projects only; cargo logs are parsed but Rust
   projects are not executed.
-* Verification trusts pytest's exit code on a patched temp copy; it does not
-  check patch quality beyond "tests pass".
+* Verification relies on pytest text summaries and exit codes. Custom reporters can prevent verification. Passing tests do not prove semantic correctness.
 * Cost is not computed locally; Sentry derives cost from model + tokens for
   models it knows. The mock model name will not resolve to a price.
+
+## Contributing
+
+Use Python 3.10+ and `python -m pip install -e ".[dev]"` in a virtual environment.
+Unset SENTRY_DSN for offline tests. Include a synthetic regression case for changes to
+parsing or verification. Run `python -m pytest -q tests` before opening a pull request.
+Do not commit real logs, credentials or generated traces from private repositories.
+
+## License
+
+[Apache License 2.0](LICENSE)

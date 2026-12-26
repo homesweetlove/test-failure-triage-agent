@@ -27,7 +27,7 @@ AGENT_NAME = "TestFailureTriageAgent"
 
 
 def _msg(role: str, text: str) -> dict[str, Any]:
-    return {"role": role, "parts": [{"type": "text", "content": text}]}
+    return {"role": role, "parts": [{"type": "text", "content": f"<{len(text)} chars>"}]}
 
 
 class TriageAgent:
@@ -80,6 +80,10 @@ class TriageAgent:
                         break
                     name = str(action.get("tool"))
                     args = action.get("arguments") or {}
+                    if self.toolbox.scenario != "buggy" and last_failed_call == (name, json.dumps(args, sort_keys=True)):
+                        final = {"category": "repeated_tool_failure", "root_cause": f"{name} already failed with these arguments",
+                                 "confidence": "low", "patch": None}
+                        break
                     result, ok = self._tool(name, args, last_failed_call, stats)
                     if not ok and last_failed_call == (name, json.dumps(args, sort_keys=True)):
                         stats["retries"] += 1
@@ -89,6 +93,10 @@ class TriageAgent:
                     final = {"category": "max_steps_exceeded", "root_cause": f"no final answer within {self.max_steps} steps", "confidence": "low", "patch": None}
 
                 verification = self._verify(final or {})
+                if final is not None:
+                    final["verified"] = verification["passed"]
+                    if not verification["passed"]:
+                        final["confidence"] = "low"
                 agent_span.set_attribute("gen_ai.output.messages", json.dumps([_msg("assistant", json.dumps(final))]))
                 agent_span.set_attribute("gen_ai.usage.input_tokens", stats["input_tokens"])
                 agent_span.set_attribute("gen_ai.usage.output_tokens", stats["output_tokens"])
@@ -170,7 +178,7 @@ class TriageAgent:
                 stats["tool_errors"] += 1
                 span.status = "error"
                 span.set_attribute("error.type", exc.error_type)
-                span.set_attribute("sentry.status.message", str(exc))
+                span.set_attribute("sentry.status.message", exc.error_type)
                 return {"error": str(exc), "error_type": exc.error_type}, False
             span.set_attribute("gen_ai.tool.call.result", json.dumps(_summarize(name, result))[:4000])
             return {"result": result}, True
@@ -179,30 +187,17 @@ class TriageAgent:
         """Deterministic post-check, independent of the model's own claims."""
         patch = final.get("patch") if isinstance(final, dict) else None
         with sentry_sdk.start_span(name="verify_fix", attributes={"sentry.op": "triage.verify", "triage.patch_proposed": bool(patch)}) as span:
-            if not patch:
-                baseline = self.toolbox.run_tests(None)
-                out = {"passed": False, "patch_proposed": False, "baseline_suite_passes": baseline["passed"], "reason": "agent proposed no patch"}
-            else:
-                res = self.toolbox.run_tests(patch)
-                out = {"passed": bool(res["passed"] and res.get("applied")), "patch_proposed": True, **res}
+            out = self.toolbox.verify_patch(patch)
             span.set_attribute("triage.verified", out["passed"])
             if not out["passed"]:
-                span.set_attribute("triage.verify_reason", str(out.get("reason") or out.get("summary")))
+                span.set_attribute("triage.verify_reason", str(out.get("reason") or "suite failed"))
             return out
 
 
 def _redact_args(args: dict[str, Any]) -> dict[str, Any]:
-    """Keep tool args small on spans (a full log would bloat every span)."""
-    out = dict(args)
-    if isinstance(out.get("log"), str) and len(out["log"]) > 200:
-        out["log"] = out["log"][:200] + f"... <{len(out['log'])} chars total>"
-    return out
+    return {"argument_count": len(args)}
 
 
 def _summarize(name: str, result: dict[str, Any]) -> dict[str, Any]:
-    r = dict(result)
-    if "log" in r:
-        r["log"] = f"<{len(r['log'])} chars>"
-    if "raw_lines" in r:
-        r.pop("raw_lines")
-    return r
+    """Keep source, failure logs and patch bodies out of tool spans."""
+    return {k: result[k] for k in ("line_count", "passed", "applied", "exit_code", "kind") if k in result}

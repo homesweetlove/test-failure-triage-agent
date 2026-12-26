@@ -123,3 +123,15 @@ def test_parse_action_variants():
     assert parse_action('```json\n{"final": {"x": 1}}\n```')["final"] == {"x": 1}
     with pytest.raises(LLMError):
         parse_action("I think the bug is...")
+
+
+def test_trace_omits_source_body(tmp_path):
+    _, spans, _ = run("fixed", tmp_path)
+    assert "return a + b[0]" not in json.dumps(spans)
+
+
+def test_cli_exit_codes(tmp_path, monkeypatch):
+    from triage_agent.cli import main
+    monkeypatch.delenv("SENTRY_DSN", raising=False)
+    assert main(["--scenario", "buggy", "--out", str(tmp_path)]) == 1
+    assert main(["--demo", "--out", str(tmp_path)]) == 0
