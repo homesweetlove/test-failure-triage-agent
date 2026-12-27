@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 _DETECT = {
-    "go": r"^--- FAIL:|^=== RUN|\.go:\d+|^ok\s+\S+\s+",
+    "go": r"^--- FAIL:|^=== RUN|\.go:\d+|^ok[ \t]+\S+[ \t]+",
     "cargo": r"panicked at|\.rs:\d+|^test result:|^test \S+ \.\.\. FAILED|cargo test",
     "unittest": r"^(?:FAIL|ERROR): test|^Ran \d+ tests? in|^FAILED \(",
     "vitest": r"vitest|❯|^[ \t]*FAIL\s+\S+\.[cm]?[jt]sx?\s+>",
@@ -64,6 +64,11 @@ def parse_failure_log(text: str, framework: str = "auto") -> dict:
         raise ValueError("Unsupported test framework")
     names, frames, errors, short_names = [], [], [], []
     suite = None
+    # A printed, explicitly handled exception is not a traceback. Only
+    # discount it when a Python runner also reports a completed passing run.
+    python_success = framework in ("pytest", "unittest", "unknown") and bool(re.search(
+        r"^(?:[= \t]*\d+ passed in [\d.]+s[= \t]*\r?$|Ran \d+ tests? in [\d.]+s\s+OK\r?$)",
+        text, re.M))
     lines = text.splitlines()
     for i, raw in enumerate(lines):
         line = raw.strip()
@@ -86,6 +91,10 @@ def parse_failure_log(text: str, framework: str = "auto") -> dict:
                 msg = line[frame.end():].strip(": ") or (lines[i + 1].strip() if i + 1 < len(lines) else "")
             errors.append(("panic", msg))
         elif match := _ERROR.search(line):
+            prefix = line[:match.start(1)].strip()
+            if (python_success and match[1].endswith(("Error", "Exception"))
+                    and re.fullmatch(r"(?:\S+\.py\s+)?(?:handled|caught)", prefix, re.I)):
+                continue
             errors.append(match.groups())
         elif framework == "go" and frame and (msg := line[frame.end():].strip(": ")):
             errors.append(("failure", msg))
@@ -121,7 +130,7 @@ def parse_failure_log(text: str, framework: str = "auto") -> dict:
     ):
         category = "flaky_test"
     failure = re.search(r"\b[1-9]\d* (?:failed|errors?)\b|^[ \t]*(?:FAIL(?:ED)?\b|ERROR\b|--- FAIL:)", text, re.M)
-    success = re.search(r"\b\d+ passed\b|^OK\s*$|^PASS\b|^ok\s+|test result: ok", text, re.M)
+    success = re.search(r"\b\d+ passed\b|^OK\s*$|^PASS\b|^ok[ \t]+\S+|test result: ok", text, re.M)
     passed = bool(success and not (failed or failure or errors or category == "flaky_test"))
     if not message and category != "unknown" and not passed:
         message = next((s.strip() for s in lines if classify(s) == category), None)

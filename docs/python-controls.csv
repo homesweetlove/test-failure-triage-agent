@@ -1,0 +1,101 @@
+framework,scenario,options,exit_code,detected_before,detected_after
+pytest,plain,default,0,False,False
+pytest,plain,default,1,True,True
+pytest,plain,-q,0,False,False
+pytest,plain,-q,1,True,True
+pytest,plain,-v,0,False,False
+pytest,plain,-v,1,True,True
+pytest,plain,-s,0,False,False
+pytest,plain,-s,1,True,True
+pytest,plain,-q -s,0,False,False
+pytest,plain,-q -s,1,True,True
+pytest,exception,default,0,False,False
+pytest,exception,default,1,True,True
+pytest,exception,-q,0,False,False
+pytest,exception,-q,1,True,True
+pytest,exception,-v,0,False,False
+pytest,exception,-v,1,True,True
+pytest,exception,-s,0,False,False
+pytest,exception,-s,1,True,True
+pytest,exception,-q -s,0,False,False
+pytest,exception,-q -s,1,True,True
+pytest,warning,default,0,False,False
+pytest,warning,default,1,True,True
+pytest,warning,-q,0,False,False
+pytest,warning,-q,1,True,True
+pytest,warning,-v,0,False,False
+pytest,warning,-v,1,True,True
+pytest,warning,-s,0,False,False
+pytest,warning,-s,1,True,True
+pytest,warning,-q -s,0,False,False
+pytest,warning,-q -s,1,True,True
+pytest,message,default,0,False,False
+pytest,message,default,1,True,True
+pytest,message,-q,0,False,False
+pytest,message,-q,1,True,True
+pytest,message,-v,0,False,False
+pytest,message,-v,1,True,True
+pytest,message,-s,0,True,False
+pytest,message,-s,1,True,True
+pytest,message,-q -s,0,True,False
+pytest,message,-q -s,1,True,True
+pytest,stderr,default,0,False,False
+pytest,stderr,default,1,True,True
+pytest,stderr,-q,0,False,False
+pytest,stderr,-q,1,True,True
+pytest,stderr,-v,0,False,False
+pytest,stderr,-v,1,True,True
+pytest,stderr,-s,0,False,False
+pytest,stderr,-s,1,True,True
+pytest,stderr,-q -s,0,False,False
+pytest,stderr,-q -s,1,True,True
+unittest,plain,default,0,False,False
+unittest,plain,default,1,True,True
+unittest,plain,-q,0,False,False
+unittest,plain,-q,1,True,True
+unittest,plain,-v,0,False,False
+unittest,plain,-v,1,True,True
+unittest,plain,-b,0,False,False
+unittest,plain,-b,1,True,True
+unittest,plain,-v -b,0,False,False
+unittest,plain,-v -b,1,True,True
+unittest,exception,default,0,False,False
+unittest,exception,default,1,True,True
+unittest,exception,-q,0,False,False
+unittest,exception,-q,1,True,True
+unittest,exception,-v,0,False,False
+unittest,exception,-v,1,True,True
+unittest,exception,-b,0,False,False
+unittest,exception,-b,1,True,True
+unittest,exception,-v -b,0,False,False
+unittest,exception,-v -b,1,True,True
+unittest,warning,default,0,False,False
+unittest,warning,default,1,True,True
+unittest,warning,-q,0,False,False
+unittest,warning,-q,1,True,True
+unittest,warning,-v,0,True,False
+unittest,warning,-v,1,True,True
+unittest,warning,-b,0,False,False
+unittest,warning,-b,1,True,True
+unittest,warning,-v -b,0,False,False
+unittest,warning,-v -b,1,True,True
+unittest,message,default,0,True,False
+unittest,message,default,1,True,True
+unittest,message,-q,0,True,False
+unittest,message,-q,1,True,True
+unittest,message,-v,0,True,False
+unittest,message,-v,1,True,True
+unittest,message,-b,0,False,False
+unittest,message,-b,1,True,True
+unittest,message,-v -b,0,False,False
+unittest,message,-v -b,1,True,True
+unittest,stderr,default,0,False,False
+unittest,stderr,default,1,True,True
+unittest,stderr,-q,0,False,False
+unittest,stderr,-q,1,True,True
+unittest,stderr,-v,0,False,False
+unittest,stderr,-v,1,True,True
+unittest,stderr,-b,0,False,False
+unittest,stderr,-b,1,True,True
+unittest,stderr,-v -b,0,False,False
+unittest,stderr,-v -b,1,True,True

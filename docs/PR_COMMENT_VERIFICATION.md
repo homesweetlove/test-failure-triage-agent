@@ -1,51 +1,37 @@
-# PR comment verification
+# Same-repository PR comments
 
-Status: **not yet verified in a live GitHub Actions run** (as of 2026-12-28).
-The comment logic in `scripts/action_entrypoint.py` is covered by local
-fake-runner tests (`tests/test_action_entrypoint.py`, marker-based dedupe,
-fork refusal), but no live run has posted a comment yet.
+On 2026-12-28 (KST), [draft PR #7](https://github.com/homesweetlove/test-failure-triage-agent/pull/7) exercised the composite Action on GitHub-hosted Ubuntu. Both runs used the same checkout of `cf058f72eb05e702841d95d5bed25ff09a924414`, the mock provider, and synthetic inputs.
 
-## Why it could not be verified from Muse
+| Run | Input | Result |
+|---|---|---|
+| [Create](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52183921358) | pytest | `tests/test_calc.py::test_add`, type mismatch |
+| [Update](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52183962289) | cargo | `calc::tests::test_add`, assertion failure |
 
-Adding or modifying a file under `.github/workflows/` requires the
-`workflows` permission on the token pushing the change. The Muse GitHub
-App installation used for this repository does not have that permission:
-pushing `.github/workflows/self-test.yml` failed with
-`403 Resource not accessible by integration` (git tree creation), and the
-existing workflows (`tests.yml`, `self-test.yml`) run with
-`permissions: contents: read` and never set `pr-comment: 'true'`, so no
-existing run exercises the comment path.
+The GitHub API returned one bot comment after each run. [Comment 8132486701](https://github.com/homesweetlove/test-failure-triage-agent/pull/7#issuecomment-8132486701) kept the same ID while the report changed. The PR was closed without merging and the temporary workflow was removed. This covers sequential updates, not racing jobs or live model calls.
 
-## What is needed to verify it live
+## Reproduce on a trusted branch
 
-Either of these, by the repository owner:
-
-1. Grant the Muse GitHub App the **Workflows: Read and write** permission
-   (GitHub → Settings → Applications → Muse → Repository permissions →
-   Workflows), approve the permission change, then ask Muse to push the
-   workflow below; or
-2. Add the workflow file below yourself via the GitHub web UI or a local
-   clone on a test branch, open a same-repository PR, and check that one
-   comment with the `<!-- test-failure-triage-agent -->` marker appears and
-   is updated (not duplicated) on a second push.
-
-The workflow itself needs `permissions: contents: read` plus
-`pull-requests: write` (only for the comment job). Fork PRs are refused by
-the entrypoint and must not receive secrets.
+For a disposable test, use a dedicated draft PR in the same repository. Start with the bundled pytest log and change only the log input on the second push. Keep the pinned checkout and the author guard. Confirm the same bot comment changes in place, then close the PR without merging.
 
 ```yaml
-name: PR comment check
-on: [pull_request]
-permissions:
-  contents: read
-  pull-requests: write
+name: Test comment lifecycle
+on: pull_request
+permissions: {}
+concurrency:
+  group: comment-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 jobs:
-  triage:
+  comment:
+    if: github.head_ref == 'test/comment-check' && github.event.pull_request.head.repo.full_name == github.repository && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: cf058f72eb05e702841d95d5bed25ff09a924414
           persist-credentials: false
       - uses: ./
         with:
@@ -54,5 +40,4 @@ jobs:
           pr-comment: 'true'
 ```
 
-Expected: exactly one PR comment starting with the marker; pushing again
-updates the same comment. Delete the test workflow/PR afterwards.
+This example assumes the repository is owned by an individual. Never run an untrusted PR checkout with write access. Keep comments opt-in. The default workflows retain read-only permissions.

@@ -65,3 +65,22 @@ def test_diagnostic_precedence(framework, log, category):
 def test_intermittent_in_passing_test_name():
     result = parse_failure_log("test_intermittent_network PASSED\n1 passed")
     assert result["passed"] and result["category"] == "unknown"
+
+
+@pytest.mark.parametrize("message", ["Handled ValueError: invalid input", "caught KeyError: name"])
+@pytest.mark.parametrize("summary", ["1 passed in 0.02s", "Ran 1 test in 0.002s\n\nOK"])
+def test_handled_exception_in_passing_python_suite(message, summary):
+    assert parse_failure_log(message + "\n" + summary)["passed"]
+    assert parse_failure_log(summary + "\n" + message)["passed"]
+    for extra in ("FAILED tests/test_sample.py::test_x", "1 failed", "ValueError: uncaught",
+                  "ERROR: test_x", "Traceback (most recent call last):\nRuntimeError: bad"):
+        assert not parse_failure_log(message + "\n" + summary + "\n" + extra)["passed"]
+    assert not parse_failure_log(message)["passed"]
+
+
+def test_unittest_verbose_ok_does_not_span_lines():
+    log = ("test_warning (sample.Test.test_warning) ... test_control.py:5: UserWarning: old\n"
+           "ok\n\n-------\nRan 1 test in 0.001s\n\nOK\n")
+    result = parse_failure_log(log)
+    assert result["framework"] == "unittest" and result["passed"]
+    assert parse_failure_log("ok\texample.org/demo\t0.002s")["framework"] == "go"
