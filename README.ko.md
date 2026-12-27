@@ -4,7 +4,7 @@
 
 [English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**운영 준비 상태 — 알파(0.4.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. GitHub 호스팅 러너에서 [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. 실제 LLM 호출, Rust와 Go 실행, 실제 PR 댓글 작성은 아직 검증하지 않았습니다.
+**운영 준비 상태 — 알파(0.4.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. GitHub 호스팅 러너에서 [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. 실제 LLM 호출과 실제 PR 댓글 작성은 아직 검증하지 않았습니다.
 
 ## 30초 빠른 시작
 
@@ -116,7 +116,7 @@ triage-agent --repo ./my-project --log ./pytest.log --out ./local-results --trus
 
 ## 로그 형식과 분류
 
-pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 테스트했습니다. 로컬 수정 검증은 pytest만 지원합니다. Rust와 Go 실행은 검증하지 않았습니다.
+pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 테스트했습니다. 로컬 수정 검증은 pytest만 지원합니다. [Linux CI](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52179769864)에서는 외부 의존성이 없는 Rust와 Go 예제를 실행해 의도적으로 테스트를 실패시킵니다. [회귀 테스트](tests/test_native_logs.py)로 로그에서 프레임워크, 테스트 이름, 파일과 줄 번호를 정확히 추출하는지 확인합니다. 에이전트 자체는 Rust와 Go 테스트를 실행하지 않습니다.
 
 - `assertion_failure`, `type_mismatch`, `null_reference`, `index_error`
 - `dependency_error`, `import_error`, `timeout`, `configuration_error`

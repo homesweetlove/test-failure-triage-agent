@@ -129,7 +129,7 @@ def markdown(report):
     lines = ["# Synthetic log benchmark", "",
              "Reproduce with `.venv/bin/python scripts/run_benchmark.py --trusted-local`. "
              "This opts into pytest on the bundled Python sample in temporary copies. "
-             "Omit the flag for analysis only. Rust and Go execution is unverified (no toolchains).",
+             "Omit the flag for analysis only. This synthetic benchmark uses saved Rust and Go logs. Separate CI tests generate real failures.",
              "", f"Trusted local execution enabled: {report['trusted_local']}.", ""]
     for split in ("eval", "dev"):
         lines.extend([f"## {split.title()}", "",

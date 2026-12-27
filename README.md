@@ -4,7 +4,7 @@ Turn a failing test log into a report with the failed test, source location, lik
 
 [한국어](README.ko.md) · [Sample HTML report](docs/report-demo.html) · [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**Production readiness — alpha (0.4.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. Live LLM calls, Rust and Go execution and live PR comments remain unverified.
+**Production readiness — alpha (0.4.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. Live LLM calls and live PR comments remain unverified.
 
 ## 30-second quick start
 
@@ -114,7 +114,7 @@ Set `TRIAGE_ALLOW_EXTERNAL=1` only after reviewing what may leave the host. The 
 
 ## Log formats and categories
 
-Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only pytest has a local verification path. Rust and Go execution is unverified.
+Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only pytest has a local verification path. [Linux CI](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52179769864) runs small, dependency-free Rust and Go projects that intentionally fail. [These tests](tests/test_native_logs.py) check the parsed framework, test name, file and line. The agent itself does not run Rust or Go tests.
 
 - `assertion_failure`, `type_mismatch`, `null_reference`, `index_error`
 - `dependency_error`, `import_error`, `timeout`, `configuration_error`
