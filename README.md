@@ -4,7 +4,7 @@ Turn a failing test log into a report with the failed test, source location, lik
 
 [한국어](README.ko.md) · [Sample HTML report](docs/report-demo.html) · [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**Production readiness — alpha (0.5.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. A [local model pilot](docs/ADVICE.md) exercised optional advice. External model calls and live PR comments remain unverified.
+**Production readiness — alpha (0.5.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. A [local model pilot](docs/ADVICE.md) exercised optional advice. [PR comment creation and updates](docs/PR_COMMENT_VERIFICATION.md) passed on GitHub. External model calls remain unverified.
 
 ## 30-second quick start
 
@@ -132,6 +132,8 @@ Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only p
 - `unknown`
 
 ## Benchmarks
+
+[Paired Python checks](docs/PYTHON_CONTROLS.md) exercise 50 passing runs and 50 intentionally failing runs. These generated controls measure failure detection separately from category accuracy.
 
 Accuracy measures how often the **rule-based classifier** matched the labeled failure category. The local model pilot tested advice only. The mock uses scripted responses.
 
