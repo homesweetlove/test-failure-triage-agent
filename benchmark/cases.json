@@ -1,0 +1,761 @@
+[
+  {
+    "id": "python-01",
+    "language": "python",
+    "framework": "pytest",
+    "split": "eval",
+    "log": "________ test_add ________\ntests/test_calc.py:10:\nE       TypeError: 'int' object is not subscriptable\nsrc/calc.py:5: TypeError\nFAILED tests/test_calc.py::test_add - TypeError: 'int' object is not subscriptable\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "type_mismatch",
+      "file": "src/calc.py",
+      "line": 5,
+      "failed_test": "tests/test_calc.py::test_add",
+      "keyword": "subscriptable"
+    },
+    "fixture": "sample_repo"
+  },
+  {
+    "id": "python-02",
+    "language": "python",
+    "framework": "pytest",
+    "split": "dev",
+    "log": "________ test_head ________\ntests/test_queue.py:10:\nE       IndexError: list index out of range\nlib/queue.py:72: IndexError\nFAILED tests/test_queue.py::test_head - IndexError: list index out of range\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "index_error",
+      "file": "lib/queue.py",
+      "line": 72,
+      "failed_test": "tests/test_queue.py::test_head",
+      "keyword": "index"
+    }
+  },
+  {
+    "id": "python-03",
+    "language": "python",
+    "framework": "pytest",
+    "split": "eval",
+    "log": "________ test_refresh ________\ntests/test_auth.py:10:\nE       AttributeError: 'NoneType' object has no attribute 'user'\napi/session.py:36: AttributeError\nFAILED tests/test_auth.py::test_refresh - AttributeError: 'NoneType' object has no attribute 'user'\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "null_reference",
+      "file": "api/session.py",
+      "line": 36,
+      "failed_test": "tests/test_auth.py::test_refresh",
+      "keyword": "NoneType"
+    }
+  },
+  {
+    "id": "python-04",
+    "language": "python",
+    "framework": "pytest",
+    "split": "dev",
+    "log": "________ test_send ________\ntests/test_mail.py:10:\nE       TimeoutError: SMTP handshake timed out\nmail/client.py:102: TimeoutError\nFAILED tests/test_mail.py::test_send - TimeoutError: SMTP handshake timed out\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "timeout",
+      "file": "mail/client.py",
+      "line": 102,
+      "failed_test": "tests/test_mail.py::test_send",
+      "keyword": "handshake"
+    }
+  },
+  {
+    "id": "python-05",
+    "language": "python",
+    "framework": "pytest",
+    "split": "eval",
+    "log": "________ test_empty ________\nE       assert None == []\ntests/test_search.py:13: AssertionError\nFAILED tests/test_search.py::test_empty - assert None == []\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "tests/test_search.py",
+      "line": 13,
+      "failed_test": "tests/test_search.py::test_empty",
+      "keyword": "None"
+    }
+  },
+  {
+    "id": "python-06",
+    "language": "python",
+    "framework": "pytest",
+    "split": "dev",
+    "log": "________ test_boot ________\ntests/test_server.py:10:\nE       ConfigurationError: missing required env REGION\nserver/settings.py:9: ConfigurationError\nFAILED tests/test_server.py::test_boot - ConfigurationError: missing required env REGION\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "configuration_error",
+      "file": "server/settings.py",
+      "line": 9,
+      "failed_test": "tests/test_server.py::test_boot",
+      "keyword": "REGION"
+    }
+  },
+  {
+    "id": "python-07",
+    "language": "python",
+    "framework": "pytest",
+    "split": "eval",
+    "log": "________ test_large ________\ntests/test_csv.py:10:\nE       MemoryError: unable to allocate 256 MiB\ndata/parse.py:89: MemoryError\nFAILED tests/test_csv.py::test_large - MemoryError: unable to allocate 256 MiB\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "resource_exhaustion",
+      "file": "data/parse.py",
+      "line": 89,
+      "failed_test": "tests/test_csv.py::test_large",
+      "keyword": "allocate"
+    }
+  },
+  {
+    "id": "python-08",
+    "language": "python",
+    "framework": "pytest",
+    "split": "dev",
+    "log": "________ test_load ________\ntests/test_plugins.py:10:\nE       ModuleNotFoundError: No module named 'PIL'\nplugins/images.py:4: ModuleNotFoundError\nFAILED tests/test_plugins.py::test_load - ModuleNotFoundError: No module named 'PIL'\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "import_error",
+      "file": "plugins/images.py",
+      "line": 4,
+      "failed_test": "tests/test_plugins.py::test_load",
+      "keyword": "PIL"
+    }
+  },
+  {
+    "id": "python-09",
+    "language": "python",
+    "framework": "pytest",
+    "split": "eval",
+    "log": "________ test_start ________\ntests/test_runner.py:10:\nE       RuntimeError: unsupported Python version 3.8\nbin/check.py:23: RuntimeError\nFAILED tests/test_runner.py::test_start - RuntimeError: unsupported Python version 3.8\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "environment_mismatch",
+      "file": "bin/check.py",
+      "line": 23,
+      "failed_test": "tests/test_runner.py::test_start",
+      "keyword": "3.8"
+    }
+  },
+  {
+    "id": "python-10",
+    "language": "python",
+    "framework": "pytest",
+    "split": "dev",
+    "log": "________ test_order ________\nE       AssertionError: 'stop' != 'start'\ntests/test_events.py:41: AssertionError\nFAILED tests/test_events.py::test_order - AssertionError: 'stop' != 'start'\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "tests/test_events.py",
+      "line": 41,
+      "failed_test": "tests/test_events.py::test_order",
+      "keyword": "stop"
+    }
+  },
+  {
+    "id": "python-11",
+    "language": "python",
+    "framework": "pytest",
+    "split": "eval",
+    "log": "________ test_connect ________\ntests/test_query.py:10:\nE       OSError: [Errno 24] Too many open files\ndb/pool.py:47: OSError\nFAILED tests/test_query.py::test_connect - OSError: [Errno 24] Too many open files\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "resource_exhaustion",
+      "file": "db/pool.py",
+      "line": 47,
+      "failed_test": "tests/test_query.py::test_connect",
+      "keyword": "open files"
+    }
+  },
+  {
+    "id": "python-12",
+    "language": "python",
+    "framework": "pytest",
+    "split": "dev",
+    "log": "________ test_total ________\ntests/test_report.py:10:\nE       TypeError: unsupported operand type(s) for +: 'int' and 'str'\nbilling/sum.py:12: TypeError\nFAILED tests/test_report.py::test_total - TypeError: unsupported operand type(s) for +: 'int' and 'str'\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "type_mismatch",
+      "file": "billing/sum.py",
+      "line": 12,
+      "failed_test": "tests/test_report.py::test_total",
+      "keyword": "operand"
+    }
+  },
+  {
+    "id": "python-13",
+    "language": "python",
+    "framework": "pytest",
+    "split": "eval",
+    "log": "________ test_wait ________\ntests/test_sync.py:10:\nE       TimeoutError: deadline exceeded waiting for worker\nsync/jobs.py:77: TimeoutError\nFAILED tests/test_sync.py::test_wait - TimeoutError: deadline exceeded waiting for worker\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "timeout",
+      "file": "sync/jobs.py",
+      "line": 77,
+      "failed_test": "tests/test_sync.py::test_wait",
+      "keyword": "worker"
+    }
+  },
+  {
+    "id": "python-14",
+    "language": "python",
+    "framework": "pytest",
+    "split": "dev",
+    "log": "________ test_column ________\ntests/test_matrix.py:10:\nE       IndexError: tuple index out of range\nmatrix/core.py:27: IndexError\nFAILED tests/test_matrix.py::test_column - IndexError: tuple index out of range\n1 failed, 1 passed in 0.04s\n",
+    "expected": {
+      "category": "index_error",
+      "file": "matrix/core.py",
+      "line": 27,
+      "failed_test": "tests/test_matrix.py::test_column",
+      "keyword": "tuple"
+    }
+  },
+  {
+    "id": "python-15",
+    "language": "python",
+    "framework": "unittest",
+    "split": "eval",
+    "log": "ERROR: test_sign (tests.test_auth.Suite.test_sign)\nTraceback (most recent call last):\n  File \"auth/keys.py\", line 18, in sign\nRuntimeError: environment variable SIGNING_KEY not set\nRan 4 tests in 0.012s\nFAILED (errors=1)\n",
+    "expected": {
+      "category": "configuration_error",
+      "file": "auth/keys.py",
+      "line": 18,
+      "failed_test": "test_sign (tests.test_auth.Suite.test_sign)",
+      "keyword": "SIGNING_KEY"
+    }
+  },
+  {
+    "id": "python-16",
+    "language": "python",
+    "framework": "unittest",
+    "split": "dev",
+    "log": "ERROR: test_decode (tests.test_loader.Suite.test_decode)\nTraceback (most recent call last):\n  File \"io/codec.py\", line 32, in decode\nImportError: cannot import name 'loads' from 'codec'\nRan 4 tests in 0.012s\nFAILED (errors=1)\n",
+    "expected": {
+      "category": "import_error",
+      "file": "io/codec.py",
+      "line": 32,
+      "failed_test": "test_decode (tests.test_loader.Suite.test_decode)",
+      "keyword": "loads"
+    }
+  },
+  {
+    "id": "python-17",
+    "language": "python",
+    "framework": "unittest",
+    "split": "eval",
+    "log": "ERROR: test_mean (tests.test_stats.Suite.test_mean)\nTraceback (most recent call last):\n  File \"stats/core.py\", line 15, in mean\nZeroDivisionError: division by zero\nRan 4 tests in 0.012s\nFAILED (errors=1)\n",
+    "expected": {
+      "category": "unknown",
+      "file": "stats/core.py",
+      "line": 15,
+      "failed_test": "test_mean (tests.test_stats.Suite.test_mean)",
+      "keyword": "division"
+    }
+  },
+  {
+    "id": "python-18",
+    "language": "python",
+    "framework": "unittest",
+    "split": "dev",
+    "log": "ERROR: test_photo (tests.test_profile.Suite.test_photo)\nTraceback (most recent call last):\n  File \"views/user.py\", line 96, in photo\nAttributeError: 'NoneType' object has no attribute 'url'\nRan 4 tests in 0.012s\nFAILED (errors=1)\n",
+    "expected": {
+      "category": "null_reference",
+      "file": "views/user.py",
+      "line": 96,
+      "failed_test": "test_photo (tests.test_profile.Suite.test_photo)",
+      "keyword": "url"
+    }
+  },
+  {
+    "id": "python-19",
+    "language": "python",
+    "framework": "unittest",
+    "split": "eval",
+    "log": "FAIL: test_render (tests.test_web.Suite.test_render)\nTraceback (most recent call last):\n  File \"tests/test_web.py\", line 26, in render\nAssertionError: 404 != 200\nRan 4 tests in 0.012s\nFAILED (failures=1)\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "tests/test_web.py",
+      "line": 26,
+      "failed_test": "test_render (tests.test_web.Suite.test_render)",
+      "keyword": "404"
+    }
+  },
+  {
+    "id": "python-20",
+    "language": "python",
+    "framework": "unittest",
+    "split": "dev",
+    "log": "ERROR: test_write (tests.test_batch.Suite.test_write)\nTraceback (most recent call last):\n  File \"jobs/dump.py\", line 105, in write\nOSError: [Errno 28] No space left on device\nRan 4 tests in 0.012s\nFAILED (errors=1)\n",
+    "expected": {
+      "category": "resource_exhaustion",
+      "file": "jobs/dump.py",
+      "line": 105,
+      "failed_test": "test_write (tests.test_batch.Suite.test_write)",
+      "keyword": "space"
+    }
+  },
+  {
+    "id": "typescript-21",
+    "language": "typescript",
+    "framework": "jest",
+    "split": "eval",
+    "log": "FAIL cart.test.ts\n  ● cart adds item\n\n    TypeError: Cannot read properties of undefined (reading 'push')\n      at Object.<anonymous> (src/cart.ts:19:8)\n      at Object.<anonymous> (cart.test.ts:9:4)\nTests: 1 failed, 2 passed, 3 total\n",
+    "expected": {
+      "category": "null_reference",
+      "file": "src/cart.ts",
+      "line": 19,
+      "failed_test": "cart adds item",
+      "keyword": "push"
+    }
+  },
+  {
+    "id": "javascript-22",
+    "language": "javascript",
+    "framework": "vitest",
+    "split": "dev",
+    "log": " FAIL  user.test.jsx > user loads avatar\nTypeError: fetchAvatar is not a function\n ❯ ui/user.jsx:45:8\n Tests  1 failed | 2 passed\n",
+    "expected": {
+      "category": "type_mismatch",
+      "file": "ui/user.jsx",
+      "line": 45,
+      "failed_test": "user loads avatar",
+      "keyword": "fetchAvatar"
+    }
+  },
+  {
+    "id": "javascript-23",
+    "language": "javascript",
+    "framework": "jest",
+    "split": "dev",
+    "log": "FAIL invoice.test.js\n  ● invoice rounds cents\n\n    AssertionError: expected 5.1 to be 5.11\n      at Object.<anonymous> (invoice.test.js:21:8)\nTests: 1 failed, 2 passed, 3 total\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "invoice.test.js",
+      "line": 21,
+      "failed_test": "invoice rounds cents",
+      "keyword": "5.11"
+    }
+  },
+  {
+    "id": "typescript-24",
+    "language": "typescript",
+    "framework": "vitest",
+    "split": "eval",
+    "log": " FAIL  socket.test.ts > socket opens\nError: Test timed out in 5000ms\n ❯ net/socket.ts:72:8\n Tests  1 failed | 2 passed\n",
+    "expected": {
+      "category": "timeout",
+      "file": "net/socket.ts",
+      "line": 72,
+      "failed_test": "socket opens",
+      "keyword": "5000"
+    }
+  },
+  {
+    "id": "javascript-25",
+    "language": "javascript",
+    "framework": "jest",
+    "split": "dev",
+    "log": "FAIL router.test.js\n  ● router loads routes\n\n    Cannot find module 'history' from 'src/routes.js'\n      at Object.<anonymous> (src/routes.js:5:8)\n      at Object.<anonymous> (router.test.js:9:4)\nTests: 1 failed, 2 passed, 3 total\n",
+    "expected": {
+      "category": "dependency_error",
+      "file": "src/routes.js",
+      "line": 5,
+      "failed_test": "router loads routes",
+      "keyword": "history"
+    }
+  },
+  {
+    "id": "typescript-26",
+    "language": "typescript",
+    "framework": "vitest",
+    "split": "eval",
+    "log": " FAIL  config.test.ts > config loads defaults\nError: Invalid config for port\n ❯ app/init.ts:14:8\n Tests  1 failed | 2 passed\n",
+    "expected": {
+      "category": "configuration_error",
+      "file": "app/init.ts",
+      "line": 14,
+      "failed_test": "config loads defaults",
+      "keyword": "port"
+    }
+  },
+  {
+    "id": "javascript-27",
+    "language": "javascript",
+    "framework": "jest",
+    "split": "eval",
+    "log": "FAIL parser.test.js\n  ● parser reads options\n\n    SyntaxError: Unexpected token '}'\n      at Object.<anonymous> (src/parse.js:39:8)\nTests: 1 failed, 2 passed, 3 total\n",
+    "expected": {
+      "category": "compilation_error",
+      "file": "src/parse.js",
+      "line": 39,
+      "failed_test": "parser reads options",
+      "keyword": "Unexpected"
+    }
+  },
+  {
+    "id": "typescript-28",
+    "language": "typescript",
+    "framework": "vitest",
+    "split": "dev",
+    "log": " FAIL  stream.test.ts > stream buffers chunks\nError: out of memory allocating buffer\n ❯ src/stream.ts:58:8\n Tests  1 failed | 2 passed\n",
+    "expected": {
+      "category": "resource_exhaustion",
+      "file": "src/stream.ts",
+      "line": 58,
+      "failed_test": "stream buffers chunks",
+      "keyword": "buffer"
+    }
+  },
+  {
+    "id": "typescript-29",
+    "language": "typescript",
+    "framework": "jest",
+    "split": "eval",
+    "log": "FAIL cache.test.ts\n  ● cache expires entries\n\n    Error: expected 3 entries, received 4\n      at Object.<anonymous> (cache.test.ts:32:8)\nTests: 1 failed, 2 passed, 3 total\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "cache.test.ts",
+      "line": 32,
+      "failed_test": "cache expires entries",
+      "keyword": "entries"
+    }
+  },
+  {
+    "id": "javascript-30",
+    "language": "javascript",
+    "framework": "vitest",
+    "split": "dev",
+    "log": " FAIL  worker.test.js > worker starts\nError: unsupported Node version v14\n ❯ runtime/boot.js:11:8\n Tests  1 failed | 2 passed\n",
+    "expected": {
+      "category": "environment_mismatch",
+      "file": "runtime/boot.js",
+      "line": 11,
+      "failed_test": "worker starts",
+      "keyword": "v14"
+    }
+  },
+  {
+    "id": "typescript-31",
+    "language": "typescript",
+    "framework": "jest",
+    "split": "eval",
+    "log": "FAIL menu.test.tsx\n  ● menu selects row\n\n    TypeError: Cannot read properties of null (reading 'id')\n      at Object.<anonymous> (ui/menu.tsx:80:8)\n      at Object.<anonymous> (menu.test.tsx:9:4)\nTests: 1 failed, 2 passed, 3 total\n",
+    "expected": {
+      "category": "null_reference",
+      "file": "ui/menu.tsx",
+      "line": 80,
+      "failed_test": "menu selects row",
+      "keyword": "null"
+    }
+  },
+  {
+    "id": "javascript-32",
+    "language": "javascript",
+    "framework": "vitest",
+    "split": "dev",
+    "log": " FAIL  binary.test.js > binary reads header\nRangeError: offset out of bounds\n ❯ lib/binary.js:62:8\n Tests  1 failed | 2 passed\n",
+    "expected": {
+      "category": "index_error",
+      "file": "lib/binary.js",
+      "line": 62,
+      "failed_test": "binary reads header",
+      "keyword": "offset"
+    }
+  },
+  {
+    "id": "typescript-33",
+    "language": "typescript",
+    "framework": "jest",
+    "split": "dev",
+    "log": "FAIL api.test.ts\n  ● api loads record\n\n    Error: request timeout after 2000 ms\n      at Object.<anonymous> (api/client.ts:22:8)\nTests: 1 failed, 2 passed, 3 total\n",
+    "expected": {
+      "category": "timeout",
+      "file": "api/client.ts",
+      "line": 22,
+      "failed_test": "api loads record",
+      "keyword": "2000"
+    }
+  },
+  {
+    "id": "javascript-34",
+    "language": "javascript",
+    "framework": "vitest",
+    "split": "eval",
+    "log": " FAIL  format.test.js > format trims text\nTypeError: value.trim is not a function\n ❯ util/text.js:13:8\n Tests  1 failed | 2 passed\n",
+    "expected": {
+      "category": "type_mismatch",
+      "file": "util/text.js",
+      "line": 13,
+      "failed_test": "format trims text",
+      "keyword": "trim"
+    }
+  },
+  {
+    "id": "typescript-35",
+    "language": "typescript",
+    "framework": "jest",
+    "split": "eval",
+    "log": "FAIL grid.test.ts\n  ● grid counts rows\n\n    AssertionError: expected 12 to equal 10\n      at Object.<anonymous> (grid.test.ts:17:8)\nTests: 1 failed, 2 passed, 3 total\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "grid.test.ts",
+      "line": 17,
+      "failed_test": "grid counts rows",
+      "keyword": "12"
+    }
+  },
+  {
+    "id": "rust-36",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "dev",
+    "log": "running 1 test\ntest parser::empty ... FAILED\n\nthread 'parser::empty' panicked at src/parser.rs:42:9:\nindex out of bounds: the len is 0 but the index is 1\ntest result: FAILED. 0 passed; 1 failed\n",
+    "expected": {
+      "category": "index_error",
+      "file": "src/parser.rs",
+      "line": 42,
+      "failed_test": "parser::empty",
+      "keyword": "bounds"
+    }
+  },
+  {
+    "id": "rust-37",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "eval",
+    "log": "running 1 test\ntest math::round ... FAILED\n\nthread 'math::round' panicked at src/math.rs:17:9:\nassertion `left == right` failed\n  left: 4\n right: 5\ntest result: FAILED. 0 passed; 1 failed\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "src/math.rs",
+      "line": 17,
+      "failed_test": "math::round",
+      "keyword": "left"
+    }
+  },
+  {
+    "id": "rust-38",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "dev",
+    "log": "running 1 test\ntest http::connect ... FAILED\n\nthread 'http::connect' panicked at src/http.rs:95:9:\nconnection timed out after 30s\ntest result: FAILED. 0 passed; 1 failed\n",
+    "expected": {
+      "category": "timeout",
+      "file": "src/http.rs",
+      "line": 95,
+      "failed_test": "http::connect",
+      "keyword": "connection"
+    }
+  },
+  {
+    "id": "rust-39",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "eval",
+    "log": "running 1 test\ntest buffer::append ... FAILED\n\nthread 'buffer::append' panicked at src/buffer.rs:62:9:\nmemory allocation failed: out of memory\ntest result: FAILED. 0 passed; 1 failed\n",
+    "expected": {
+      "category": "resource_exhaustion",
+      "file": "src/buffer.rs",
+      "line": 62,
+      "failed_test": "buffer::append",
+      "keyword": "memory"
+    }
+  },
+  {
+    "id": "rust-40",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "dev",
+    "log": "running 1 test\ntest config::load ... FAILED\n\nthread 'config::load' panicked at src/config.rs:27:9:\nmissing required config: endpoint\ntest result: FAILED. 0 passed; 1 failed\n",
+    "expected": {
+      "category": "configuration_error",
+      "file": "src/config.rs",
+      "line": 27,
+      "failed_test": "config::load",
+      "keyword": "endpoint"
+    }
+  },
+  {
+    "id": "rust-41",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "eval",
+    "log": "running 1 test\ntest tree::lookup ... FAILED\n\nthread 'tree::lookup' panicked at src/tree.rs:106:9:\ncalled `Option::unwrap()` on a `None` value\ntest result: FAILED. 0 passed; 1 failed\n",
+    "expected": {
+      "category": "null_reference",
+      "file": "src/tree.rs",
+      "line": 106,
+      "failed_test": "tree::lookup",
+      "keyword": "unwrap"
+    }
+  },
+  {
+    "id": "rust-42",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "dev",
+    "log": "running 1 test\ntest bytes::split ... FAILED\n\nthread 'bytes::split' panicked at src/bytes.rs:38:9:\nrange end index 8 out of range for slice of length 4\ntest result: FAILED. 0 passed; 1 failed\n",
+    "expected": {
+      "category": "index_error",
+      "file": "src/bytes.rs",
+      "line": 38,
+      "failed_test": "bytes::split",
+      "keyword": "slice"
+    }
+  },
+  {
+    "id": "rust-43",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "eval",
+    "log": "running 1 test\ntest lexer::tokens ... FAILED\n\nthread 'lexer::tokens' panicked at src/lexer.rs:51:9:\nassertion failed: tokens.is_empty()\ntest result: FAILED. 0 passed; 1 failed\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "src/lexer.rs",
+      "line": 51,
+      "failed_test": "lexer::tokens",
+      "keyword": "tokens"
+    }
+  },
+  {
+    "id": "rust-44",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "dev",
+    "log": "error[E0432]: unresolved import `crate::store`\n --> src/lib.rs:3:5\nerror: could not compile `db` (lib test) due to 1 previous error\n",
+    "expected": {
+      "category": "import_error",
+      "file": "src/lib.rs",
+      "line": 3,
+      "failed_test": null,
+      "keyword": "store"
+    }
+  },
+  {
+    "id": "rust-45",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "eval",
+    "log": "error[E0425]: cannot find value `count` in this scope\n  --> src/count.rs:28:10\nerror: could not compile `counter` (lib test)\n",
+    "expected": {
+      "category": "compilation_error",
+      "file": "src/count.rs",
+      "line": 28,
+      "failed_test": null,
+      "keyword": "count"
+    }
+  },
+  {
+    "id": "go-46",
+    "language": "go",
+    "framework": "go",
+    "split": "dev",
+    "log": "=== RUN   TestTotal\n--- FAIL: TestTotal (0.01s)\n    sum_test.go:23: got 4, want 6\nFAIL\nFAIL example.org/app 0.014s\n",
+    "expected": {
+      "category": "assertion_failure",
+      "file": "sum_test.go",
+      "line": 23,
+      "failed_test": "TestTotal",
+      "keyword": "want"
+    }
+  },
+  {
+    "id": "go-47",
+    "language": "go",
+    "framework": "go",
+    "split": "eval",
+    "log": "=== RUN   TestFetch\n--- FAIL: TestFetch (0.01s)\n    client_test.go:44: context deadline exceeded\nFAIL\nFAIL example.org/app 0.014s\n",
+    "expected": {
+      "category": "timeout",
+      "file": "client_test.go",
+      "line": 44,
+      "failed_test": "TestFetch",
+      "keyword": "deadline"
+    }
+  },
+  {
+    "id": "go-48",
+    "language": "go",
+    "framework": "go",
+    "split": "dev",
+    "log": "=== RUN   TestOpen\n--- FAIL: TestOpen (0.01s)\n    db_test.go:15: missing env DB_HOST\nFAIL\nFAIL example.org/app 0.014s\n",
+    "expected": {
+      "category": "configuration_error",
+      "file": "db_test.go",
+      "line": 15,
+      "failed_test": "TestOpen",
+      "keyword": "DB_HOST"
+    }
+  },
+  {
+    "id": "go-49",
+    "language": "go",
+    "framework": "go",
+    "split": "eval",
+    "log": "=== RUN   TestWrite\n--- FAIL: TestWrite (0.01s)\n    files_test.go:83: write /tmp/out: no space left on device\nFAIL\nFAIL example.org/app 0.014s\n",
+    "expected": {
+      "category": "resource_exhaustion",
+      "file": "files_test.go",
+      "line": 83,
+      "failed_test": "TestWrite",
+      "keyword": "space"
+    }
+  },
+  {
+    "id": "go-50",
+    "language": "go",
+    "framework": "go",
+    "split": "dev",
+    "log": "# example.org/cache [example.org/cache.test]\n./cache.go:51:8: undefined: NewEntry\nFAIL example.org/cache [build failed]\n",
+    "expected": {
+      "category": "compilation_error",
+      "file": "./cache.go",
+      "line": 51,
+      "failed_test": null,
+      "keyword": "NewEntry"
+    }
+  },
+  {
+    "id": "python-51",
+    "language": "python",
+    "framework": "pytest",
+    "split": "eval",
+    "log": "........ [100%]\n8 passed in 0.08s\n",
+    "expected": {
+      "category": "passed",
+      "file": null,
+      "line": null,
+      "failed_test": null,
+      "keyword": null
+    }
+  },
+  {
+    "id": "javascript-52",
+    "language": "javascript",
+    "framework": "jest",
+    "split": "dev",
+    "log": "PASS ui.test.js\nTests: 4 passed, 4 total\n",
+    "expected": {
+      "category": "passed",
+      "file": null,
+      "line": null,
+      "failed_test": null,
+      "keyword": null
+    }
+  },
+  {
+    "id": "rust-53",
+    "language": "rust",
+    "framework": "cargo",
+    "split": "eval",
+    "log": "running 12 tests\nerror: test failed, to rerun pass `--lib`\nprocess exited with signal: 9\n",
+    "expected": {
+      "category": "unknown",
+      "file": null,
+      "line": null,
+      "failed_test": null,
+      "keyword": null
+    },
+    "insufficient_info": true
+  },
+  {
+    "id": "python-54",
+    "language": "python",
+    "framework": "pytest",
+    "split": "dev",
+    "log": "================ test session starts ================\ncollected 34 items\ntests/test_worker.py ...F\n[output truncated]\n",
+    "expected": {
+      "category": "unknown",
+      "file": null,
+      "line": null,
+      "failed_test": null,
+      "keyword": null
+    },
+    "insufficient_info": true
+  }
+]

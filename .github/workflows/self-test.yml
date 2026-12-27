@@ -1,0 +1,26 @@
+name: Action self-test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  triage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - uses: ./
+        id: triage
+        with:
+          provider: mock
+          test-log: examples/pytest_failure.log
+      - name: Check synthetic pytest report
+        env:
+          REPORT: ${{ steps.triage.outputs.report-path }}
+          VERIFIED: ${{ steps.triage.outputs.verified }}
+        run: |
+          test -s "$REPORT"
+          test -s "$(dirname "$REPORT")/report.json"
+          test "$VERIFIED" = false
+          grep -q 'test_add' "$REPORT"

@@ -12,6 +12,7 @@ import sentry_sdk
 from triage_agent import tracing
 from triage_agent.agent import AGENT_NAME, TriageAgent
 from triage_agent.llm import MockLLM, parse_action, LLMError
+from triage_agent.verification import VerificationPolicy
 from triage_agent.tools import Toolbox
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,7 +23,8 @@ TASK = "Triage the failing test run."
 
 def run(scenario, tmp_path):
     cap = tracing.init_tracing(tmp_path / f"{scenario}.jsonl")
-    res = TriageAgent(MockLLM(), Toolbox(REPO, LOG, scenario), conversation_id=f"t-{scenario}").run(TASK)
+    box = Toolbox(REPO, LOG, scenario, policy=VerificationPolicy(trusted_local=True))
+    res = TriageAgent(MockLLM(), box, conversation_id=f"t-{scenario}").run(TASK)
     tracing.flush()
     spans = [s for s in cap.spans if s["trace_id"] == res["trace_id"]]
     return res, spans, cap

@@ -7,3 +7,8 @@ __pycache__/
 *.dsn
 
 /local-results/
+.venv/
+*.egg-info/
+__pycache__/
+build/
+dist/

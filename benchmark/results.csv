@@ -1,0 +1,271 @@
+id,split,language,framework,condition,status,reason,category,file,line,failed_test,root_cause,category_accuracy,file_accuracy,line_accuracy,failed_test_accuracy,root_cause_keyword_accuracy,patch_proposed,claimed_success,patch_success,regression_pass,false_success_rate,false_positive_rate,latency_ms,tokens,token_source,tool_calls
+python-01,eval,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.000661,0,none,0
+python-02,dev,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.000571,0,none,0
+python-03,eval,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.000271,0,none,0
+python-04,dev,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00014,0,none,0
+python-05,eval,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00016,0,none,0
+python-06,dev,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00023,0,none,0
+python-07,eval,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00014,0,none,0
+python-08,dev,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00016,0,none,0
+python-09,eval,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00013,0,none,0
+python-10,dev,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+python-11,eval,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+python-12,dev,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.000171,0,none,0
+python-13,eval,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+python-14,dev,python,pytest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+python-15,eval,python,unittest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00011,0,none,0
+python-16,dev,python,unittest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+python-17,eval,python,unittest,A,completed,,unknown,,,,,True,False,False,False,False,False,False,,,,,0.0001,0,none,0
+python-18,dev,python,unittest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00013,0,none,0
+python-19,eval,python,unittest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+python-20,dev,python,unittest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+typescript-21,eval,typescript,jest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+javascript-22,dev,javascript,vitest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9.1e-05,0,none,0
+javascript-23,dev,javascript,jest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+typescript-24,eval,typescript,vitest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+javascript-25,dev,javascript,jest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+typescript-26,eval,typescript,vitest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+javascript-27,eval,javascript,jest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00011,0,none,0
+typescript-28,dev,typescript,vitest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+typescript-29,eval,typescript,jest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+javascript-30,dev,javascript,vitest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+typescript-31,eval,typescript,jest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+javascript-32,dev,javascript,vitest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+typescript-33,dev,typescript,jest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+javascript-34,eval,javascript,vitest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.00013,0,none,0
+typescript-35,eval,typescript,jest,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+rust-36,dev,rust,cargo,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+rust-37,eval,rust,cargo,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+rust-38,dev,rust,cargo,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+rust-39,eval,rust,cargo,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+rust-40,dev,rust,cargo,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+rust-41,eval,rust,cargo,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9e-05,0,none,0
+rust-42,dev,rust,cargo,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.000171,0,none,0
+rust-43,eval,rust,cargo,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.000141,0,none,0
+rust-44,dev,rust,cargo,A,completed,,unknown,,,,,False,False,False,,False,False,False,,,,,0.00011,0,none,0
+rust-45,eval,rust,cargo,A,completed,,unknown,,,,,False,False,False,,False,False,False,,,,,0.0001,0,none,0
+go-46,dev,go,go,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+go-47,eval,go,go,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+go-48,dev,go,go,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,9.1e-05,0,none,0
+go-49,eval,go,go,A,completed,,unknown,,,,,False,False,False,False,False,False,False,,,,,0.0001,0,none,0
+go-50,dev,go,go,A,completed,,unknown,,,,,False,False,False,,False,False,False,,,,,0.0001,0,none,0
+python-51,eval,python,pytest,A,completed,,unknown,,,,,,,,,,False,False,,,,False,9e-05,0,none,0
+javascript-52,dev,javascript,jest,A,completed,,unknown,,,,,,,,,,False,False,,,,False,0.00014,0,none,0
+rust-53,eval,rust,cargo,A,completed,,unknown,,,,,True,,,,,False,False,,,,,0.00016,0,none,0
+python-54,dev,python,pytest,A,completed,,unknown,,,,,True,,,,,False,False,,,,,9e-05,0,none,0
+python-01,eval,python,pytest,B,completed,,type_mismatch,src/calc.py,5,tests/test_calc.py::test_add,TypeError: 'int' object is not subscriptable,True,True,True,True,True,False,False,,,,,4.772802,0,none,0
+python-02,dev,python,pytest,B,completed,,index_error,lib/queue.py,72,tests/test_queue.py::test_head,IndexError: list index out of range,True,True,True,True,True,False,False,,,,,0.295113,0,none,0
+python-03,eval,python,pytest,B,completed,,null_reference,api/session.py,36,tests/test_auth.py::test_refresh,AttributeError: 'NoneType' object has no attribute 'user',True,True,True,True,True,False,False,,,,,0.286921,0,none,0
+python-04,dev,python,pytest,B,completed,,timeout,mail/client.py,102,tests/test_mail.py::test_send,TimeoutError: SMTP handshake timed out,True,True,True,True,True,False,False,,,,,0.186069,0,none,0
+python-05,eval,python,pytest,B,completed,,assertion_failure,tests/test_search.py,13,tests/test_search.py::test_empty,assertion: E       assert None == [],True,True,True,True,True,False,False,,,,,0.404457,0,none,0
+python-06,dev,python,pytest,B,completed,,configuration_error,server/settings.py,9,tests/test_server.py::test_boot,ConfigurationError: missing required env REGION,True,True,True,True,True,False,False,,,,,0.275404,0,none,0
+python-07,eval,python,pytest,B,completed,,resource_exhaustion,data/parse.py,89,tests/test_csv.py::test_large,MemoryError: unable to allocate 256 MiB,True,True,True,True,True,False,False,,,,,0.180761,0,none,0
+python-08,dev,python,pytest,B,completed,,import_error,plugins/images.py,4,tests/test_plugins.py::test_load,ModuleNotFoundError: No module named 'PIL',True,True,True,True,True,False,False,,,,,0.220511,0,none,0
+python-09,eval,python,pytest,B,completed,,environment_mismatch,bin/check.py,23,tests/test_runner.py::test_start,RuntimeError: unsupported Python version 3.8,True,True,True,True,True,False,False,,,,,0.211137,0,none,0
+python-10,dev,python,pytest,B,completed,,assertion_failure,tests/test_events.py,41,tests/test_events.py::test_order,AssertionError: 'stop' != 'start',True,True,True,True,True,False,False,,,,,0.325248,0,none,0
+python-11,eval,python,pytest,B,completed,,resource_exhaustion,db/pool.py,47,tests/test_query.py::test_connect,OSError: [Errno 24] Too many open files,True,True,True,True,True,False,False,,,,,0.179669,0,none,0
+python-12,dev,python,pytest,B,completed,,type_mismatch,billing/sum.py,12,tests/test_report.py::test_total,TypeError: unsupported operand type(s) for +: 'int' and 'str',True,True,True,True,True,False,False,,,,,0.284266,0,none,0
+python-13,eval,python,pytest,B,completed,,timeout,sync/jobs.py,77,tests/test_sync.py::test_wait,TimeoutError: deadline exceeded waiting for worker,True,True,True,True,True,False,False,,,,,0.20687,0,none,0
+python-14,dev,python,pytest,B,completed,,index_error,matrix/core.py,27,tests/test_matrix.py::test_column,IndexError: tuple index out of range,True,True,True,True,True,False,False,,,,,0.228462,0,none,0
+python-15,eval,python,unittest,B,completed,,configuration_error,auth/keys.py,18,test_sign (tests.test_auth.Suite.test_sign),RuntimeError: environment variable SIGNING_KEY not set,True,True,True,True,True,False,False,,,,,0.258868,0,none,0
+python-16,dev,python,unittest,B,completed,,import_error,io/codec.py,32,test_decode (tests.test_loader.Suite.test_decode),ImportError: cannot import name 'loads' from 'codec',True,True,True,True,True,False,False,,,,,0.16019,0,none,0
+python-17,eval,python,unittest,B,completed,,unknown,stats/core.py,15,test_mean (tests.test_stats.Suite.test_mean),,True,True,True,True,False,False,False,,,,,0.344447,0,none,0
+python-18,dev,python,unittest,B,completed,,null_reference,views/user.py,96,test_photo (tests.test_profile.Suite.test_photo),AttributeError: 'NoneType' object has no attribute 'url',True,True,True,True,True,False,False,,,,,0.181382,0,none,0
+python-19,eval,python,unittest,B,completed,,assertion_failure,tests/test_web.py,26,test_render (tests.test_web.Suite.test_render),AssertionError: 404 != 200,True,True,True,True,True,False,False,,,,,0.151106,0,none,0
+python-20,dev,python,unittest,B,completed,,resource_exhaustion,jobs/dump.py,105,test_write (tests.test_batch.Suite.test_write),OSError: [Errno 28] No space left on device,True,True,True,True,True,False,False,,,,,0.138868,0,none,0
+typescript-21,eval,typescript,jest,B,completed,,null_reference,cart.test.ts,9,cart adds item,TypeError: Cannot read properties of undefined (reading 'push'),True,False,False,True,True,False,False,,,,,0.93923,0,none,0
+javascript-22,dev,javascript,vitest,B,completed,,type_mismatch,ui/user.jsx,45,user loads avatar,TypeError: fetchAvatar is not a function,True,True,True,True,True,False,False,,,,,0.262274,0,none,0
+javascript-23,dev,javascript,jest,B,completed,,assertion_failure,invoice.test.js,21,invoice rounds cents,AssertionError: expected 5.1 to be 5.11,True,True,True,True,True,False,False,,,,,0.203194,0,none,0
+typescript-24,eval,typescript,vitest,B,completed,,timeout,net/socket.ts,72,,Error: Test timed out in 5000ms,True,True,True,False,True,False,False,,,,,0.111567,0,none,0
+javascript-25,dev,javascript,jest,B,completed,,dependency_error,router.test.js,9,router loads routes,dependency: Cannot find module 'history' from 'src/routes.js',True,False,False,True,True,False,False,,,,,0.309054,0,none,0
+typescript-26,eval,typescript,vitest,B,completed,,configuration_error,app/init.ts,14,config loads defaults,Error: Invalid config for port,True,True,True,True,True,False,False,,,,,0.17999,0,none,0
+javascript-27,eval,javascript,jest,B,completed,,compilation_error,src/parse.js,39,parser reads options,SyntaxError: Unexpected token '}',True,True,True,True,True,False,False,,,,,0.182114,0,none,0
+typescript-28,dev,typescript,vitest,B,completed,,resource_exhaustion,src/stream.ts,58,stream buffers chunks,Error: out of memory allocating buffer,True,True,True,True,True,False,False,,,,,0.201132,0,none,0
+typescript-29,eval,typescript,jest,B,completed,,assertion_failure,cache.test.ts,32,cache expires entries,"Error: expected 3 entries, received 4",True,True,True,True,True,False,False,,,,,0.189144,0,none,0
+javascript-30,dev,javascript,vitest,B,completed,,environment_mismatch,runtime/boot.js,11,worker starts,Error: unsupported Node version v14,True,True,True,True,True,False,False,,,,,0.127632,0,none,0
+typescript-31,eval,typescript,jest,B,completed,,null_reference,menu.test.tsx,9,menu selects row,TypeError: Cannot read properties of null (reading 'id'),True,False,False,True,True,False,False,,,,,0.200421,0,none,0
+javascript-32,dev,javascript,vitest,B,completed,,index_error,lib/binary.js,62,binary reads header,RangeError: offset out of bounds,True,True,True,True,True,False,False,,,,,0.127391,0,none,0
+typescript-33,dev,typescript,jest,B,completed,,timeout,api/client.ts,22,api loads record,Error: request timeout after 2000 ms,True,True,True,True,True,False,False,,,,,0.184747,0,none,0
+javascript-34,eval,javascript,vitest,B,completed,,type_mismatch,util/text.js,13,format trims text,TypeError: value.trim is not a function,True,True,True,True,True,False,False,,,,,0.134673,0,none,0
+typescript-35,eval,typescript,jest,B,completed,,assertion_failure,grid.test.ts,17,grid counts rows,AssertionError: expected 12 to equal 10,True,True,True,True,True,False,False,,,,,0.176605,0,none,0
+rust-36,dev,rust,cargo,B,completed,,index_error,src/parser.rs,42,parser::empty,panic: index out of bounds: the len is 0 but the index is 1,True,True,True,True,True,False,False,,,,,0.297606,0,none,0
+rust-37,eval,rust,cargo,B,completed,,assertion_failure,src/math.rs,17,math::round,panic: assertion `left == right` failed,True,True,True,True,True,False,False,,,,,0.168082,0,none,0
+rust-38,dev,rust,cargo,B,completed,,timeout,src/http.rs,95,http::connect,panic: connection timed out after 30s,True,True,True,True,True,False,False,,,,,0.120581,0,none,0
+rust-39,eval,rust,cargo,B,completed,,resource_exhaustion,src/buffer.rs,62,buffer::append,panic: memory allocation failed: out of memory,True,True,True,True,True,False,False,,,,,0.132489,0,none,0
+rust-40,dev,rust,cargo,B,completed,,configuration_error,src/config.rs,27,config::load,panic: missing required config: endpoint,True,True,True,True,True,False,False,,,,,0.123265,0,none,0
+rust-41,eval,rust,cargo,B,completed,,unknown,src/tree.rs,106,tree::lookup,,False,True,True,True,False,False,False,,,,,0.389124,0,none,0
+rust-42,dev,rust,cargo,B,completed,,unknown,src/bytes.rs,38,bytes::split,,False,True,True,True,False,False,False,,,,,0.317737,0,none,0
+rust-43,eval,rust,cargo,B,completed,,assertion_failure,src/lexer.rs,51,lexer::tokens,panic: assertion failed: tokens.is_empty(),True,True,True,True,True,False,False,,,,,0.159219,0,none,0
+rust-44,dev,rust,cargo,B,completed,,import_error,src/lib.rs,3,,error: [E0432]: unresolved import `crate::store`,True,True,True,,True,False,False,,,,,0.152669,0,none,0
+rust-45,eval,rust,cargo,B,completed,,compilation_error,src/count.rs,28,,error: [E0425]: cannot find value `count` in this scope,True,True,True,,True,False,False,,,,,0.176745,0,none,0
+go-46,dev,go,go,B,completed,,assertion_failure,sum_test.go,23,TestTotal,"failure: got 4, want 6",True,True,True,True,True,False,False,,,,,0.188392,0,none,0
+go-47,eval,go,go,B,completed,,timeout,client_test.go,44,TestFetch,failure: context deadline exceeded,True,True,True,True,True,False,False,,,,,0.09286,0,none,0
+go-48,dev,go,go,B,completed,,configuration_error,db_test.go,15,TestOpen,failure: missing env DB_HOST,True,True,True,True,True,False,False,,,,,0.089124,0,none,0
+go-49,eval,go,go,B,completed,,resource_exhaustion,files_test.go,83,TestWrite,failure: write /tmp/out: no space left on device,True,True,True,True,True,False,False,,,,,0.088513,0,none,0
+go-50,dev,go,go,B,completed,,compilation_error,./cache.go,51,,failure: undefined: NewEntry,True,True,True,,True,False,False,,,,,0.105758,0,none,0
+python-51,eval,python,pytest,B,completed,,passed,,,,,,,,,,False,False,,,,False,0.103796,0,none,0
+javascript-52,dev,javascript,jest,B,completed,,passed,,,,,,,,,,False,False,,,,False,0.115714,0,none,0
+rust-53,eval,rust,cargo,B,completed,,unknown,,,,,True,,,,,False,False,,,,,0.195774,0,none,0
+python-54,dev,python,pytest,B,completed,,unknown,,,,,True,,,,,False,False,,,,,0.211007,0,none,0
+python-01,eval,python,pytest,C,completed,,type_mismatch,src/calc.py,5,tests/test_calc.py::test_add,TypeError: 'int' object is not subscriptable,True,True,True,True,True,True,True,True,True,False,,915.843511,2756,mock_estimate_chars_div_4,4
+python-02,dev,python,pytest,C,completed,,index_error,lib/queue.py,72,tests/test_queue.py::test_head,IndexError: list index out of range,True,True,True,True,True,False,False,,,,,0.73294,196,mock_estimate_chars_div_4,0
+python-03,eval,python,pytest,C,completed,,null_reference,api/session.py,36,tests/test_auth.py::test_refresh,AttributeError: 'NoneType' object has no attribute 'user',True,True,True,True,True,False,False,,,,,0.351227,224,mock_estimate_chars_div_4,0
+python-04,dev,python,pytest,C,completed,,timeout,mail/client.py,102,tests/test_mail.py::test_send,TimeoutError: SMTP handshake timed out,True,True,True,True,True,False,False,,,,,0.237506,198,mock_estimate_chars_div_4,0
+python-05,eval,python,pytest,C,completed,,assertion_failure,tests/test_search.py,13,tests/test_search.py::test_empty,assertion: E       assert None == [],True,True,True,True,True,False,False,,,,,0.263455,186,mock_estimate_chars_div_4,0
+python-06,dev,python,pytest,C,completed,,configuration_error,server/settings.py,9,tests/test_server.py::test_boot,ConfigurationError: missing required env REGION,True,True,True,True,True,False,False,,,,,0.272429,210,mock_estimate_chars_div_4,0
+python-07,eval,python,pytest,C,completed,,resource_exhaustion,data/parse.py,89,tests/test_csv.py::test_large,MemoryError: unable to allocate 256 MiB,True,True,True,True,True,False,False,,,,,0.217666,200,mock_estimate_chars_div_4,0
+python-08,dev,python,pytest,C,completed,,import_error,plugins/images.py,4,tests/test_plugins.py::test_load,ModuleNotFoundError: No module named 'PIL',True,True,True,True,True,False,False,,,,,0.405449,208,mock_estimate_chars_div_4,0
+python-09,eval,python,pytest,C,completed,,environment_mismatch,bin/check.py,23,tests/test_runner.py::test_start,RuntimeError: unsupported Python version 3.8,True,True,True,True,True,False,False,,,,,0.37261,208,mock_estimate_chars_div_4,0
+python-10,dev,python,pytest,C,completed,,assertion_failure,tests/test_events.py,41,tests/test_events.py::test_order,AssertionError: 'stop' != 'start',True,True,True,True,True,False,False,,,,,0.301743,193,mock_estimate_chars_div_4,0
+python-11,eval,python,pytest,C,completed,,resource_exhaustion,db/pool.py,47,tests/test_query.py::test_connect,OSError: [Errno 24] Too many open files,True,True,True,True,True,False,False,,,,,0.297417,201,mock_estimate_chars_div_4,0
+python-12,dev,python,pytest,C,completed,,type_mismatch,billing/sum.py,12,tests/test_report.py::test_total,TypeError: unsupported operand type(s) for +: 'int' and 'str',True,True,True,True,True,False,False,,,,,0.377657,223,mock_estimate_chars_div_4,0
+python-13,eval,python,pytest,C,completed,,timeout,sync/jobs.py,77,tests/test_sync.py::test_wait,TimeoutError: deadline exceeded waiting for worker,True,True,True,True,True,False,False,,,,,0.238618,209,mock_estimate_chars_div_4,0
+python-14,dev,python,pytest,C,completed,,index_error,matrix/core.py,27,tests/test_matrix.py::test_column,IndexError: tuple index out of range,True,True,True,True,True,False,False,,,,,0.277887,201,mock_estimate_chars_div_4,0
+python-15,eval,python,unittest,C,completed,,configuration_error,auth/keys.py,18,test_sign (tests.test_auth.Suite.test_sign),RuntimeError: environment variable SIGNING_KEY not set,True,True,True,True,True,False,False,,,,,0.249915,205,mock_estimate_chars_div_4,0
+python-16,dev,python,unittest,C,completed,,import_error,io/codec.py,32,test_decode (tests.test_loader.Suite.test_decode),ImportError: cannot import name 'loads' from 'codec',True,True,True,True,True,False,False,,,,,0.198568,208,mock_estimate_chars_div_4,0
+python-17,eval,python,unittest,C,completed,,unknown,stats/core.py,15,test_mean (tests.test_stats.Suite.test_mean),,True,True,True,True,False,False,False,,,,,0.37323,177,mock_estimate_chars_div_4,0
+python-18,dev,python,unittest,C,completed,,null_reference,views/user.py,96,test_photo (tests.test_profile.Suite.test_photo),AttributeError: 'NoneType' object has no attribute 'url',True,True,True,True,True,False,False,,,,,0.234763,214,mock_estimate_chars_div_4,0
+python-19,eval,python,unittest,C,completed,,assertion_failure,tests/test_web.py,26,test_render (tests.test_web.Suite.test_render),AssertionError: 404 != 200,True,True,True,True,True,False,False,,,,,0.197356,189,mock_estimate_chars_div_4,0
+python-20,dev,python,unittest,C,completed,,resource_exhaustion,jobs/dump.py,105,test_write (tests.test_batch.Suite.test_write),OSError: [Errno 28] No space left on device,True,True,True,True,True,False,False,,,,,0.172759,201,mock_estimate_chars_div_4,0
+typescript-21,eval,typescript,jest,C,completed,,null_reference,cart.test.ts,9,cart adds item,TypeError: Cannot read properties of undefined (reading 'push'),True,False,False,True,True,False,False,,,,,0.277316,209,mock_estimate_chars_div_4,0
+javascript-22,dev,javascript,vitest,C,completed,,type_mismatch,ui/user.jsx,45,user loads avatar,TypeError: fetchAvatar is not a function,True,True,True,True,True,False,False,,,,,0.205639,169,mock_estimate_chars_div_4,0
+javascript-23,dev,javascript,jest,C,completed,,assertion_failure,invoice.test.js,21,invoice rounds cents,AssertionError: expected 5.1 to be 5.11,True,True,True,True,True,False,False,,,,,0.236765,182,mock_estimate_chars_div_4,0
+typescript-24,eval,typescript,vitest,C,completed,,timeout,net/socket.ts,72,,Error: Test timed out in 5000ms,True,True,True,False,True,False,False,,,,,0.156755,157,mock_estimate_chars_div_4,0
+javascript-25,dev,javascript,jest,C,completed,,dependency_error,router.test.js,9,router loads routes,dependency: Cannot find module 'history' from 'src/routes.js',True,False,False,True,True,False,False,,,,,0.489755,206,mock_estimate_chars_div_4,0
+typescript-26,eval,typescript,vitest,C,completed,,configuration_error,app/init.ts,14,config loads defaults,Error: Invalid config for port,True,True,True,True,True,False,False,,,,,0.217927,163,mock_estimate_chars_div_4,0
+javascript-27,eval,javascript,jest,C,completed,,compilation_error,src/parse.js,39,parser reads options,SyntaxError: Unexpected token '}',True,True,True,True,True,False,False,,,,,0.22,179,mock_estimate_chars_div_4,0
+typescript-28,dev,typescript,vitest,C,completed,,resource_exhaustion,src/stream.ts,58,stream buffers chunks,Error: out of memory allocating buffer,True,True,True,True,True,False,False,,,,,0.178508,172,mock_estimate_chars_div_4,0
+typescript-29,eval,typescript,jest,C,completed,,assertion_failure,cache.test.ts,32,cache expires entries,"Error: expected 3 entries, received 4",True,True,True,True,True,False,False,,,,,0.220121,179,mock_estimate_chars_div_4,0
+javascript-30,dev,javascript,vitest,C,completed,,environment_mismatch,runtime/boot.js,11,worker starts,Error: unsupported Node version v14,True,True,True,True,True,False,False,,,,,0.183735,168,mock_estimate_chars_div_4,0
+typescript-31,eval,typescript,jest,C,completed,,null_reference,menu.test.tsx,9,menu selects row,TypeError: Cannot read properties of null (reading 'id'),True,False,False,True,True,False,False,,,,,0.435363,206,mock_estimate_chars_div_4,0
+javascript-32,dev,javascript,vitest,C,completed,,index_error,lib/binary.js,62,binary reads header,RangeError: offset out of bounds,True,True,True,True,True,False,False,,,,,0.179269,167,mock_estimate_chars_div_4,0
+typescript-33,dev,typescript,jest,C,completed,,timeout,api/client.ts,22,api loads record,Error: request timeout after 2000 ms,True,True,True,True,True,False,False,,,,,0.188003,175,mock_estimate_chars_div_4,0
+javascript-34,eval,javascript,vitest,C,completed,,type_mismatch,util/text.js,13,format trims text,TypeError: value.trim is not a function,True,True,True,True,True,False,False,,,,,0.214952,169,mock_estimate_chars_div_4,0
+typescript-35,eval,typescript,jest,C,completed,,assertion_failure,grid.test.ts,17,grid counts rows,AssertionError: expected 12 to equal 10,True,True,True,True,True,False,False,,,,,0.222685,178,mock_estimate_chars_div_4,0
+rust-36,dev,rust,cargo,C,completed,,index_error,src/parser.rs,42,parser::empty,panic: index out of bounds: the len is 0 but the index is 1,True,True,True,True,True,False,False,,,,,0.214182,196,mock_estimate_chars_div_4,0
+rust-37,eval,rust,cargo,C,completed,,assertion_failure,src/math.rs,17,math::round,panic: assertion `left == right` failed,True,True,True,True,True,False,False,,,,,0.21319,181,mock_estimate_chars_div_4,0
+rust-38,dev,rust,cargo,C,completed,,timeout,src/http.rs,95,http::connect,panic: connection timed out after 30s,True,True,True,True,True,False,False,,,,,0.230005,176,mock_estimate_chars_div_4,0
+rust-39,eval,rust,cargo,C,completed,,resource_exhaustion,src/buffer.rs,62,buffer::append,panic: memory allocation failed: out of memory,True,True,True,True,True,False,False,,,,,0.162013,186,mock_estimate_chars_div_4,0
+rust-40,dev,rust,cargo,C,completed,,configuration_error,src/config.rs,27,config::load,panic: missing required config: endpoint,True,True,True,True,True,False,False,,,,,0.184577,178,mock_estimate_chars_div_4,0
+rust-41,eval,rust,cargo,C,completed,,unknown,src/tree.rs,106,tree::lookup,,False,True,True,True,False,False,False,,,,,0.351938,167,mock_estimate_chars_div_4,0
+rust-42,dev,rust,cargo,C,completed,,unknown,src/bytes.rs,38,bytes::split,,False,True,True,True,False,False,False,,,,,0.38635,171,mock_estimate_chars_div_4,0
+rust-43,eval,rust,cargo,C,completed,,assertion_failure,src/lexer.rs,51,lexer::tokens,panic: assertion failed: tokens.is_empty(),True,True,True,True,True,False,False,,,,,0.200601,180,mock_estimate_chars_div_4,0
+rust-44,dev,rust,cargo,C,completed,,import_error,src/lib.rs,3,,error: [E0432]: unresolved import `crate::store`,True,True,True,,True,False,False,,,,,0.183185,168,mock_estimate_chars_div_4,0
+rust-45,eval,rust,cargo,C,completed,,compilation_error,src/count.rs,28,,error: [E0425]: cannot find value `count` in this scope,True,True,True,,True,False,False,,,,,0.181843,174,mock_estimate_chars_div_4,0
+go-46,dev,go,go,C,completed,,assertion_failure,sum_test.go,23,TestTotal,"failure: got 4, want 6",True,True,True,True,True,False,False,,,,,0.146069,154,mock_estimate_chars_div_4,0
+go-47,eval,go,go,C,completed,,timeout,client_test.go,44,TestFetch,failure: context deadline exceeded,True,True,True,True,True,False,False,,,,,0.152659,164,mock_estimate_chars_div_4,0
+go-48,dev,go,go,C,completed,,configuration_error,db_test.go,15,TestOpen,failure: missing env DB_HOST,True,True,True,True,True,False,False,,,,,0.129755,156,mock_estimate_chars_div_4,0
+go-49,eval,go,go,C,completed,,resource_exhaustion,files_test.go,83,TestWrite,failure: write /tmp/out: no space left on device,True,True,True,True,True,False,False,,,,,0.140321,176,mock_estimate_chars_div_4,0
+go-50,dev,go,go,C,completed,,compilation_error,./cache.go,51,,failure: undefined: NewEntry,True,True,True,,True,False,False,,,,,0.132689,158,mock_estimate_chars_div_4,0
+python-51,eval,python,pytest,C,completed,,passed,,,,,,,,,,False,False,,,,False,0.124788,0,mock_estimate_chars_div_4,0
+javascript-52,dev,javascript,jest,C,completed,,passed,,,,,,,,,,False,False,,,,False,0.122764,0,mock_estimate_chars_div_4,0
+rust-53,eval,rust,cargo,C,completed,,unknown,,,,,True,,,,,False,False,,,,,0.274903,136,mock_estimate_chars_div_4,0
+python-54,dev,python,pytest,C,completed,,unknown,,,,,True,,,,,False,False,,,,,0.262734,133,mock_estimate_chars_div_4,0
+python-01,eval,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-02,dev,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-03,eval,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-04,dev,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-05,eval,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-06,dev,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-07,eval,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-08,dev,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-09,eval,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-10,dev,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-11,eval,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-12,dev,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-13,eval,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-14,dev,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-15,eval,python,unittest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-16,dev,python,unittest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-17,eval,python,unittest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-18,dev,python,unittest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-19,eval,python,unittest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-20,dev,python,unittest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-21,eval,typescript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-22,dev,javascript,vitest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-23,dev,javascript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-24,eval,typescript,vitest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-25,dev,javascript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-26,eval,typescript,vitest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-27,eval,javascript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-28,dev,typescript,vitest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-29,eval,typescript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-30,dev,javascript,vitest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-31,eval,typescript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-32,dev,javascript,vitest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-33,dev,typescript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-34,eval,javascript,vitest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-35,eval,typescript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-36,dev,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-37,eval,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-38,dev,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-39,eval,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-40,dev,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-41,eval,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-42,dev,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-43,eval,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-44,dev,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-45,eval,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-46,dev,go,go,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-47,eval,go,go,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-48,dev,go,go,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-49,eval,go,go,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-50,dev,go,go,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-51,eval,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-52,dev,javascript,jest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-53,eval,rust,cargo,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-54,dev,python,pytest,D,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-01,eval,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-02,dev,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-03,eval,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-04,dev,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-05,eval,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-06,dev,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-07,eval,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-08,dev,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-09,eval,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-10,dev,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-11,eval,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-12,dev,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-13,eval,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-14,dev,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-15,eval,python,unittest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-16,dev,python,unittest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-17,eval,python,unittest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-18,dev,python,unittest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-19,eval,python,unittest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-20,dev,python,unittest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-21,eval,typescript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-22,dev,javascript,vitest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-23,dev,javascript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-24,eval,typescript,vitest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-25,dev,javascript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-26,eval,typescript,vitest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-27,eval,javascript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-28,dev,typescript,vitest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-29,eval,typescript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-30,dev,javascript,vitest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-31,eval,typescript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-32,dev,javascript,vitest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-33,dev,typescript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-34,eval,javascript,vitest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+typescript-35,eval,typescript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-36,dev,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-37,eval,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-38,dev,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-39,eval,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-40,dev,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-41,eval,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-42,dev,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-43,eval,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-44,dev,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-45,eval,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-46,dev,go,go,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-47,eval,go,go,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-48,dev,go,go,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-49,eval,go,go,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+go-50,dev,go,go,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-51,eval,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+javascript-52,dev,javascript,jest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+rust-53,eval,rust,cargo,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,
+python-54,dev,python,pytest,E,not_run,No API key supplied. Offline benchmark.,,,,,,,,,,,,,,,,,,,,

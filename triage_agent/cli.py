@@ -3,21 +3,23 @@
 Examples:
     python -m triage_agent --demo                      # both scenarios, mock model, local spans
     python -m triage_agent --scenario buggy --mock-llm
-    python -m triage_agent --scenario fixed --llm openai   # needs OPENAI_API_KEY (or Ollama)
+    python -m triage_agent --scenario fixed --llm openai   # external use requires TRIAGE_ALLOW_EXTERNAL=1
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from collections import Counter
 from pathlib import Path
 
-from . import tracing
-from .agent import TriageAgent
+from .providers import DEFAULTS, Provider, ProviderError
+from .redaction import redact, mask_secrets
+from .html_report import render_html
+from .report import render_json, render_markdown
 from .llm import MockLLM, OpenAICompatLLM
 from .tools import Toolbox
+from .verification import VerificationPolicy
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REPO = ROOT / "examples" / "sample_repo"
@@ -39,15 +41,19 @@ def summarize_spans(spans: list[dict], trace_id: str | None) -> dict:
     }
 
 
-def run_one(scenario: str, llm, repo: Path, log: Path, out_dir: Path, label: str) -> dict:
+def run_one(scenario: str, llm, repo: Path, log: Path, out_dir: Path, label: str, policy=None) -> dict:
+    from . import tracing
+    from .agent import TriageAgent
+
     jsonl = out_dir / f"spans_{label}.jsonl"
     cap = tracing.init_tracing(jsonl)
-    agent = TriageAgent(llm, Toolbox(repo, log, scenario), conversation_id=f"triage-{label}")
+    agent = TriageAgent(llm, Toolbox(repo, log, scenario, policy=policy), conversation_id=f"triage-{label}")
     result = agent.run(TASK.format(log=log.name))
     tracing.flush()
     result["span_summary"] = summarize_spans(cap.spans, result["trace_id"])
     result["spans_file"] = str(jsonl.relative_to(ROOT)) if jsonl.is_relative_to(ROOT) else str(jsonl)
     result["sentry_destination"] = "sentry_cloud (SENTRY_DSN set)" if tracing.sentry_cloud_enabled() else "local_capture_only (SENTRY_DSN unset; nothing sent to Sentry)"
+    result = redact(result)
     (out_dir / f"result_{label}.json").write_text(json.dumps(result, indent=2, default=str))
     return result
 
@@ -58,10 +64,43 @@ def make_llm(kind: str):
     return OpenAICompatLLM()
 
 
+def analyze_cli(argv):
+    parser = argparse.ArgumentParser(prog="triage_agent analyze", description="Analyze a log without running code.")
+    parser.add_argument("--log", required=True, type=Path)
+    parser.add_argument("--provider", choices=DEFAULTS, default="mock")
+    parser.add_argument("--model")
+    parser.add_argument("--format", choices=("markdown", "json", "html"), default="markdown")
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        log = args.log.read_text(encoding="utf-8", errors="replace")
+        provider = Provider(args.provider, model=args.model)
+        result = provider.analyze(log)
+        if args.format == "html":
+            stats = {}
+            if provider.usage:
+                stats = dict(input_tokens=provider.usage[0], output_tokens=provider.usage[1],
+                             token_source=provider.token_source)
+            report = render_html(result, stats=stats, log=log)
+        else:
+            report = render_json(result) if args.format == "json" else render_markdown(result)
+        if args.out:
+            args.out.write_text(report, encoding="utf-8")
+        else:
+            print(report)
+    except (ProviderError, ValueError, OSError) as exc:
+        print(mask_secrets(str(exc)), file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="triage_agent", description="Trace test-failure triage with Sentry AI Agent Tracing.")
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["analyze"]:
+        return analyze_cli(argv[1:])
+    ap = argparse.ArgumentParser(epilog="Use triage_agent analyze --help for read-only log analysis.", prog="triage_agent", description="Trace test-failure triage with Sentry AI Agent Tracing.")
     ap.add_argument("--scenario", choices=["buggy", "fixed"], default="fixed")
-    ap.add_argument("--demo", action="store_true", help="run buggy and fixed back to back and write a comparison")
+    ap.add_argument("--demo", action="store_true", help="run both scenarios with unsandboxed pytest on the bundled example")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--mock-llm", dest="llm", action="store_const", const="mock", help="deterministic offline model stand-in (default)")
     g.add_argument("--llm", dest="llm", choices=["mock", "openai"], help="'openai' = any OpenAI-compatible endpoint")
@@ -69,7 +108,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repo", type=Path, default=DEFAULT_REPO)
     ap.add_argument("--log", type=Path, default=DEFAULT_LOG)
     ap.add_argument("--out", type=Path, default=ROOT / "artifacts")
+    ap.add_argument("--trusted-local", action="store_true", help="Allow unsandboxed pytest and proposed code")
+    ap.add_argument("--max-fix-attempts", type=int, default=3)
     a = ap.parse_args(argv)
+    if a.max_fix_attempts < 0:
+        ap.error("expected nonnegative attempt limit")
+    policy = VerificationPolicy(trusted_local=a.trusted_local or a.demo, max_attempts=a.max_fix_attempts)
     if not a.repo.is_dir() or not a.log.is_file():
         ap.error("provide an existing --repo directory and --log file")
     if a.demo and (a.repo.resolve() != DEFAULT_REPO.resolve() or a.log.resolve() != DEFAULT_LOG.resolve()):
@@ -80,12 +124,14 @@ def main(argv: list[str] | None = None) -> int:
     results = {}
     for sc in scenarios:
         label = sc if a.llm == "mock" else f"{sc}_{a.llm}"
-        results[sc] = run_one(sc, make_llm(a.llm), a.repo, a.log, a.out, label)
+        results[sc] = run_one(sc, make_llm(a.llm), a.repo, a.log, a.out, label, policy)
         r = results[sc]
         print(f"[{label}] verified={r['verification']['passed']} llm_calls={r['stats']['llm_calls']} "
               f"tool_calls={r['stats']['tool_calls']} tool_errors={r['stats']['tool_errors']} retries={r['stats']['retries']} "
               f"tokens_in={r['stats']['input_tokens']} tokens_out={r['stats']['output_tokens']} ({r['stats']['token_source']}) "
               f"wall_ms={r['wall_ms']} spans={r['span_summary']['spans_total']}")
+        if r["verification"]["analysis_only"]:
+            print("    analysis only (no enforced sandbox, --trusted-local required for pytest)")
         print(f"    destination: {r['sentry_destination']}")
     if a.demo:
         comp = {"llm_backend": a.llm, "scenarios": results}

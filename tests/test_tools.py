@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from triage_agent.verification import VerificationPolicy
 from triage_agent.tools import (
     Toolbox, ToolError, normalize_path_buggy, normalize_path_fixed, parse_failure_log,
 )
@@ -61,7 +62,7 @@ def test_read_source_buggy_vs_fixed():
 
 
 def test_run_tests_verification_is_deterministic():
-    tb = Toolbox(REPO, LOG, "fixed")
+    tb = Toolbox(REPO, LOG, "fixed", policy=VerificationPolicy(trusted_local=True))
     assert tb.run_tests(None)["passed"] is False
     patch = {"path": CI_PATH, "old": "return a + b[0]  # BUG: b is an int, not a sequence; should be a + b", "new": "return a + b"}
     res = tb.run_tests(patch)

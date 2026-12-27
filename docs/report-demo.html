@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type mismatch · Test triage</title><style>
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--ink:#19263b;--dim:#516078;
+ --edge:#dbe1eb;--accent:#4054bf;--add:#08704c;--del:#af3341}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10151f;--panel:#191f2c;--ink:#edf1ff;--dim:#acbad2;
+ --edge:#333d52;--accent:#a3aeff;--add:#77dfb3;--del:#ff9aab}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10151f;--panel:#191f2c;--ink:#edf1ff;--dim:#acbad2;
+ --edge:#333d52;--accent:#a3aeff;--add:#77dfb3;--del:#ff9aab}
+body{margin:auto;max-width:1040px;padding:0 5vw 48px;background:var(--bg);color:var(--ink);
+ font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--edge);font-weight:650}
+button,.badge{border:1px solid var(--edge);border-radius:6px;padding:5px 10px;
+ background:var(--panel);color:var(--dim);font:600 13px system-ui}
+button{margin-left:auto;cursor:pointer}button:hover,.demo,li::marker{color:var(--accent)}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.035em;margin:0}
+.bar{margin:30px 0 6px}h2{font-size:16px;margin:0 0 12px}
+main{margin-top:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+section{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:20px;margin-bottom:18px}
+code,pre{font:13px/1.65 ui-monospace,monospace}pre{background:var(--bg);padding:14px;
+ border-radius:6px;white-space:pre-wrap;margin:10px 0 0}
+p,small,td,li{color:var(--dim)}p{margin:10px 0 0}.plus{color:var(--add)}.minus{color:var(--del)}
+ol{padding-left:24px;margin:0}li{padding:5px 0 10px 8px}li::marker{font:bold 13px monospace}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;border-top:1px solid var(--edge);padding:8px 3px}
+:first-child:is(td,th){text-align:left}summary{cursor:pointer}
+@media(max-width:760px){main{display:block}section{padding:15px}}
+</style></head>
+<body><header>Test failure triage <span class="badge demo">Synthetic demo</span><button type="button">Toggle theme</button></header>
+<div class="bar"><h1>Type mismatch</h1><span class="badge plus">Verified fix</span></div><code>src/calc.py:5</code>
+<main><article><section><h2>Failing tests</h2><pre>tests/test_calc.py::test_add</pre>
+<p>Evidence</p><pre>TypeError: &#x27;int&#x27; object is not subscriptable</pre></section>
+<section><h2>Diagnosis</h2>The caller passes an integer for b. Indexing it with b[0] raises TypeError.<p>The sample suite covers integer addition and division.</p></section>
+<section><h2>Recommended fix</h2>Add the two integer arguments directly.<pre><span class="minus">--- a/src/calc.py</span>
+<span class="plus">+++ b/src/calc.py</span>
+<span class="">@@ -2,7 +2,7 @@</span>
+<span class=""> </span>
+<span class=""> </span>
+<span class=""> def add(a, b):</span>
+<span class="minus">-    return a + b[0]  # BUG: b is an int, not a sequence; should be a + b</span>
+<span class="plus">+    return a + b</span>
+<span class=""> </span>
+<span class=""> </span>
+<span class=""> def divide(a, b):</span></pre></section><section><details><summary>Input log</summary><pre>________ test_add ________
+tests/test_calc.py:10:
+E       TypeError: &#x27;int&#x27; object is not subscriptable
+src/calc.py:5: TypeError
+FAILED tests/test_calc.py::test_add - TypeError: &#x27;int&#x27; object is not subscriptable
+1 failed, 1 passed in 0.04s
+</pre></details></section></article><aside>
+<section><h2>Timeline</h2><ol><li>Log analyzed</li><li>Confidence · medium</li><li>Patch proposed</li><li>Focused test passed</li><li>Regression suite passed</li></ol></section>
+<section><h2>Token usage</h2>2555 total<br><small>mock estimate · characters / 4</small></section>
+<section><h2>Synthetic benchmark · eval</h2>
+<table><thead><tr><th>Run</th><th>Category</th><th>File</th></tr></thead>
+<tbody><tr><td title="Existing baseline approximation (parsers disabled)">A</td><td>7.7%</td><td>0.0%</td></tr><tr><td title="Rules">B</td><td>96.2%</td><td>92.0%</td></tr><tr><td title="Rules + mock provider / MockLLM fixture">C</td><td>96.2%</td><td>92.0%</td></tr><tr><td title="Real LLM">D</td><td colspan="2">Not run</td></tr><tr><td title="Real LLM + verification">E</td><td colspan="2">Not run</td></tr></tbody></table>
+<small>A baseline · B rules · C rules + mock · D real model · E real model + verification</small></section></aside></main>
+<script>
+const root = document.documentElement;
+document.querySelector('button').onclick = () => {
+  root.dataset.theme = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
+};
+</script></body></html>
