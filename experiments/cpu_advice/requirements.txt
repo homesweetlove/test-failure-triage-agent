@@ -1,0 +1,3 @@
+# Optional experiment environment only. Not a dependency of the Action or CLI.
+pytest==9.2.0
+llama-cpp-python==0.3.38

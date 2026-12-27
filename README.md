@@ -133,9 +133,11 @@ Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only p
 
 ## Benchmarks
 
+[Three-model CPU comparison](experiments/cpu_advice/README.md) · The parser and Qwen2.5 1.5B each classified 10/15 cases correctly. The 1.5B model produced a useful cause and check for 6/10 new Python fixtures and 0/5 previously used public logs. These are exploratory single-reviewer results.
+
 [Paired Python checks](docs/PYTHON_CONTROLS.md) exercise 50 passing runs and 50 intentionally failing runs. These generated controls measure failure detection separately from category accuracy.
 
-Accuracy measures how often the **rule-based classifier** matched the labeled failure category. The local model pilot tested advice only. The mock uses scripted responses.
+Accuracy measures how often the **rule-based classifier** matched the labeled failure category. The separate model comparison above uses different inputs. The mock uses scripted responses.
 
 ### Original real logs · 105 cases
 
