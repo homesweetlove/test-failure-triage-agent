@@ -120,6 +120,18 @@ The [dataset](benchmark_real/README.md) contains 105 failure logs excerpted from
 
 Run `python3 benchmark_real/evaluate.py` offline to reproduce the scores.
 
+### Real-LLM benchmark (Gemini free tier / local Ollama)
+
+One command, dry run by default (estimate only, nothing sent):
+
+```bash
+python -m triage_agent.benchmark_llm --provider gemini   # or --provider ollama
+TRIAGE_ALLOW_EXTERNAL=1 GEMINI_API_KEY=... python -m triage_agent.benchmark_llm --provider gemini --yes
+python -m triage_agent.benchmark_llm --provider ollama --yes   # local, default llama3.2
+```
+
+Safeguards: only free-tier Gemini models (allowlist, e.g. `gemini-2.5-flash`) and loopback Ollama are accepted — paid providers/models and remote Ollama URLs are refused; execution needs `--yes` plus `TRIAGE_ALLOW_EXTERNAL=1` for external calls; keys come from the environment only; logs are masked before sending; defaults cap the run at 20 language-stratified eval cases, 2,048 tokens/case and 40,960 total, with a 6s delay between Gemini requests and immediate abort (no retries) on HTTP 429/quota. Results (accuracy, latency, tokens, errors; labelled `real_llm` vs `mock`) land in `benchmark_real/llm_results/<provider>_<model>/results.json` + `results.csv`. Use a Gemini key from a project **without billing** — a billed project can be charged beyond free quota. See [benchmark_real/README.md](benchmark_real/README.md#real-llm-benchmark).
+
 ## Architecture
 
 ```mermaid

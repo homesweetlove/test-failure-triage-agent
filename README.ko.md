@@ -120,6 +120,18 @@ A는 항상 unknown을 반환하는 근사 기준선입니다. C는 소스가 �
 
 `python3 benchmark_real/evaluate.py`로 오프라인에서 결과를 재현할 수 있습니다.
 
+### 실제 LLM 벤치마크 (Gemini 무료 티어 / 로컬 Ollama)
+
+한 줄 명령이며, 기본은 dry-run(예상치만 출력, 아무것도 전송하지 않음)입니다.
+
+```bash
+python -m triage_agent.benchmark_llm --provider gemini   # 또는 --provider ollama
+TRIAGE_ALLOW_EXTERNAL=1 GEMINI_API_KEY=... python -m triage_agent.benchmark_llm --provider gemini --yes
+python -m triage_agent.benchmark_llm --provider ollama --yes   # 로컬, 기본 llama3.2
+```
+
+안전장치: 무료 티어 Gemini 모델 허용목록(예: `gemini-2.5-flash`)과 루프백 Ollama만 허용하고 유료 제공자·모델과 원격 Ollama URL은 거부합니다. 실행에는 `--yes`가 필요하고 외부 호출은 `TRIAGE_ALLOW_EXTERNAL=1`도 필요합니다. 키는 환경변수에서만 읽고, 로그는 전송 전에 마스킹합니다. 기본 상한은 언어별로 고른 eval 20건, 건당 2,048토큰, 총 40,960토큰이며 Gemini 요청 사이에는 6초 간격을 두고 HTTP 429/쿼터 오류 시 재시도 없이 즉시 중단합니다. 결과(정확도·지연·토큰·오류, `real_llm`/`mock` 구분)는 `benchmark_real/llm_results/<provider>_<model>/results.json`과 `results.csv`에 저장됩니다. Gemini 키는 **결제가 연결되지 않은** 프로젝트의 키를 쓰세요. 결제가 연결된 프로젝트는 무료 쿼터 초과 시 과금될 수 있습니다. 자세한 내용은 [benchmark_real/README.md](benchmark_real/README.md#real-llm-benchmark)를 보세요.
+
 ## 아키텍처
 
 ```mermaid

@@ -115,13 +115,20 @@ def pct(x) -> str:
 
 def main() -> int:
     cases = json.loads((HERE / "cases.json").read_text())
+    # Cases whose log text was removed in the license audit (log: null, see
+    # license_audit.json) keep their metadata/expected label but cannot be
+    # evaluated; skip them and report the exclusion explicitly.
+    evaluated = [c for c in cases if c.get("log")]
+    skipped = [c["id"] for c in cases if not c.get("log")]
     report: dict = {"cases": len(cases),
+                    "evaluated_cases": len(evaluated),
+                    "skipped_log_excluded_cases": skipped,
                     "note": "rules = triage_agent.parsers; rules+mock = scripted "
                             "mock provider, NOT a real LLM",
                     "conditions": {}}
     all_rows = []
     for condition in ("rules", "rules+mock"):
-        rows = [run_case(c, condition) for c in cases]
+        rows = [run_case(c, condition) for c in evaluated]
         all_rows += rows
         report["conditions"][condition] = {
             "overall": summarize(rows),
@@ -139,8 +146,12 @@ def main() -> int:
     (HERE / "results.csv").write_text(buf.getvalue())
 
     lines = ["# Real-log benchmark results", "",
-             f"{len(cases)} real failure-log excerpts from public GitHub issues "
-             "(see README.md for provenance and limits).", "",
+             f"{len(evaluated)} of {len(cases)} real failure-log excerpts from "
+             "public GitHub issues evaluated (see README.md for provenance and "
+             f"limits). {len(skipped)} cases are skipped because their log text "
+             "was removed in the 2026-12-28 license audit (metadata and labels "
+             "retained in cases.json; manifest in license_audit.json): "
+             + (", ".join(skipped) if skipped else "none") + ".", "",
              "**`rules+mock` is a scripted deterministic mock, not a real LLM.** "
              "No real LLM was run.", ""]
     for condition, data in report["conditions"].items():
@@ -185,6 +196,8 @@ def main() -> int:
               "Re-collect: `python3 benchmark_real/collect.py candidates && "
               "python3 benchmark_real/collect.py build` (network, cached).", ""]
     (HERE / "RESULTS.md").write_text("\n".join(lines))
+    print(f"evaluated {len(evaluated)}/{len(cases)} cases; "
+          f"skipped {len(skipped)} log-excluded: {', '.join(skipped)}")
     for condition, data in report["conditions"].items():
         o = data["overall"]
         print(condition, "n=", o["n"], "acc=", pct(o["category_accuracy"]),

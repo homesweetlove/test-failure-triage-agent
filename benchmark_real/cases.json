@@ -12,7 +12,7 @@
    "issue_number": 2791,
    "title": "test(assistant): two connector access tests fail intermittently",
    "created_at": "2026-12-15T14:34:03Z",
-   "commit_sha": null,
+   "commit_sha": "52537c41317cc52201a21ef964824bba0c4ca8a8",
    "license": "GPL-3.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -82,7 +82,7 @@
    "issue_number": 1265,
    "title": "proto: make test fails in its -race pass: TestBFloat16_ExhaustiveFloat32ToBFloat16 exceeds the 5m timeout",
    "created_at": "2026-12-04T08:21:23Z",
-   "commit_sha": null,
+   "commit_sha": "d9ee203084e4e630b10e8fc2af1a6203e7be69ab",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -116,7 +116,7 @@
    "issue_number": 1319,
    "title": "cht: the t.Cleanup of cht.New hangs after the server writes a log line longer than 64 KiB",
    "created_at": "2026-12-11T13:19:47Z",
-   "commit_sha": null,
+   "commit_sha": "745d45b6998dfb4333cb11511bedbe19ba56fb03",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -254,7 +254,7 @@
    "issue_number": 18285,
    "title": "util/env: `LookupEnvFloatOr` Silently Accepts Non-Finite IEEE-754 Floats (`NaN`, `+Inf`, `-Inf`, `Infinity`)",
    "created_at": "2026-12-27T09:12:42Z",
-   "commit_sha": null,
+   "commit_sha": "8f575eb7ae40d50c9bccc5d106e6c777d1c9c24d",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -280,7 +280,7 @@
   "language": "go",
   "framework_hint": "go",
   "split": "dev",
-  "log": "Failed in `e2e-ui`, then passed on one rerun with no edit (`scripts/gotest`).\n\nCommit: 62cbba1\nLoad at the failure: ` 7:12  up 16 mins, 1 user, load averages: 8.77 12.54 13.50`\nRecords: `.test-results/e2e-ui/20261223-070542`\n\nOutput of the failed run:\n\n=== RUN   TestUI/settings.17\n    ui_test.go:587: waited 0s for a slot\n    ui_test.go:598: fakeslack: this config dir's Keychain service is \"Claude Code-credentials-31e648d3\"\n    ui_test.go:656: set up in 55ms\n    ui_test.go:661: ran 1.005s\n    ui_test.go:663: playwright failed: Error: expect(received).toBe(expected) // Object.is equality\n\n        Expected: 64\n        Received: 63.99546813964844\n--- FAIL: TestUI/settings.17 (328.19s)",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/bhanuprakaash/reef-bot/issues/433",
@@ -288,7 +288,7 @@
    "issue_number": 433,
    "title": "flaky: e2e TestUI/settings.17",
    "created_at": "2026-12-23T07:12:54Z",
-   "commit_sha": null,
+   "commit_sha": "62cbba17d4cece8f1f055fd07d3b173ba7b590fe",
    "license": "unknown",
    "license_source": "not determined (repo page HTTP 200, no spdxId)"
   },
@@ -307,6 +307,12 @@
    "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:>2022-01-01",
    "signature_hits": 6,
    "excerpt_lines": 18
+  },
+  "log_excluded": {
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "found_license": "unknown (no license found)",
+   "source_url": "https://github.com/bhanuprakaash/reef-bot/issues/433",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/bhanuprakaash/reef-bot/issues/433 (or GET https://api.github.com/repos/bhanuprakaash/reef-bot/issues/433), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-12-23T07:12:54Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -322,7 +328,7 @@
    "issue_number": 6292,
    "title": "internal/rangekey: missing bounds check in decodeVarstring panics on truncated range keys",
    "created_at": "2026-12-27T13:30:09Z",
-   "commit_sha": null,
+   "commit_sha": "cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d",
    "license": "BSD-3-Clause",
    "license_source": "github.com repo page spdxId"
   },
@@ -356,7 +362,7 @@
    "issue_number": 6293,
    "title": "internal/rangekey: uint64 addition overflow in DecodeEndKey bypasses bounds check and panics",
    "created_at": "2026-12-27T13:30:09Z",
-   "commit_sha": null,
+   "commit_sha": "cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d",
    "license": "BSD-3-Clause",
    "license_source": "github.com repo page spdxId"
   },
@@ -390,7 +396,7 @@
    "issue_number": 8007,
    "title": "Flaky test: TestIngesterOwnedSeriesLimit/owned_series_off (arm64)",
    "created_at": "2026-12-08T15:46:12Z",
-   "commit_sha": null,
+   "commit_sha": "03ca7acb2b6d9b02ee0a518a5635b4441bff127b",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -416,7 +422,7 @@
   "language": "go",
   "framework_hint": "go",
   "split": "eval",
-  "log": "## Flaky Test\n\n* **Test Name:** `Build&Test / filebeat-goIntegTest / TestFilestreamSymlinkRemoved – github.com/elastic/beats/v7/filebeat/input/filestream`\n* **Artifact Link:** https://beats-ci.elastic.co/blue/organizations/jenkins/Beats%2Fbeats%2Fmain/detail/main/500/\n* **PR:** None\n* **Commit:** 8a94602860729db5c86eaf01ddb5eb8a78dd9d37\n\n\n### Error details\nFailed\n\n\n### Stack Trace\n=== RUN   TestFilestreamSymlinkRemoved\n    input_integration_test.go:881:\n        \tError Trace:\tenvironment_test.go:211\n        \t            \t\t\t\tinput_integration_test.go:881\n        \tError:      \tNot equal:\n        \t            \texpected: 22\n        \t            \tactual  : 11\n        \tTest:       \tTestFilestreamSymlinkRemoved\n--- FAIL: TestFilestreamSymlinkRemoved (2.00s)",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/elastic/beats/issues/31736",
@@ -424,9 +430,9 @@
    "issue_number": 31736,
    "title": "Flaky Test [Build&Test / filebeat-goIntegTest / TestFilestreamSymlinkRemoved – github.com/elastic/beats/v7/filebeat/input/filestream]",
    "created_at": "2022-05-24T17:11:59Z",
-   "commit_sha": null,
-   "license": "NOASSERTION",
-   "license_source": "github.com repo page spdxId"
+   "commit_sha": "8a94602860729db5c86eaf01ddb5eb8a78dd9d37",
+   "license": "Apache-2.0 / Elastic-2.0 (path-dependent)",
+   "license_source": "license audit 2026-12-28: api.github.com/repos/elastic/beats/license + LICENSE.txt (see license_audit.json)"
   },
   "expected": {
    "category": "flaky_test",
@@ -443,6 +449,12 @@
    "query": "language:go type:issue in:body \"Error Trace:\" \"Not equal\" created:>2022-01-01",
    "signature_hits": 2,
    "excerpt_lines": 22
+  },
+  "log_excluded": {
+   "reason": "Resolved as mixed/path-dependent, but which terms cover the code behind this log excerpt cannot be determined from the issue, and the Elastic License is source-available with use restrictions (not an OSI open-source license). Redistribution basis for this excerpt judged unclear.",
+   "found_license": "Apache-2.0 outside x-pack / Elastic License inside x-pack (path-dependent)",
+   "source_url": "https://github.com/elastic/beats/issues/31736",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/elastic/beats/issues/31736 (or GET https://api.github.com/repos/elastic/beats/issues/31736), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2022-05-24T17:11:59Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -528,7 +540,7 @@
    "issue_number": 1059,
    "title": "error: Nil Pointer Dereference Panic in Exported `ErrUnsupported*PositionType` Functions",
    "created_at": "2026-12-27T09:04:46Z",
-   "commit_sha": null,
+   "commit_sha": "edee2f91616c6d73112a13e7c0dbde72ce938877",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -564,7 +576,7 @@
    "issue_number": 7456,
    "title": "internal/tmpl: WithBuildOptions panics with nil pointer dereference when opts.Target is nil",
    "created_at": "2026-12-26T22:14:00Z",
-   "commit_sha": null,
+   "commit_sha": "a086113c26b60d595d4794ade83f8842ea30b421",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -598,7 +610,7 @@
    "issue_number": 1185,
    "title": "[BUG]: `x = (x:gsub(...))` on the last parameter of a function leaves a Go nil in `x`, and the next use fails with `invalid memory address or nil pointer dereference`",
    "created_at": "2026-12-26T09:36:11Z",
-   "commit_sha": null,
+   "commit_sha": "e965305cc60831ec44207d55bf4f6f70614feb53",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -632,7 +644,7 @@
    "issue_number": 14697,
    "title": "Flaky Test: go/pools TestMaxLifetime",
    "created_at": "2023-12-06T08:54:37Z",
-   "commit_sha": null,
+   "commit_sha": "3363176f6ad24e90dcdf9f316c1d57dbff6a29a5",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -668,7 +680,7 @@
    "issue_number": 756,
    "title": "dive/analysis: Nil Pointer Dereference Panic When `Analyze` Is Called with a `nil` Context",
    "created_at": "2026-12-27T10:00:06Z",
-   "commit_sha": null,
+   "commit_sha": "a998451ea66676a37ec7fe690e0256db0f839004",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -738,7 +750,7 @@
    "issue_number": 6309,
    "title": "v3.0.0-beta.3: jest fails on a clean checkout (GameSubMenu test mocks missing module, LogSettings tests lack humbleBundle in mock context)",
    "created_at": "2026-12-18T21:37:22Z",
-   "commit_sha": null,
+   "commit_sha": "f2fc3e3ce294c1d9adfa4b810de5dd558e969342",
    "license": "GPL-3.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -772,7 +784,7 @@
    "issue_number": 66,
    "title": "Timing assertions in DcmtkProcess and abort-signal tests fail on a loaded machine",
    "created_at": "2026-12-08T00:41:01Z",
-   "commit_sha": null,
+   "commit_sha": "4725e5dee563a214705a0017456f2335fde69ca8",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -807,8 +819,8 @@
    "title": "test: expo-modules-core 未解決により npm test が失敗する",
    "created_at": "2026-07-23T18:02:27Z",
    "commit_sha": null,
-   "license": "unknown",
-   "license_source": "not determined (repo page HTTP 200, no spdxId)"
+   "license": "MIT",
+   "license_source": "license audit 2026-12-28: package.json license field, no LICENSE file (see license_audit.json)"
   },
   "expected": {
    "category": "dependency_error",
@@ -840,7 +852,7 @@
    "issue_number": 770,
    "title": "Full Jest suite: the worker that ends on ifc4x3_step_model.test.js hits V8's 2 GB heap limit (on main)",
    "created_at": "2026-11-07T02:45:37Z",
-   "commit_sha": null,
+   "commit_sha": "8804e1995e4c3f6995ab80f29350e7acba25a001",
    "license": "AGPL-3.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -1010,7 +1022,7 @@
    "issue_number": 94,
    "title": "Unable to run test due to \"Error [ERR_MODULE_NOT_FOUND]: Cannot find module *.mjs\"",
    "created_at": "2024-04-10T09:44:21Z",
-   "commit_sha": null,
+   "commit_sha": "66a0909717894af09b3c613d77668f329dfceaf4",
    "license": "BSD-2-Clause",
    "license_source": "github.com repo page spdxId"
   },
@@ -1036,7 +1048,7 @@
   "language": "javascript",
   "framework_hint": "jest",
   "split": "eval",
-  "log": "jest\n\n FAIL  tests/token.test.js\n  token\n    ✕ can create and issue tokens (736ms)\n    ✕ can transfer tokens (543ms)\n    ✕ can load balances from JSON files (567ms)\n\n  ● token › can create and issue tokens\n\n    Internal Service Error (500): wasm allocation failed (N5eosio2vm14wasm_bad_allocE) - rethrow wasm allocation failed:  @hydra_plugin.cpp:163::push_transaction\n\n      at ServerApi.apiRequest (node_modules/@klevoya/hydra/lib/main/api.js:76:23)\n\n  ● token › can create and issue tokens\n\n    expect.assertions(2)\n\n    Expected two assertions to be called but received zero assertion calls.\n\n      25 |\n      26 |   it(\"can create and issue tokens\", async () => {\n27 |     expect.assertions(2);\n         |            ^\n      28 |\n      29 |     await tester.contract.create({\n      30 |       issuer: user1.accountName,\n\n      at Object.<anonymous> (tests/token.test.js:27:12)\n\n  ● token › can transfer tokens\n\n    Internal Service Error (500): wasm allocation failed (N5eosio2vm14wasm_bad_allocE) - rethrow wasm allocation failed:  @hydra_plugin.cpp:163::push_transaction\n\n      at ServerApi.apiRequest (node_modules/@klevoya/hydra/lib/main/api.js:76:23)\n\n  ● token › can transfer tokens",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/klevoya/docs/issues/9",
@@ -1063,6 +1075,12 @@
    "query": "language:javascript type:issue in:body jest \"Test Suites:\" \"failed\" created:>2022-01-01",
    "signature_hits": 7,
    "excerpt_lines": 37
+  },
+  "log_excluded": {
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "found_license": "unknown (no license found)",
+   "source_url": "https://github.com/klevoya/docs/issues/9",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/klevoya/docs/issues/9 (or GET https://api.github.com/repos/klevoya/docs/issues/9), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2023-08-18T14:00:56Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -1078,7 +1096,7 @@
    "issue_number": 1818,
    "title": "models/konnectorFolder: buildFolderPath throws \"getAccountName(...).replace is not a function\" when the account name is not a string (number, object, null)",
    "created_at": "2026-11-04T11:31:18Z",
-   "commit_sha": null,
+   "commit_sha": "0619509d0618d695c92265c1f0cfecba3225aeb6",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -1112,7 +1130,7 @@
    "issue_number": 1825,
    "title": "models/manifest: getIdentifier / sanitize / buildAccount throw a TypeError when manifest fields is null or holds a null field",
    "created_at": "2026-11-04T11:33:00Z",
-   "commit_sha": null,
+   "commit_sha": "0619509d0618d695c92265c1f0cfecba3225aeb6",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -1182,7 +1200,7 @@
    "issue_number": 1878,
    "title": "The test helper's `render` throws on an element whose child is text",
    "created_at": "2026-10-29T00:28:36Z",
-   "commit_sha": null,
+   "commit_sha": "90fc768e6afd400e0ef0c47c4cd2bfb12ea98d9d",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -1278,7 +1296,7 @@
   "language": "javascript",
   "framework_hint": "jest",
   "split": "eval",
-  "log": "at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)\n      at Object.<anonymous> (jest.setup.ts:5:1)\n\nFAIL src/app/layout.test.tsx\n  ● Test suite failed to run\n\n    Cannot find module '@testing-library/jest-dom' from 'jest.setup.ts'\n\n\n\n      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)\n      at Object.<anonymous> (jest.setup.ts:5:1)\n\nFAIL components/PageIntro.test.tsx\n  ● Test suite failed to run\n\n    Cannot find module '@testing-library/jest-dom' from 'jest.setup.ts'\n\n\n\n      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)\n      at Object.<anonymous> (jest.setup.ts:5:1)\n\nFAIL src/app/llms.txt/route.test.ts\n  ● Test suite failed to run\n\n    Cannot find module '@testing-library/jest-dom' from 'jest.setup.ts'\n\n\n\n      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)\n      at Object.<anonymous> (jest.setup.ts:5:1)\n\nTest Suites: 14 failed, 14 total\nTests:       0 total\nSnapshots:   0 total\nTime:        1.964 s",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/sandeep-miriyala/AIHACK/issues/3",
@@ -1286,7 +1304,7 @@
    "issue_number": 3,
    "title": "Auto update: build failed",
    "created_at": "2026-10-31T05:08:07Z",
-   "commit_sha": null,
+   "commit_sha": "ce2dab659e427d3691a906b0a9c8cad6dadb8007",
    "license": "unknown",
    "license_source": "not determined (repo page HTTP 200, no spdxId)"
   },
@@ -1305,6 +1323,12 @@
    "query": "type:issue in:body jest \"Cannot find module\" \"FAIL\" created:>2022-01-01",
    "signature_hits": 10,
    "excerpt_lines": 37
+  },
+  "log_excluded": {
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "found_license": "unknown (no license found)",
+   "source_url": "https://github.com/sandeep-miriyala/AIHACK/issues/3",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/sandeep-miriyala/AIHACK/issues/3 (or GET https://api.github.com/repos/sandeep-miriyala/AIHACK/issues/3), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-10-31T05:08:07Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -1494,7 +1518,7 @@
    "issue_number": 17977,
    "title": "API answers HTTP 500 with a traceback instead of 400 for malformed /prompt, /interrupt and /upload/mask requests",
    "created_at": "2026-11-25T07:23:20Z",
-   "commit_sha": null,
+   "commit_sha": "cab5f4e13b83c58482cd514afb22ca925e117638",
    "license": "GPL-3.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -1598,7 +1622,7 @@
    "issue_number": 76,
    "title": "Release v1.7.0 failed",
    "created_at": "2026-12-24T23:39:23Z",
-   "commit_sha": null,
+   "commit_sha": "d5b61e44a0bb6fcc537784f19e9470722d08c8e9",
    "license": "GPL-3.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -1632,7 +1656,7 @@
    "issue_number": 1043,
    "title": "SARIF file links break for filenames containing special characters",
    "created_at": "2026-12-11T16:41:04Z",
-   "commit_sha": null,
+   "commit_sha": "322628525840b6b1940f1aaf731812ff1e459493",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -1666,7 +1690,7 @@
    "issue_number": 1044,
    "title": "SARIF issue-template location points to README or a directory",
    "created_at": "2026-12-11T16:41:32Z",
-   "commit_sha": null,
+   "commit_sha": "322628525840b6b1940f1aaf731812ff1e459493",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -1700,7 +1724,7 @@
    "issue_number": 319,
    "title": "Windows CI: `test_quitting_ends_everything_a_helper_started` sometimes fails with MemoryError",
    "created_at": "2026-11-18T15:10:06Z",
-   "commit_sha": null,
+   "commit_sha": "fc03e59dbdf38f51cf2fc1776cca7e07d5eb39ac",
    "license": "AGPL-3.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -1804,9 +1828,9 @@
    "issue_number": 1,
    "title": "Nightly frame-evidence contracts FAILED",
    "created_at": "2026-10-06T09:31:30Z",
-   "commit_sha": null,
-   "license": "NOASSERTION",
-   "license_source": "github.com repo page spdxId"
+   "commit_sha": "959720de127b93697862fa4a17cb2d3b0c1da991",
+   "license": "MIT",
+   "license_source": "license audit 2026-12-28: LICENSE file text via api.github.com/repos/gbtweilai-star/GBT-V9/license"
   },
   "expected": {
    "category": "import_error",
@@ -1874,7 +1898,7 @@
    "issue_number": 1449,
    "title": "memory_guard: after a single runaway the next test's setup can MemoryError before the guard re-arms (flaky, python-matrix #167)",
    "created_at": "2026-09-14T08:26:07Z",
-   "commit_sha": null,
+   "commit_sha": "62f00532ad0f87bb4a87e8e9fa489d6b35382ab6",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -1900,7 +1924,7 @@
   "language": "python",
   "framework_hint": "pytest",
   "split": "eval",
-  "log": "1. Check out commit `f7ddc0ba3` in the worktree, and put `.venv\\Scripts` on `PATH`.\n2. Run `python -m pytest tests\\unit\\mist_access_auth_operator -q -p no:cacheprovider --timeout=120 -rfE`.\n3. Observe `1 failed, 417 passed, 1 skipped, 1 warning in 326.52s (0:05:26)`.\n\nIsolated rerun selector: `tests\\unit\\mist_access_auth_operator\\login\\test_operator_web.py::test_real_worker_expired_session_resolves_to_signed_out -q -p no:cacheprovider --tb=long`. Result: 1 passed, 1 warning in 7.56s.\n\n### Relevant log output\n\n___________ test_real_worker_expired_session_resolves_to_signed_out ___________\nC:\\Users\\<user>\\OneDrive - Hewlett Packard Enterprise\\copilot-worktrees\\MistHelper\\jmorrison-juniper-cudd..45be7cda\\tests\\unit\\mist_access_auth_operator\\login\\test_operator_web.py:1059: in test_real_worker_expired_session_resolves_to_signed_out\n    token = <redacted>  # Session token\nC:\\Users\\<user>\\OneDrive - Hewlett Packard Enterprise\\copilot-worktrees\\MistHelper\\jmorrison-juniper-cudd..45be7cda\\tests\\unit\\mist_access_auth_operator\\login\\test_operator_web.py:215: in _cookie_value\n    return header.split(\";\", 1)[0].split(\"=\", 1)[1]  # Text between the name and the first attribute\nE   IndexError: list index out of range\nFAILED tests/unit/mist_access_auth_operator/login/test_operator_web.py::test_real_worker_expired_session_resolves_to_signed_out\n======= 1 failed, 417 passed, 1 skipped, 1 warning in 326.52s (0:05:26) =======\n\nThe full log file is `unit-remainder-mist_access_auth_operator-5515.log` in the session files folder.",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/jmorrison-juniper/MistHelper/issues/5565",
@@ -1909,8 +1933,8 @@
    "title": "Test failure: test_real_worker_expired_session_resolves_to_signed_out",
    "created_at": "2026-12-22T21:51:24Z",
    "commit_sha": null,
-   "license": "NOASSERTION",
-   "license_source": "github.com repo page spdxId"
+   "license": "CC-BY-NC-SA-4.0",
+   "license_source": "license audit 2026-12-28: LICENSE file via api.github.com/repos/jmorrison-juniper/MistHelper/license"
   },
   "expected": {
    "category": "index_error",
@@ -1930,6 +1954,12 @@
    "query": "language:python type:issue in:body pytest \"IndexError\" \"FAILED\" created:>2022-01-01",
    "signature_hits": 5,
    "excerpt_lines": 18
+  },
+  "log_excluded": {
+   "reason": "NonCommercial + ShareAlike terms are incompatible with unrestricted public redistribution of this benchmark (downstream commercial use cannot be ruled out, and ShareAlike would impose same-license terms on adaptations). Basis for keeping the excerpt judged unclear/restrictive.",
+   "found_license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+   "source_url": "https://github.com/jmorrison-juniper/MistHelper/issues/5565",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/jmorrison-juniper/MistHelper/issues/5565 (or GET https://api.github.com/repos/jmorrison-juniper/MistHelper/issues/5565), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-12-22T21:51:24Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -1937,7 +1967,7 @@
   "language": "python",
   "framework_hint": "pytest",
   "split": "eval",
-  "log": "### Steps to reproduce\n\n1. Supply a response with only an integer status of 200, 403, or 503.\n2. Run `python -m pytest tests/unit/config/standalone/foundation/support/registry/test_msp_privilege_detection.py -k 'without_body or invalid_status_types or missing_name_failure' -q --show-capture=no --tb=short`.\n3. Check that the lookup fails and that its one warning retains the status.\n\n### Relevant log output\n\nE   AssertionError: assert (1 == 1 and 'HTTP 200.' in 'MSP profile lookup failed: getSelf returned no response.')\nE   AssertionError: assert (1 == 1 and 'HTTP 403.' in 'MSP profile lookup failed: getSelf returned no response.')\nE   AssertionError: assert (1 == 1 and 'HTTP 503.' in 'MSP profile lookup failed: getSelf returned no response.')\nFAILED tests/unit/config/standalone/foundation/support/registry/test_msp_privilege_detection.py::test_lookup_records_status_without_body[200]\nFAILED tests/unit/config/standalone/foundation/support/registry/test_msp_privilege_detection.py::test_lookup_records_status_without_body[403]\nFAILED tests/unit/config/standalone/foundation/support/registry/test_msp_privilege_detection.py::test_lookup_records_status_without_body[503]\n3 failed, 6 passed, 48 deselected, 1 warning in 7.55s",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/jmorrison-juniper/MistHelper/issues/5740",
@@ -1945,9 +1975,9 @@
    "issue_number": 5740,
    "title": "Test failure: test_lookup_records_status_without_body loses the profile HTTP status",
    "created_at": "2026-12-27T18:11:06Z",
-   "commit_sha": null,
-   "license": "NOASSERTION",
-   "license_source": "github.com repo page spdxId"
+   "commit_sha": "6be1d947ab3293c89781cd94511dcdfeb3cd2a9e",
+   "license": "CC-BY-NC-SA-4.0",
+   "license_source": "license audit 2026-12-28: LICENSE file via api.github.com/repos/jmorrison-juniper/MistHelper/license"
   },
   "expected": {
    "category": "assertion_failure",
@@ -1964,6 +1994,12 @@
    "query": "language:python type:issue in:body pytest \"FAILED\" \"AssertionError\" created:>2022-01-01",
    "signature_hits": 7,
    "excerpt_lines": 15
+  },
+  "log_excluded": {
+   "reason": "NonCommercial + ShareAlike terms are incompatible with unrestricted public redistribution of this benchmark (downstream commercial use cannot be ruled out, and ShareAlike would impose same-license terms on adaptations). Basis for keeping the excerpt judged unclear/restrictive.",
+   "found_license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+   "source_url": "https://github.com/jmorrison-juniper/MistHelper/issues/5740",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/jmorrison-juniper/MistHelper/issues/5740 (or GET https://api.github.com/repos/jmorrison-juniper/MistHelper/issues/5740), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-12-27T18:11:06Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -1979,7 +2015,7 @@
    "issue_number": 1081,
    "title": "[Bug] CLI crashes with TypeError when running `ianvs -f` without a path or with an empty YAML file",
    "created_at": "2026-12-15T17:40:01Z",
-   "commit_sha": null,
+   "commit_sha": "f3f69d20dc8d7f0c39087f4cf938ec61afb89e99",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -2014,8 +2050,8 @@
    "title": "AttributeError: 'RenderSettings' object has no attribute 'use_bake_multires' when baking normal map from sculpt",
    "created_at": "2026-10-19T15:56:44Z",
    "commit_sha": null,
-   "license": "NOASSERTION",
-   "license_source": "github.com repo page spdxId"
+   "license": "GPL-3.0-or-later (source) / CC0-1.0 (assets)",
+   "license_source": "license audit 2026-12-28: LICENSE.md via api.github.com/repos/makehumancommunity/mpfb2/license"
   },
   "expected": {
    "category": "null_reference",
@@ -2075,7 +2111,7 @@
   "language": "python",
   "framework_hint": "pytest",
   "split": "dev",
-  "log": "File \"/home/<user>/.var/app/com.calibre_ebook.calibre/config/calibre/plugins/DeDRM.zip/ineptpdf.py\", line 315, in seek\n    self.fp.seek(pos)\n    ~~~~~~~~~~~~^^^^^\nTypeError: 'TypeError' object cannot be interpreted as an integer\nACSM Input v0.1.1: Plugin returned nothing - skipping\nSyntax Error: Couldn't find the 'EBX_HANDLER' security handler\npdfinfo errored out with return code: 1\nTraceback (most recent call last):\n  File \"/app/lib64/calibre/calibre/customize/ui.py\", line 556, in get_file_type_metadata\n    mi = plugin.get_metadata(stream, ftype.lower().strip())\n  File \"/app/lib64/calibre/calibre/customize/builtins.py\", line 340, in get_metadata\n    return get_metadata(stream)\n  File \"/app/lib64/calibre/calibre/ebooks/metadata/pdf.py\", line 141, in get_metadata\n    raise ValueError('Could not read info dict from PDF')\nValueError: Could not read info dict from PDF\nFailed to count pages in book: 48 PDF with error:\nTraceback (most recent call last):\n  File \"/app/lib64/calibre/calibre/library/page_count.py\", line 42, in count_pages_pdf\n    return get_page_count(pathtoebook)\n  File \"/app/lib64/calibre/calibre/utils/podofo/__init__.py\", line 187, in get_page_count\n    p.load(raw)\n    ~~~~~~^^^^^\npodofo.Error: PdfErrorCode::UnsupportedFilter\nCallstack:t#0 Error Source: private/PdfParser.cpp(753), Information: Error while loading object 2847 0 R\nt#1 Error Source: main/PdfEncrypt.cpp(428), Information: Unsupported encryption filter: EBX_HANDLER\nFile: private/PdfParser.cpp Line: 753 Error while loading object 2847 0 R\nFile: main/PdfEncrypt.cpp Line: 428 Unsupported encryption filter: EBX_HANDLER\n\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/app/lib64/calibre/calibre/library/page_count.py\", line 278, in serve_requests\n    result = count_pages(path, executor)\n  File \"/app/lib64/calibre/calibre/library/page_count.py\", line 203, in count_pages\n    return count_pages_pdf(pathtoebook)\n  File \"/app/lib64/calibre/calibre/library/page_count.py\", line 49, in count_pages_pdf\n    for line in subprocess.check_output([pdfinfo, '-'], stdin=f, creationflags=creationflags).decode().splitlines():",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/noDRM/DeDRM_tools/issues/1083",
@@ -2104,6 +2140,12 @@
    "query": "language:python type:issue in:body \"Traceback (most recent call last)\" \"TypeError\" created:>2022-01-01",
    "signature_hits": 5,
    "excerpt_lines": 38
+  },
+  "log_excluded": {
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "found_license": "unknown (no license found)",
+   "source_url": "https://github.com/noDRM/DeDRM_tools/issues/1083",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/noDRM/DeDRM_tools/issues/1083 (or GET https://api.github.com/repos/noDRM/DeDRM_tools/issues/1083), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-12-12T17:57:22Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -2120,8 +2162,8 @@
    "title": "Erreur dans le protocole d'installation",
    "created_at": "2025-05-27T16:34:41Z",
    "commit_sha": null,
-   "license": "unknown",
-   "license_source": "not determined (repo page HTTP 200, no spdxId)"
+   "license": "MIT",
+   "license_source": "license audit 2026-12-28: README + package.json license field, no LICENSE file (see license_audit.json)"
   },
   "expected": {
    "category": "import_error",
@@ -2326,8 +2368,8 @@
    "title": "[calib2] strange error when selecting calibrant",
    "created_at": "2026-12-02T08:17:55Z",
    "commit_sha": null,
-   "license": "NOASSERTION",
-   "license_source": "github.com repo page spdxId"
+   "license": "MIT (mixed per-file; see license_audit.json)",
+   "license_source": "license audit 2026-12-28: copyright file via api.github.com/repos/silx-kit/pyFAI/license"
   },
   "expected": {
    "category": "type_mismatch",
@@ -2393,7 +2435,7 @@
    "issue_number": 810,
    "title": "The max_watchdog_failures config option has no effect",
    "created_at": "2026-12-22T22:26:57Z",
-   "commit_sha": null,
+   "commit_sha": "5293dcb158676dc456ce6d716de263c2d440ba93",
    "license": "GPL-3.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -2419,7 +2461,7 @@
   "language": "rust",
   "framework_hint": "cargo",
   "split": "dev",
-  "log": "+#[test]\n+fn a_distant_effect_is_culled_without_overflowing_the_projection() {\n+    let mut effects = TallGrassEffects::new();\n+    effects.spawn_step(Owner::Player, TILE, ELEVATION);\n+    for far_x in [i32::MIN, 268_435_461] {\n+        let player = PlayerState::new((far_x, TILE.1), ELEVATION, Direction::East);\n+        assert!(effects.oam_entries(&player, 0, &[]).is_empty(), \"x={far_x}\");\n+    }\n+}\n\nCommand: cd <worktree> && CARGO_TARGET_DIR=<worktree>/target cargo test -p pokeemerald-rs --lib a_distant_effect_is_culled_without_overflowing_the_projection\n\nrunning 1 test\ntest overworld::grass::tests::a_distant_effect_is_culled_without_overflowing_the_projection ... FAILED\n---- overworld::grass::tests::a_distant_effect_is_culled_without_overflowing_the_projection stdout ----\nthread 'overworld::grass::tests::a_distant_effect_is_culled_without_overflowing_the_projection' panicked at crates/pokeemerald-rs/src/overworld/grass.rs:411:23:\nattempt to subtract with overflow\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2651 filtered out; finished in 0.00s\n\nSame test with the array reordered to [268_435_461, i32::MIN], same command:\nthread '...a_distant_effect_is_culled_without_overflowing_the_projection' panicked at crates/pokeemerald-rs/src/overworld/grass.rs:411:23:\nattempt to multiply with overflow\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2651 filtered out; finished in 0.00s\n\n\n### Laddered acceptance ID\n\nnone. No acceptance scenario places the player at such coordinates; this is defensive arithmetic in a public compose path.\n\n### Definition of done\n\n- The relative tile distance and the pixel projection are computed without overflow (for example in `i64`), and the cull runs before any narrowing.\n- The test below passes, for both coordinate extremes and for a distance whose multiplication overflows.\n- No rendered frame changes for in-range coordinates.\n\n### Revisit when",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/LunchBox951/pokeemerald-rs/issues/4594",
@@ -2427,7 +2469,7 @@
    "issue_number": 4594,
    "title": "tall grass: project effect coordinates without overflowing before the off-screen cull (none)",
    "created_at": "2026-12-21T04:54:20Z",
-   "commit_sha": null,
+   "commit_sha": "9729208cd7603fae58546ab34d3e86c8e300fd4a",
    "license": "unknown",
    "license_source": "not determined (repo page HTTP 200, no spdxId)"
   },
@@ -2446,6 +2488,12 @@
    "query": "language:rust type:issue in:body \"test result: FAILED\" created:>2022-01-01",
    "signature_hits": 5,
    "excerpt_lines": 36
+  },
+  "log_excluded": {
+   "reason": "Explicitly unlicensed. No redistribution grant; basis unclear.",
+   "found_license": "unknown (intentionally no license)",
+   "source_url": "https://github.com/LunchBox951/pokeemerald-rs/issues/4594",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/LunchBox951/pokeemerald-rs/issues/4594 (or GET https://api.github.com/repos/LunchBox951/pokeemerald-rs/issues/4594), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-12-21T04:54:20Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -2495,7 +2543,7 @@
    "issue_number": 1191,
    "title": "Tests that fail now and then",
    "created_at": "2026-12-25T04:20:45Z",
-   "commit_sha": null,
+   "commit_sha": "0efc83b297e6e7e000baa126861d1d1c5ba7f420",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -2521,7 +2569,7 @@
   "language": "rust",
   "framework_hint": "cargo",
   "split": "eval",
-  "log": "### Build log, last 80 lines\n\n\nadded 2 packages, and audited 3 packages in 1s\n\n1 package is looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n    Updating crates.io index\n   Compiling tauri v2.13.0\n   Compiling tauri-macros v2.8.0\n   Compiling amd-liquid-hud v2.9.0 (D:\\a\\amd-liquid-hud\\amd-liquid-hud\\src-tauri)\nerror[E0432]: unresolved import `windows::Win32::UI::WindowsAndMessaging::ClientToScreen`\n   --> src\\shell.rs:420:9\n    |\n420 |         ClientToScreen, GetClientRect, GetForegroundWindow, GetWindowLongW, IsWindowVisible,\n    |         ^^^^^^^^^^^^^^ no `ClientToScreen` in `Win32::UI::WindowsAndMessaging`\n\nFor more information about this error, try `rustc --explain E0432`.\nerror: could not compile `amd-liquid-hud` (lib test) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `amd-liquid-hud` (lib) due to 1 previous error",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/Styxiasy/Liquid-Hud/issues/20",
@@ -2529,7 +2577,7 @@
    "issue_number": 20,
    "title": "[build] failure - d6475a4",
    "created_at": "2026-12-07T16:39:41Z",
-   "commit_sha": null,
+   "commit_sha": "d6475a43588e6c743002e5aaf5867ad1f750506a",
    "license": "unknown",
    "license_source": "not determined (repo page HTTP 200, no spdxId)"
   },
@@ -2548,6 +2596,12 @@
    "query": "language:rust type:issue in:body \"could not compile\" \"error\" created:>2022-01-01",
    "signature_hits": 3,
    "excerpt_lines": 23
+  },
+  "log_excluded": {
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "found_license": "unknown (no license found)",
+   "source_url": "https://github.com/Styxiasy/Liquid-Hud/issues/20",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/Styxiasy/Liquid-Hud/issues/20 (or GET https://api.github.com/repos/Styxiasy/Liquid-Hud/issues/20), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-12-07T16:39:41Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -2563,7 +2617,7 @@
    "issue_number": 7591,
    "title": "Flaky test: pack_tests::all_recorded_exchanges_preserve_the_cli_answers (http-loopback-forbidden) on macOS",
    "created_at": "2026-12-20T20:04:57Z",
-   "commit_sha": null,
+   "commit_sha": "e85e53b2b85d3d4f642b86d130aa2f0e04c205d5",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -2633,7 +2687,7 @@
    "issue_number": 6639,
    "title": "clap_builder: panic in FlatMap::entry().or_insert_with() corrupts keys/values invariant",
    "created_at": "2026-12-27T13:32:45Z",
-   "commit_sha": null,
+   "commit_sha": "275db34ea9ac56b0f07bba784ab77a535bb492cc",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -2668,8 +2722,8 @@
    "title": "Boring-sys v5.7.2 compilation issue on Windows",
    "created_at": "2026-12-15T19:32:26Z",
    "commit_sha": null,
-   "license": "unknown",
-   "license_source": "not determined (repo page HTTP 200, no spdxId)"
+   "license": "Apache-2.0",
+   "license_source": "license audit 2026-12-28: boring/Cargo.toml license field; README dual Apache-2.0/MIT contributions; THIRD_PARTY for vendored parts"
   },
   "expected": {
    "category": "import_error",
@@ -2805,7 +2859,7 @@
    "issue_number": 1298,
    "title": "`runs_a_real_suite` failed in the merge queue",
    "created_at": "2026-12-27T20:26:19Z",
-   "commit_sha": null,
+   "commit_sha": "e90b513e2d9a12f43bfea680fb15b5389dd71c13",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -2875,7 +2929,7 @@
    "issue_number": 231,
    "title": "Nightly Desktop QA fails on Windows (unix-only code)",
    "created_at": "2026-12-25T13:24:39Z",
-   "commit_sha": null,
+   "commit_sha": "b7865b47e222049cf1a4b44ea4dbb415f7917eb0",
    "license": "GPL-3.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -3117,7 +3171,7 @@
    "issue_number": 3152,
    "title": "bug(rules,config): ansible-serverless-rules omits createRuleDisableFilter/registry wiring and gate-config drops nested disabledRules and Severity import",
    "created_at": "2026-12-24T11:04:21Z",
-   "commit_sha": null,
+   "commit_sha": "d60a2c64c2e8ce16e22eb62cc4523adf159960fe",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -3151,7 +3205,7 @@
    "issue_number": 3155,
    "title": "bug(worker): webhook-processor triggers unconditional pulls.listCommits calls, fails typecheck with 14 errors, and drifts from worker/drain contracts",
    "created_at": "2026-12-24T11:04:32Z",
-   "commit_sha": null,
+   "commit_sha": "d60a2c64c2e8ce16e22eb62cc4523adf159960fe",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -3185,7 +3239,7 @@
    "issue_number": 246,
    "title": "`npm test` runs out of memory on many-core Windows machines with the default Jest worker count",
    "created_at": "2026-12-13T19:02:02Z",
-   "commit_sha": null,
+   "commit_sha": "6dc5b02f796bc14a028ddd88e9ef4ddfb2e14344",
    "license": "Apache-2.0",
    "license_source": "github.com repo page spdxId"
   },
@@ -3245,7 +3299,7 @@
   "language": "typescript",
   "framework_hint": "jest",
   "split": "dev",
-  "log": "## Error lines from the log\nTest Files  8 failed | 23 passed (31)\nTests       208 passed (208)\nFAIL apps/web/src/modules/accounts/accounts.db.test.ts\nError: Cannot find package '@/lib/cookies' imported from apps/web/src/modules/accounts/auth.ts\nFAIL apps/web/src/modules/attendance/attendance.db.test.ts\nError: Cannot find package '@/modules/audit' imported from apps/web/src/modules/attendance/data.ts\nFAIL apps/web/src/modules/builder/ops.test.ts\nError: Cannot find package '@/modules/requests/apply-ops' imported from apps/web/src/modules/builder/ops.test.ts\nFAIL apps/web/src/modules/import/import.db.test.ts\nError: Cannot find package '@/modules/accounts/rbac-core' imported from apps/web/src/modules/import/run.ts\nFAIL apps/web/src/modules/mfa/core.test.ts\nError: Cannot find package '@/modules/accounts/policy' imported from apps/web/src/modules/mfa/core.ts\nFAIL apps/web/src/modules/mfa/mfa.db.test.ts\nError: Cannot find package '@/modules/accounts/auth-core' imported from apps/web/src/modules/mfa/mfa.db.test.ts\nFAIL apps/web/src/modules/requests/workflow.db.test.ts\nError: Cannot find package '@/test/mini-school' imported from apps/web/src/modules/requests/workflow.db.test.ts\nFAIL apps/web/src/modules/structure/structure.db.test.ts\nError: Cannot find package '@/modules/audit' imported from apps/web/src/modules/structure/structure.ts\n\nSee [full log in PR #14](https://github.com/desagencydes-rgb/TimeLAB-showcase/blob/test/chadi-showcase-run/docs/acceptance/test-runs/2026-12-13/3-unit-and-db-tests.txt).",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/15",
@@ -3253,7 +3307,7 @@
    "issue_number": 15,
    "title": "T-ALL: 8 Vitest files fail to load on Windows (unresolved @/ imports)",
    "created_at": "2026-12-13T19:13:44Z",
-   "commit_sha": null,
+   "commit_sha": "90e80838dd7cf294f1ec4f92a4164fe45c5f78af",
    "license": "unknown",
    "license_source": "not determined (repo page HTTP 200, no spdxId)"
   },
@@ -3272,6 +3326,12 @@
    "query": "language:typescript type:issue in:body \"error TS\" created:>2022-01-01",
    "signature_hits": 8,
    "excerpt_lines": 21
+  },
+  "log_excluded": {
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "found_license": "unknown (no license found)",
+   "source_url": "https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/15",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/15 (or GET https://api.github.com/repos/desagencydes-rgb/TimeLAB-showcase/issues/15), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-12-13T19:13:44Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -3355,9 +3415,9 @@
    "issue_number": 26,
    "title": "CI failure 55db7e7",
    "created_at": "2026-12-23T06:29:50Z",
-   "commit_sha": null,
-   "license": "NOASSERTION",
-   "license_source": "github.com repo page spdxId"
+   "commit_sha": "55db7e704d8c7566ca898eceaad282dcf5416e4c",
+   "license": "MIT",
+   "license_source": "license audit 2026-12-28: short-form LICENSE file via api.github.com/repos/khiyarusa/Atomia/license"
   },
   "expected": {
    "category": "compilation_error",
@@ -3389,9 +3449,9 @@
    "issue_number": 40,
    "title": "CI failure d61828c",
    "created_at": "2026-12-23T09:03:29Z",
-   "commit_sha": null,
-   "license": "NOASSERTION",
-   "license_source": "github.com repo page spdxId"
+   "commit_sha": "d61828c47bea47e1319dc86e860448cc95da6bb8",
+   "license": "MIT",
+   "license_source": "license audit 2026-12-28: short-form LICENSE file via api.github.com/repos/khiyarusa/Atomia/license"
   },
   "expected": {
    "category": "compilation_error",
@@ -3415,7 +3475,7 @@
   "language": "typescript",
   "framework_hint": "jest",
   "split": "dev",
-  "log": "## Problem\n\nOn Windows, a full `npm test -w @lifting-logbook/web` run still crashes Jest workers with \"Jest worker ran out of memory and crashed\" (and a V8 `FATAL ERROR: Zone Allocation failed - process out of memory`), even with the `workerIdleMemoryLimit: '512MB'` + `maxWorkers: '50%'` guard that #807 added to `apps/web/jest.config.js`.\n\nObserved on 2026-11-09 (Node 20.11.1, `C:` at 78% full, so not disk pressure as in #974) while verifying #1172, which doesn't touch `apps/web`:\n\nFAIL app/(authed)/import/SheetImport.test.tsx\n  Test suite failed to run\n    Jest worker ran out of memory and crashed\nFAIL app/(authed)/import/ImportTemplateProgram.test.tsx\n  Test suite failed to run\n    Jest worker ran out of memory and crashed\n\nTest Suites: 2 failed, 95 passed, 97 total\nTests:       1015 passed, 1015 total\n\nBoth suites pass in isolation: `npx jest --config apps/web/jest.config.js --runInBand \"SheetImport.test|ImportTemplateProgram.test\"` gives 2 passed, 26 tests. So every Windows pre-PR run of the web suite reports failures that aren't real, and the failure-tracking rule makes each PR cite them.\n\nLinux CI is unaffected.\n\n## Acceptance criteria\n\n- [ ] Three consecutive full `npm test -w @lifting-logbook/web` runs on Windows (Node 20) report `0 failed` suites, with the command and summary lines in the PR body.\n- [ ] Linux CI's web test job still passes, with its run linked in the PR.\n- [ ] `CLAUDE.md`'s \"Windows web-suite worker OOM\" bullet describes the fix that holds, naming this issue.",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/merickvaughn/lifting-logbook/issues/1201",
@@ -3442,6 +3502,12 @@
    "query": "language:typescript type:issue in:body \"FAIL\" \"Test Suites:\" created:>2022-01-01",
    "signature_hits": 3,
    "excerpt_lines": 25
+  },
+  "log_excluded": {
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "found_license": "unknown (no license found)",
+   "source_url": "https://github.com/merickvaughn/lifting-logbook/issues/1201",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/merickvaughn/lifting-logbook/issues/1201 (or GET https://api.github.com/repos/merickvaughn/lifting-logbook/issues/1201), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-11-10T03:38:20Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -3449,7 +3515,7 @@
   "language": "typescript",
   "framework_hint": "jest",
   "split": "eval",
-  "log": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404\n    at Object.<anonymous> (/home/<user>/work/urbanize/urbanize/tests/acceptance/02_demands.test.ts:248:31)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nError: expect(received).toBe(expected) // Object.is equality\n\nExpected: 403\nReceived: 404\n    at Object.<anonymous> (/home/<user>/work/urbanize/urbanize/tests/acceptance/02_demands.test.ts:262:31)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nError: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404\n    at Object.<anonymous> (/home/<user>/work/urbanize/urbanize/tests/acceptance/02_demands.test.ts:273:31)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nError: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404\n    at Object.<anonymous> (/home/<user>/work/urbanize/urbanize/tests/acceptance/02_demands.test.ts:316:31)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nexpect(locator).toBeVisible() failed\n\nexpect(locator).toBeVisible() failed\n\nexpect(locator).toBeVisible() failed\n\nexpect(locator).toBeVisible() failed\n\nTest timeout of 30000ms exceeded.",
+  "log": null,
   "source": {
    "type": "github_issue",
    "url": "https://github.com/mxs2/urbanize/issues/47",
@@ -3457,7 +3523,7 @@
    "issue_number": 47,
    "title": "Regressão falhando na branch demo/metricas-falha",
    "created_at": "2026-11-04T13:23:41Z",
-   "commit_sha": null,
+   "commit_sha": "22ebb212f9941d845253338c87e7a7d20b358590",
    "license": "unknown",
    "license_source": "not determined (repo page HTTP 200, no spdxId)"
   },
@@ -3478,6 +3544,12 @@
    "query": "language:typescript type:issue in:body jest \"FAIL\" \"expect\" created:>2022-01-01",
    "signature_hits": 8,
    "excerpt_lines": 37
+  },
+  "log_excluded": {
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "found_license": "unknown (no license found)",
+   "source_url": "https://github.com/mxs2/urbanize/issues/47",
+   "recollection": "Log text removed from public data in the 2026-12-28 license audit (see license_audit.json). To recollect locally: fetch the issue body from https://github.com/mxs2/urbanize/issues/47 (or GET https://api.github.com/repos/mxs2/urbanize/issues/47), then apply the excerpt selection in collect.py (densest window of at most 45 lines / 4000 chars around failure-signature lines) and the redactions recorded in this case's redaction field. The original excerpt is not reproducible byte-for-byte if the issue was edited after collection (2026-11-04T13:23:41Z issue; collected 2026-12-27). Recollected text remains subject to the poster's copyright / the repo's terms; do not redistribute it without a basis."
   }
  },
  {
@@ -3493,7 +3565,7 @@
    "issue_number": 539,
    "title": "A NaN length is not censored to 0: `width: var(--n)` over `--n: calc(NaN * 1px)` renders `null` or nothing",
    "created_at": "2026-10-29T00:16:33Z",
-   "commit_sha": null,
+   "commit_sha": "2421ea77da52e5d241d0e4c2cbe50dcddcc7a7be",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
@@ -3527,7 +3599,7 @@
    "issue_number": 541,
    "title": "An attribute selector inside `:where()`, or a `:is()` of several, never matches: `.test:where([data-test=\"abc\"])` styles nothing",
    "created_at": "2026-10-29T00:18:50Z",
-   "commit_sha": null,
+   "commit_sha": "2421ea77da52e5d241d0e4c2cbe50dcddcc7a7be",
    "license": "MIT",
    "license_source": "github.com repo page spdxId"
   },
