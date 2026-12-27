@@ -294,8 +294,8 @@
   },
   "expected": {
    "category": "flaky_test",
-   "rationale": "excerpt itself calls the failure flaky/intermittent or passing on retry; primary: --- FAIL: TestUI/settings.17 (328.19s)",
-   "primary_error": "--- FAIL: TestUI/settings.17 (328.19s)",
+   "rationale": "excerpt itself calls the failure flaky/intermittent or passing on retry",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -436,8 +436,8 @@
   },
   "expected": {
    "category": "flaky_test",
-   "rationale": "excerpt itself calls the failure flaky/intermittent or passing on retry; primary: --- FAIL: TestFilestreamSymlinkRemoved (2.00s)",
-   "primary_error": "--- FAIL: TestFilestreamSymlinkRemoved (2.00s)",
+   "rationale": "excerpt itself calls the failure flaky/intermittent or passing on retry",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -1062,8 +1062,8 @@
   },
   "expected": {
    "category": "unknown",
-   "rationale": "no category fits primary diagnostic; primary: FAIL  tests/token.test.js",
-   "primary_error": "FAIL  tests/token.test.js",
+   "rationale": "no category fits primary diagnostic",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -1310,8 +1310,8 @@
   },
   "expected": {
    "category": "dependency_error",
-   "rationale": "module resolution failure; primary: Cannot find module '@testing-library/jest-dom' from 'jest.setup.ts'",
-   "primary_error": "Cannot find module '@testing-library/jest-dom' from 'jest.setup.ts'",
+   "rationale": "module resolution failure",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -1544,7 +1544,7 @@
   "language": "python",
   "framework_hint": "pytest",
   "split": "dev",
-  "log": "$ git clone https://github.com/MagicStack/asyncpg.git\n$ cd asyncpg\n$ uv venv --python 3.16\nUsing CPython 3.16.0a2 interpreter at: /usr/bin/python3.16\n[…]\n$ . .venv/bin/activate\n(asyncpg) $ uv pip install -e .[gssauth]\n(asyncpg) $ uv pip install --group test\n(asyncpg) $ PYTHONASYNCIODEBUG=1 pytest -v\n[…]\n================================== short test summary info ==================================\nSUBFAILED(dsn='postgresql://user@host1:1111,host2:2222/db', env={}) tests/test_connect.py::TestConnectParams::test_connect_params - ValueError: Port could not be cast to integer value as '1111,host2:2222'\nFAILED tests/test_connect.py::TestConnectParams::test_connect_params - UnboundLocalError: cannot access local variable 'params' where it is not associated with...\nFAILED tests/test_connect.py::TestConnectionAttributes::test_prefer_standby_picks_master_when_standby_is_down - TimeoutError\n=== 3 failed, 376 passed, 5 skipped, 5 warnings, 702 subtests passed in 143.55s (0:02:23) ===\n\nThese seem to be new with Python [3.16.0a2](https://docs.python.org/3.16/whatsnew/changelog.html#python-3-16-0-alpha-2) (since 3.16.0a1).\n\nThe `TestConnectParams::test_connect_params` regression was detected [downstream in Fedora](https://bugzilla.redhat.com/show_bug.cgi?id=2576594), where we are already testing Python 3.16. The timeout in `TestConnectionAttributes::test_prefer_standby_picks_master_when_standby_is_down` regression only appears when working in a git checkout, not in the downstream RPM package build.",
+  "log": "$ git clone https://github.com/MagicStack/asyncpg.git\n$ cd asyncpg\n$ uv venv --python 3.16\nUsing CPython 3.16.0a2 interpreter at: /usr/bin/python3.16\n[…]\n$ . .venv/bin/activate\n(asyncpg) $ uv pip install -e .[gssauth]\n(asyncpg) $ uv pip install --group test\n(asyncpg) $ PYTHONASYNCIODEBUG=1 pytest -v\n[…]\n================================== short test summary info ==================================\nSUBFAILED(dsn='postgresql://<redacted>@host1:1111,host2:2222/db', env={}) tests/test_connect.py::TestConnectParams::test_connect_params - ValueError: Port could not be cast to integer value as '1111,host2:2222'\nFAILED tests/test_connect.py::TestConnectParams::test_connect_params - UnboundLocalError: cannot access local variable 'params' where it is not associated with...\nFAILED tests/test_connect.py::TestConnectionAttributes::test_prefer_standby_picks_master_when_standby_is_down - TimeoutError\n=== 3 failed, 376 passed, 5 skipped, 5 warnings, 702 subtests passed in 143.55s (0:02:23) ===\n\nThese seem to be new with Python [3.16.0a2](https://docs.python.org/3.16/whatsnew/changelog.html#python-3-16-0-alpha-2) (since 3.16.0a1).\n\nThe `TestConnectParams::test_connect_params` regression was detected [downstream in Fedora](https://bugzilla.redhat.com/show_bug.cgi?id=2576594), where we are already testing Python 3.16. The timeout in `TestConnectionAttributes::test_prefer_standby_picks_master_when_standby_is_down` regression only appears when working in a git checkout, not in the downstream RPM package build.",
   "source": {
    "type": "github_issue",
    "url": "https://github.com/MagicStack/asyncpg/issues/1409",
@@ -1564,7 +1564,9 @@
   },
   "redaction": {
    "checked": true,
-   "applied": [],
+   "applied": [
+    "url_credentials x1"
+   ],
    "residual_scan": "clean"
   },
   "extraction": {
@@ -1938,8 +1940,8 @@
   },
   "expected": {
    "category": "index_error",
-   "rationale": "index/slice out of range; primary: IndexError: list index out of range",
-   "primary_error": "IndexError: list index out of range",
+   "rationale": "index/slice out of range",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -1981,8 +1983,8 @@
   },
   "expected": {
    "category": "assertion_failure",
-   "rationale": "assertion mismatch; primary: AssertionError: assert (1 == 1 and 'HTTP 503.' in 'MSP profile lookup failed: getSelf returned no response.')",
-   "primary_error": "AssertionError: assert (1 == 1 and 'HTTP 503.' in 'MSP profile lookup failed: getSelf returned no response.')",
+   "rationale": "assertion mismatch",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -2125,8 +2127,8 @@
   },
   "expected": {
    "category": "unknown",
-   "rationale": "no category fits primary diagnostic; primary: ValueError: Could not read info dict from PDF",
-   "primary_error": "ValueError: Could not read info dict from PDF",
+   "rationale": "no category fits primary diagnostic",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -2475,8 +2477,8 @@
   },
   "expected": {
    "category": "unknown",
-   "rationale": "no category fits primary diagnostic; primary: thread '...a_distant_effect_is_culled_without_overflowing_the_projection' panicked at crates/pokeemerald-rs/src/overworld/grass.rs:411:23:",
-   "primary_error": "thread '...a_distant_effect_is_culled_without_overflowing_the_projection' panicked at crates/pokeemerald-rs/src/overworld/grass.rs:411:23:",
+   "rationale": "no category fits primary diagnostic",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -2583,8 +2585,8 @@
   },
   "expected": {
    "category": "import_error",
-   "rationale": "module import failure; primary: error[E0432]: unresolved import `windows::Win32::UI::WindowsAndMessaging::ClientToScreen`",
-   "primary_error": "error[E0432]: unresolved import `windows::Win32::UI::WindowsAndMessaging::ClientToScreen`",
+   "rationale": "module import failure",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -2991,7 +2993,7 @@
   "language": "rust",
   "framework_hint": "cargo",
   "split": "dev",
-  "log": "Exact Output on Windows:\nfailures:\n\n---- test_normalize_path_unix_style stdout ----\n\nthread 'test_normalize_path_unix_style' (18532) panicked at tests\\parallel_test.rs:45:5:\nassertion `left == right` failed\n  left: \"usr\\\\local\\\\bin\"\n right: \"usr/local/bin\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- tests::test_glob_pattern_single_file stdout ----\n\nthread 'tests::test_glob_pattern_single_file' (13688) panicked at tests\\parallel_test.rs:205:9:\nassertion `left == right` failed\n  left: \"C:/home/<user>/AppData/Local/Temp/.tmpK004an/test.txt\"\n right: \"C:\\\\Users\\\\profi\\\\AppData\\\\Local\\\\Temp\\\\.tmpK004an\\\\test.txt\"\n\n---- tests::test_glob_pattern_multiple_files stdout ----\n\nthread 'tests::test_glob_pattern_multiple_files' (22892) panicked at tests\\parallel_test.rs:240:9:\nassertion failed: paths.contains(&test1_path)\n\n---- tests::test_glob_pattern_nested_directories stdout ----\n\nthread 'tests::test_glob_pattern_nested_directories' (26600) panicked at tests\\parallel_test.rs:282:9:\nassertion failed: paths.contains(&root_path)\n\n\nfailures:\n    test_normalize_path_unix_style\n    tests::test_glob_pattern_multiple_files\n    tests::test_glob_pattern_nested_directories\n    tests::test_glob_pattern_single_file\n\ntest result: FAILED. 17 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+  "log": "Exact Output on Windows:\nfailures:\n\n---- test_normalize_path_unix_style stdout ----\n\nthread 'test_normalize_path_unix_style' (18532) panicked at tests\\parallel_test.rs:45:5:\nassertion `left == right` failed\n  left: \"usr\\\\local\\\\bin\"\n right: \"usr/local/bin\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- tests::test_glob_pattern_single_file stdout ----\n\nthread 'tests::test_glob_pattern_single_file' (13688) panicked at tests\\parallel_test.rs:205:9:\nassertion `left == right` failed\n  left: \"C:/home/<user>/AppData/Local/Temp/.tmpK004an/test.txt\"\n right: \"C:\\Users\\<user>\\\\AppData\\\\Local\\\\Temp\\\\.tmpK004an\\\\test.txt\"\n\n---- tests::test_glob_pattern_multiple_files stdout ----\n\nthread 'tests::test_glob_pattern_multiple_files' (22892) panicked at tests\\parallel_test.rs:240:9:\nassertion failed: paths.contains(&test1_path)\n\n---- tests::test_glob_pattern_nested_directories stdout ----\n\nthread 'tests::test_glob_pattern_nested_directories' (26600) panicked at tests\\parallel_test.rs:282:9:\nassertion failed: paths.contains(&root_path)\n\n\nfailures:\n    test_normalize_path_unix_style\n    tests::test_glob_pattern_multiple_files\n    tests::test_glob_pattern_nested_directories\n    tests::test_glob_pattern_single_file\n\ntest result: FAILED. 17 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
   "source": {
    "type": "github_issue",
    "url": "https://github.com/prooflinedev/yek/issues/264",
@@ -3012,7 +3014,8 @@
   "redaction": {
    "checked": true,
    "applied": [
-    "home_path x1"
+    "home_path x1",
+    "windows_user_path x1"
    ],
    "residual_scan": "clean"
   },
@@ -3313,8 +3316,8 @@
   },
   "expected": {
    "category": "unknown",
-   "rationale": "no category fits primary diagnostic; primary: FAIL apps/web/src/modules/structure/structure.db.test.ts",
-   "primary_error": "FAIL apps/web/src/modules/structure/structure.db.test.ts",
+   "rationale": "no category fits primary diagnostic",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -3489,8 +3492,8 @@
   },
   "expected": {
    "category": "resource_exhaustion",
-   "rationale": "excerpt reports resource exhaustion; primary: FAIL app/(authed)/import/ImportTemplateProgram.test.tsx",
-   "primary_error": "FAIL app/(authed)/import/ImportTemplateProgram.test.tsx",
+   "rationale": "excerpt reports resource exhaustion",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {
@@ -3529,8 +3532,8 @@
   },
   "expected": {
    "category": "timeout",
-   "rationale": "primary error is a timeout; primary: Test timeout of 30000ms exceeded.",
-   "primary_error": "Test timeout of 30000ms exceeded.",
+   "rationale": "primary error is a timeout",
+   "primary_error": null,
    "label_source": "reviewed_proposal"
   },
   "redaction": {

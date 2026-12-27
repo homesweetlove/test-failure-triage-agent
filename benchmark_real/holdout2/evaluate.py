@@ -119,10 +119,7 @@ def main() -> int:
               "vs timeout) follow the per-case rationale.",
               "- Issue-pasted logs only (unauthenticated CI log download is "
               "not available), same bias as the original benchmark.",
-              "- Reproduce: `python3 benchmark_real/holdout2/collect.py "
-              "candidates && python3 benchmark_real/holdout2/collect.py "
-              "build && python3 benchmark_real/holdout2/evaluate.py` "
-              "(collection needs network; evaluation is offline).", ""]
+              "- Reproduce the frozen set offline with `python3 benchmark_real/holdout2/evaluate.py`. Fresh collections stay in the ignored .cache/ directory for review.", ""]
     (HERE / "README.md").write_text("\n".join(lines))
     print("rules n=", o["n"], "acc=", pct(o["category_accuracy"]),
           "confident_wrong=", pct(o["confident_wrong_rate"]),

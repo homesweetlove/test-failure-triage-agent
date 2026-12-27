@@ -4,7 +4,7 @@ Turn a failing test log into a report with the failed test, source location, lik
 
 [한국어](README.ko.md) · [Sample HTML report](docs/report-demo.html) · [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**Production readiness — alpha (0.4.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. Live LLM calls, Rust and Go execution, hosted Actions runs and live PR comments remain unverified.
+**Production readiness — alpha (0.4.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. Live LLM calls and live PR comments remain unverified.
 
 ## 30-second quick start
 
@@ -69,7 +69,7 @@ Add these steps after checkout and dependency installation in a job with `permis
 
 **Pin a reviewed full commit SHA** containing [action.yml](action.yml) before use. `@main` is a moving placeholder. See the [full workflow](examples/github-actions/usage.yml).
 
-The Action analyzes logs only. It writes a job summary and temporary Markdown and JSON files. `report-format` selects `markdown`, `json` or `both` (default, Markdown primary). Save `steps.triage.outputs.report-path` before the job ends if needed. `verified` is always `false`. Passing logs yield `category=none`. The entrypoint handles analysis errors by returning zero with `category=unknown` and a potentially empty path.
+The Action analyzes logs only. Supply a regular file up to 2 MiB. Larger logs skip analysis and return an empty report path. It writes a job summary and temporary Markdown and JSON files. `report-format` selects `markdown`, `json` or `both` (default, Markdown primary). Save `steps.triage.outputs.report-path` before the job ends if needed. `verified` is always `false`. Passing logs yield `category=none`. The entrypoint handles analysis errors by returning zero with `category=unknown` and a potentially empty path.
 
 The default `timeout-minutes` is 5. Without interval timers only provider requests are bounded. For external `max-cost-usd`, set `TRIAGE_PRICES_USD_PER_MILLION` to comma-separated input and output USD rates per million tokens. Estimates and checks after a response cannot guarantee a spending cap.
 
@@ -114,7 +114,7 @@ Set `TRIAGE_ALLOW_EXTERNAL=1` only after reviewing what may leave the host. The 
 
 ## Log formats and categories
 
-Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only pytest has a local verification path. Rust and Go execution is unverified.
+Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only pytest has a local verification path. [Linux CI](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52179769864) runs small, dependency-free Rust and Go projects that intentionally fail. [These tests](tests/test_native_logs.py) check the parsed framework, test name, file and line. The agent itself does not run Rust or Go tests.
 
 - `assertion_failure`, `type_mismatch`, `null_reference`, `index_error`
 - `dependency_error`, `import_error`, `timeout`, `configuration_error`

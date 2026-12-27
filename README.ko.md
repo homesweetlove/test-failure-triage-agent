@@ -4,7 +4,7 @@
 
 [English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**운영 준비 상태 — 알파(0.4.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. 실제 LLM 호출, Rust와 Go 실행, GitHub 호스팅 환경에서의 워크플로 실행과 실제 PR 댓글 작성은 아직 검증하지 않았습니다.
+**운영 준비 상태 — 알파(0.4.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. GitHub 호스팅 러너에서 [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. 실제 LLM 호출과 실제 PR 댓글 작성은 아직 검증하지 않았습니다.
 
 ## 30초 빠른 시작
 
@@ -71,6 +71,8 @@ python3 -m triage_agent analyze --log examples/pytest_failure.log --provider moc
 
 액션은 로그만 분석하고 작업 요약과 임시 Markdown 및 JSON 파일을 만듭니다. `report-format`은 `markdown`, `json`, `both` 중 선택합니다. 기본값인 `both`의 대표 파일은 Markdown입니다. 보관하려면 작업이 끝나기 전에 `steps.triage.outputs.report-path`의 파일을 저장하세요. `verified`는 항상 `false`이고 통과한 로그는 `category=none`입니다. 분석 오류 시 진입 스크립트는 종료 코드 0과 `category=unknown`을 반환하며 경로가 비어 있을 수 있습니다.
 
+로그는 2 MiB 이하의 일반 파일이어야 합니다. 이 크기를 초과하면 분석을 건너뛰고 빈 보고서 경로를 반환합니다.
+
 `timeout-minutes` 기본값은 5입니다. 인터벌 타이머가 없으면 제공자 요청에만 제한이 적용됩니다. 외부 호출에 `max-cost-usd`를 쓰려면 `TRIAGE_PRICES_USD_PER_MILLION`에 토큰 백만 개당 입력 및 출력 단가(USD)를 쉼표로 구분해 지정하세요. 사전 추정과 응답 후 검사만으로 비용 상한을 보장할 수 없습니다.
 
 ## CLI
@@ -114,7 +116,7 @@ triage-agent --repo ./my-project --log ./pytest.log --out ./local-results --trus
 
 ## 로그 형식과 분류
 
-pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 테스트했습니다. 로컬 수정 검증은 pytest만 지원합니다. Rust와 Go 실행은 검증하지 않았습니다.
+pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 테스트했습니다. 로컬 수정 검증은 pytest만 지원합니다. [Linux CI](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52179769864)에서는 외부 의존성이 없는 Rust와 Go 예제를 실행해 의도적으로 테스트를 실패시킵니다. [회귀 테스트](tests/test_native_logs.py)로 로그에서 프레임워크, 테스트 이름, 파일과 줄 번호를 정확히 추출하는지 확인합니다. 에이전트 자체는 Rust와 Go 테스트를 실행하지 않습니다.
 
 - `assertion_failure`, `type_mismatch`, `null_reference`, `index_error`
 - `dependency_error`, `import_error`, `timeout`, `configuration_error`

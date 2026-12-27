@@ -93,3 +93,13 @@ def test_no_comment_on_forks_or_without_opt_in(tmp_path, monkeypatch, head):
     event(tmp_path, monkeypatch, {"full_name": "org/repo"})
     monkeypatch.delenv("INPUT_PR_COMMENT")
     action.comment("report", blocked)
+
+
+@pytest.mark.parametrize("extra", [0, 1])
+def test_action_log_limit(tmp_path, extra):
+    line = "FAILED test_a.py::test_example - AssertionError\n"
+    log = line.ljust(2_097_152 + extra, "\n")
+    outputs, summary, console = invoke(tmp_path, log)
+    assert bool(outputs["report-path"]) == (extra == 0)
+    assert ("unavailable" in summary) == (extra == 1)
+    assert "Traceback" not in console
