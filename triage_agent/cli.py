@@ -13,6 +13,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from .advice import MODES, diagnose
 from .providers import DEFAULTS, Provider, ProviderError
 from .redaction import redact, mask_secrets
 from .html_report import render_html
@@ -73,22 +74,25 @@ def analyze_cli(argv):
     parser = _Parser(prog="triage_agent analyze", description="Analyze a log without running code.")
     parser.add_argument("--log", required=True, type=Path)
     parser.add_argument("--provider", choices=DEFAULTS, default="mock")
+    parser.add_argument("--mode", choices=MODES, default="direct",
+                        help="direct (legacy), hybrid (rules + advice), selective (advice for uncertain cases)")
     parser.add_argument("--model")
     parser.add_argument("--format", choices=("markdown", "json", "html"), default="markdown")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     try:
         log = _read_file(args.log, log=True)
-        provider = Provider(args.provider, model=args.model)
-        result = provider.analyze(log)
+        provider = Provider(args.provider, model=args.model, max_retries=2 if args.mode == "direct" else 0)
+        result, advice = diagnose(log, provider, args.mode)
         if args.format == "html":
             stats = {}
             if provider.usage:
                 stats = dict(input_tokens=provider.usage[0], output_tokens=provider.usage[1],
                              token_source=provider.token_source)
-            report = render_html(result, stats=stats, log=log)
+            report = render_html(result, stats=stats, log=log, advice=advice)
         else:
-            report = render_json(result) if args.format == "json" else render_markdown(result)
+            report = (render_json(result, advice=advice) if args.format == "json"
+                      else render_markdown(result, advice=advice))
         if args.out:
             args.out.write_text(report, encoding="utf-8")
         else:

@@ -1,6 +1,6 @@
 [project]
 name = "test-failure-triage-agent"
-version = "0.4.0"
+version = "0.5.0"
 description = "Analyze test failure logs and optionally verify proposed Python fixes with pytest"
 readme = "README.md"
 keywords = ["testing", "ci", "pytest", "triage", "sentry"]

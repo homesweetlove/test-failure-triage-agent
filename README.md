@@ -4,7 +4,7 @@ Turn a failing test log into a report with the failed test, source location, lik
 
 [한국어](README.ko.md) · [Sample HTML report](docs/report-demo.html) · [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**Production readiness — alpha (0.4.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. Live LLM calls and live PR comments remain unverified.
+**Production readiness — alpha (0.5.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. A [local model pilot](docs/ADVICE.md) exercised optional advice. External model calls and live PR comments remain unverified.
 
 ## 30-second quick start
 
@@ -47,6 +47,16 @@ python3 -m triage_agent analyze --log examples/pytest_failure.log --provider moc
 
     false
 ```
+
+## Keep the diagnosis and add model advice
+
+The default `direct` mode keeps the original behavior. Choose `hybrid` for advice on every failure or `selective` for low-confidence or unknown diagnoses. In both modes the parser owns the category and location, even when the model fails. This example requires a running Ollama server with the model installed.
+
+```bash
+python3 -m triage_agent analyze --log examples/pytest_failure.log --mode hybrid --provider ollama --model llama3.2
+```
+
+The Action also accepts `mode`. Treat the JSON `advice` field as unverified. [Usage and CPU pilot](docs/ADVICE.md)
 
 ## GitHub Actions
 
@@ -123,7 +133,7 @@ Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only p
 
 ## Benchmarks
 
-Accuracy measures how often the **rule-based classifier** matched the labeled failure category. **The real LLM benchmark was not run** because no API keys were available. The mock uses scripted responses.
+Accuracy measures how often the **rule-based classifier** matched the labeled failure category. The local model pilot tested advice only. The mock uses scripted responses.
 
 ### Original real logs · 105 cases
 
