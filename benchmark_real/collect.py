@@ -9,7 +9,7 @@ issue body mentions one, and a redaction record.
 
 Usage:
     python3 collect.py candidates   # fetch (cached) + extract -> .cache/candidates.json
-    python3 collect.py build        # apply labels.json, select, split -> cases.json
+    python3 collect.py build        # apply labels.json, select, split -> .cache/cases.json
 
 labels.json (manual review overrides, keyed by issue URL):
     {"<url>": {"exclude": true, "reason": "..."}}
@@ -342,8 +342,8 @@ def framework_hint(text: str, lang: str) -> str:
 REDACTIONS = [
     ("email", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}"), "<email>"),
     ("home_path", re.compile(r"/(?:home|Users)/[^/\s'\"]+"), "/home/<user>"),
-    ("windows_user_path", re.compile(r"(?i)[A-Z]:\\Users\\[^\\\s'\"]+"), r"C:\\Users\\<user>"),
-    ("url_credentials", re.compile(r"(?<=://)[^/\s:@]+:[^/\s@]+@"), "<redacted>@"),
+    ("windows_user_path", re.compile(r"(?i)[A-Z]:\\+Users\\+[^\\\s'\"]+"), r"C:\\Users\\<user>"),
+    ("url_credentials", re.compile(r"(?<=://)[^/\s@]+@"), "<redacted>@"),
     ("token", re.compile(r"\b(?:gh[pousr]_|github_pat_|sk-|AKIA)[\w-]+"), "<redacted>"),
     ("bearer", re.compile(r"(?i)\b(bearer|basic)\s+[\w.+/=-]+"), r"\1 <redacted>"),
     ("secret_assignment", re.compile(
@@ -563,7 +563,7 @@ def stage_build() -> None:
             residual = RESIDUAL.search(log)
             if residual:
                 excluded.append({"url": c["url"],
-                                 "reason": f"residual sensitive pattern: {residual.group(0)[:40]}"})
+                                 "reason": "residual sensitive pattern"})
                 continue
             lic, lic_src = licenses[c["repo"]]
             cases.append({
@@ -572,12 +572,12 @@ def stage_build() -> None:
                 "split": c["split"], "log": log,
                 "source": {"type": "github_issue", "url": c["url"],
                            "repo": c["repo"], "issue_number": c["issue_number"],
-                           "title": c["title"], "created_at": c["created_at"],
+                           "title": redact(c["title"])[0], "created_at": c["created_at"],
                            "commit_sha": c["commit_sha"],
                            "license": lic, "license_source": lic_src},
                 "expected": {"category": c["category"],
-                             "rationale": c["rationale"],
-                             "primary_error": c["primary_error"],
+                             "rationale": redact(c["rationale"])[0],
+                             "primary_error": redact(c["primary_error"])[0],
                              "label_source": c["label_source"]},
                 "redaction": {"checked": True, "applied": applied,
                               "residual_scan": "clean"},
@@ -586,11 +586,11 @@ def stage_build() -> None:
                                "excerpt_lines": len(log.splitlines())},
             })
     cases.sort(key=lambda c: c["id"])
-    (HERE / "cases.json").write_text(json.dumps(cases, indent=1, ensure_ascii=False))
+    (CACHE / "cases.json").write_text(json.dumps(cases, indent=1, ensure_ascii=False))
     attempts = json.loads((CACHE / "collection_attempts.json").read_text())
     attempts["excluded_in_review"] = excluded
     attempts["selected"] = len(cases)
-    (HERE / "collection_log.json").write_text(json.dumps(attempts, indent=1))
+    (CACHE / "collection_log.json").write_text(json.dumps(attempts, indent=1))
     from collections import Counter
     print("selected", len(cases), Counter(c["language"] for c in cases))
     print("split", Counter(c["split"] for c in cases))

@@ -11,6 +11,7 @@ import textwrap
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from triage_agent.tools import _read_file
 from triage_agent.analysis import AnalysisResult
 from triage_agent.providers import Provider
 from triage_agent.redaction import mask_secrets, redact
@@ -50,9 +51,7 @@ def comment(report, runner=subprocess.run):
 def analyze(seconds):
     secrets = [v for k, v in os.environ.items() if k.upper().endswith(("_KEY", "_TOKEN", "_SECRET"))]
     path = Path(os.environ["INPUT_TEST_LOG"])
-    if not path.is_file():
-        raise ValueError("Missing log")
-    log = mask_secrets(path.read_text(encoding="utf-8", errors="replace"), *secrets)
+    log = mask_secrets(_read_file(path, log=True), *secrets)
     if not log.strip():
         raise ValueError("Empty log")
     budget = os.getenv("INPUT_MAX_COST_USD")

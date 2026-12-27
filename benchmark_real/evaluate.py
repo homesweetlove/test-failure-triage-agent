@@ -8,8 +8,7 @@ Conditions:
               be reported as LLM performance.
 
 Metrics: category accuracy (overall / per split / per language), per-category
-precision/recall/F1 (precision's complement is the false-positive rate for
-that category), confident-wrong rate (predicted a specific category, wrong —
+precision/recall/F1 (one minus precision is the false discovery proportion), confident-wrong rate (predicted a specific category, wrong —
 the operational false alarm), unknown rate, framework-hint agreement,
 failed-test extraction rate, latency mean/p50/p95.
 
@@ -185,7 +184,7 @@ def main() -> int:
               "- Category accuracy is exact match against the reviewed ground-truth "
               "category in cases.json (rationale per case).",
               "- Confident-wrong = predicted a specific category that is not the "
-              "truth; this is the false-alarm rate. There are no passing-log "
+              "truth. There are no passing-log "
               "negative cases, so false positives on passing logs are NOT measured.",
               "- Framework agreement compares parser auto-detection with the "
               "collector's framework hint, not an independent annotation.",

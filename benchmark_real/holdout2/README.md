@@ -47,4 +47,4 @@ Errors (expected -> predicted):
 - Older issues (2019–2021) than the original set, so framework output formats skew older (e.g. pre-1.65 Rust panic format, Jest 26/27). That is the price of a disjoint time window.
 - Single-reviewer labels; boundary calls (TS2307 dependency vs compilation, SyntaxError compilation vs configuration, NoneType TypeError type_mismatch vs null_reference, flaky vs timeout) follow the per-case rationale.
 - Issue-pasted logs only (unauthenticated CI log download is not available), same bias as the original benchmark.
-- Reproduce: `python3 benchmark_real/holdout2/collect.py candidates && python3 benchmark_real/holdout2/collect.py build && python3 benchmark_real/holdout2/evaluate.py` (collection needs network; evaluation is offline).
+- Reproduce the frozen set offline with `python3 benchmark_real/holdout2/evaluate.py`. Fresh collections stay in the ignored .cache/ directory for review.

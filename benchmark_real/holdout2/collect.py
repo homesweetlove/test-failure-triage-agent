@@ -16,7 +16,7 @@ Independence controls (fixed before any evaluation on this set):
     run once, after selection, by evaluate.py in this directory.
 
 Usage: python3 collect.py candidates   # network, cached in .cache/
-       python3 collect.py build        # labels.json -> cases.json
+       python3 collect.py build        # labels.json -> .cache/cases.json
 """
 from __future__ import annotations
 
@@ -282,12 +282,12 @@ def stage_build() -> None:
                            "excerpt_lines": len(log.splitlines())},
         })
     cases.sort(key=lambda c: c["id"])
-    (HERE / "cases.json").write_text(json.dumps(cases, indent=1, ensure_ascii=False))
+    (CACHE / "cases.json").write_text(json.dumps(cases, indent=1, ensure_ascii=False))
     attempts = json.loads((CACHE / "collection_attempts.json").read_text())
     attempts.update({"excluded_in_review": excluded, "selected": len(cases),
                      "license_rejected_in_shortlist": dict(license_rejected),
                      "shortlist": len(shortlist)})
-    (HERE / "collection_log.json").write_text(json.dumps(attempts, indent=1))
+    (CACHE / "collection_log.json").write_text(json.dumps(attempts, indent=1))
     print("selected", len(cases), Counter(c["language"] for c in cases))
     print("categories", Counter(c["expected"]["category"] for c in cases))
     print("licenses", Counter(c["source"]["license"] for c in cases))

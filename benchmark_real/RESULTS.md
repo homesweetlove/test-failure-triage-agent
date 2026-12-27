@@ -89,7 +89,7 @@ Confusions (expected -> predicted, errors only):
 ## Reading the scores
 
 - Category accuracy is exact match against the reviewed ground-truth category in cases.json (rationale per case).
-- Confident-wrong = predicted a specific category that is not the truth; this is the false-alarm rate. There are no passing-log negative cases, so false positives on passing logs are NOT measured.
+- Confident-wrong = predicted a specific category that is not the truth. There are no passing-log negative cases, so false positives on passing logs are NOT measured.
 - Framework agreement compares parser auto-detection with the collector's framework hint, not an independent annotation.
 - Latency is the median of 5 in-process runs per case on this machine; treat as order-of-magnitude only.
 - Reproduce: `python3 benchmark_real/evaluate.py` (offline). Re-collect: `python3 benchmark_real/collect.py candidates && python3 benchmark_real/collect.py build` (network, cached).

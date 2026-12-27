@@ -53,7 +53,7 @@ because their redistribution basis was unclear.
 - Redaction: emails, `/home/<user>` / `/Users/<user>` / `C:\Users\<user>`
   paths, URL credentials, known token prefixes, bearer/basic auth and
   secret-looking assignments are masked; each case records what was applied
-  (24/105 cases had redactions, mostly home paths) and a residual scan
+  (25/105 cases had redactions, mostly home paths) and a residual scan
   result (`clean` for all 105; re-verified independently after build).
 
 ## Coverage
@@ -179,17 +179,17 @@ assertion failures as compilation errors. Python framework agreement was
 
 ```bash
 python3 benchmark_real/collect.py candidates   # network; responses cached in benchmark_real/.cache/ (gitignored)
-python3 benchmark_real/collect.py build        # labels.json + selection -> cases.json, collection_log.json
+python3 benchmark_real/collect.py build        # unreviewed outputs stay under benchmark_real/.cache/
 python3 benchmark_real/evaluate.py             # offline -> results.json/csv, RESULTS.md
 ```
 
 Unauthenticated search is limited to 10 requests/minute; the collector
 sleeps between queries and caches every response. Set `GITHUB_TOKEN` to
 raise limits (optional). Re-collection later will return different issues;
-`cases.json` is the frozen snapshot these results describe. Note that
-`collect.py build` regenerates the pre-audit snapshot: it would restore
-the 12 excluded log excerpts and drop the audited licenses/SHAs, so do not
-commit its output without re-applying `license_audit.json`/`sha_audit.json`.
+`cases.json` is the frozen snapshot these results describe.
+New collections stay in the ignored cache. Review permissions, redactions
+and commit provenance before replacing the tracked snapshot. For the 12
+excluded cases the snapshot also omits primary diagnostics from labels.
 `evaluate.py` runs offline, skips the 12 log-excluded cases, and reports
 the exclusion in its output and in `results.json`/`RESULTS.md`.
 
