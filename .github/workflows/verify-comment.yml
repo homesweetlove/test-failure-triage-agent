@@ -17,5 +17,5 @@ jobs:
       - uses: ./
         with:
           provider: mock
-          test-log: examples/pytest_failure.log
+          test-log: examples/cargo_failure.log
           pr-comment: 'true'
