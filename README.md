@@ -4,7 +4,7 @@ Turn a failing test log into a report with the failed test, source location, lik
 
 [한국어](README.ko.md) · [Sample HTML report](docs/report-demo.html) · [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**0.3.0 is unreleased.** There is no v1 tag or release. The Action and Python package have not been published to Marketplace or PyPI. Live LLM calls, Rust and Go execution, hosted Actions runs and live PR comments remain unverified.
+**Production readiness — alpha (0.4.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. Live LLM calls, Rust and Go execution, hosted Actions runs and live PR comments remain unverified.
 
 ## 30-second quick start
 
@@ -105,6 +105,20 @@ Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only p
 A approximates a baseline that always returns unknown. C adds a scripted tool loop where source exists. Its **one** eval patch passed focused and regression checks. No method flagged either passing log. Keyword overlap cannot establish causality. D (real LLM) and E (real LLM with verification) were `not_run`.
 
 Reproduce with `python scripts/run_benchmark.py --trusted-local` in the source checkout. This runs the bundled Python sample. Omit the flag for analysis only.
+
+## Real-world benchmark
+
+The [dataset](benchmark_real/README.md) contains 105 failure logs excerpted from public issues across 95 open-source repositories. Each repository appears in only one split. Only dev examples informed the rule changes.
+
+| Split | Correct classifications | Category accuracy |
+|---|---:|---:|
+| Dev | 48/53 | 90.6% |
+| Held-out eval | 40/52 | 76.9% |
+| Overall | 88/105 | 83.8% |
+
+[Full results](benchmark_real/RESULTS.md) show identical accuracy for rules and the scripted mock. No live LLM was verified. The sample has **0** `environment_mismatch` cases and no passing logs, so it cannot measure false alarms on passing runs. Issue reports are selectively sampled and may contain multiple failures.
+
+Run `python3 benchmark_real/evaluate.py` offline to reproduce the scores.
 
 ## Architecture
 

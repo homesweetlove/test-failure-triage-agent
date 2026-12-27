@@ -65,8 +65,8 @@ def parse_action(text: str) -> dict[str, Any]:
             t = t[start : end + 1]
     try:
         obj = json.loads(t)
-    except json.JSONDecodeError as exc:
-        raise LLMError(f"model did not return valid JSON action: {exc}") from exc
+    except (ValueError, RecursionError):
+        raise LLMError("model did not return valid JSON action") from None
     if not isinstance(obj, dict) or not ("tool" in obj or "final" in obj):
         raise LLMError("model action must contain 'tool' or 'final'")
     if ("tool" in obj) == ("final" in obj):

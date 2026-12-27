@@ -39,7 +39,7 @@ def _text(value):
 
 def _diff(diff):
     lines = []
-    for line in diff.splitlines():
+    for line in mask_secrets(diff).splitlines():
         color = {"+": "plus", "-": "minus"}.get(line[:1], "")
         lines.append(f'<span class="{color}">{_text(line)}</span>')
     return "<pre>" + "\n".join(lines) + "</pre>"

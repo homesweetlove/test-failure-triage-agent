@@ -35,3 +35,33 @@ def test_classify(message, category):
 def test_mixed_summary_and_multiple_failures():
     data = parse_failure_log("FAILED a.py::test_a\nFAILED b.py::test_b\nb.py:5: TypeError\n2 failed, 1 passed")
     assert not data["passed"] and data["line"] is None and len(data["failed_tests"]) == 2
+
+
+@pytest.mark.parametrize("framework,log,category", [
+    ("pytest", "TypeError: expected bytes, not NoneType", "type_mismatch"),
+    ("pytest", "TypeError: argument of type 'NoneType' is not iterable", "type_mismatch"),
+    ("pytest", "TypeError: 'NoneType' object is not subscriptable", "null_reference"),
+    ("pytest", "TypeError: bad\nAttributeError: 'NoneType' object has no attribute 'x'", "null_reference"),
+    ("jest", "Cannot find module 'a'\nTypeError: Cannot read properties of null", "null_reference"),
+    ("jest", "// TypeError: Cannot read properties of null\nTypeError: x is not a function", "type_mismatch"),
+    ("jest", "RangeError: Maximum call stack size exceeded\nexpect(a).toBe(b)", "resource_exhaustion"),
+    ("jest", 'DbError: The URI parameter must be a string, got "undefined"', "configuration_error"),
+    ("go", "Tests fail intermittently\n--- FAIL: TestQueue (1s)", "flaky_test"),
+    ("jest", "Passed on one rerun\nAssertionError: expected true", "flaky_test"),
+    ("pytest", "Intermittent test failures\nAssertionError: bad", "flaky_test"),
+    ("pytest", "Passed on a rerun\nTimeoutError: deadline exceeded", "timeout"),
+    ("vitest", "Expected: 1\nsrc/a.ts:2:3 - TS2339: Property missing", "compilation_error"),
+    ("jest", "error TS2732: Cannot find module 'data.json'", "dependency_error"),
+    ("cargo", "error[E0432]: unresolved import x\nerror: could not compile app", "import_error"),
+    ("cargo", "error[E0432]: unresolved import x\nerror[E0599]: no method found", "compilation_error"),
+])
+def test_diagnostic_precedence(framework, log, category):
+    for mode in ("auto", framework):
+        result = parse_failure_log(log, mode)
+        assert result["category"] == category
+        assert not result["passed"]
+
+
+def test_intermittent_in_passing_test_name():
+    result = parse_failure_log("test_intermittent_network PASSED\n1 passed")
+    assert result["passed"] and result["category"] == "unknown"

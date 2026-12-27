@@ -1,0 +1,19 @@
+{
+ "https://github.com/apsoai/cli/issues/439": {
+  "language": "python",
+  "framework_hint": "pytest",
+  "rationale": "excerpt is a Python traceback (ModuleNotFoundError: sqlalchemy) pasted in a TypeScript repo; labeled by log language, not repo language"
+ },
+ "https://github.com/howToCodeWell/code-quiz/issues/144": {
+  "category": "dependency_error",
+  "rationale": "error TS2307: Cannot find module '../generated/openapi/src' — module resolution failure, not a type error"
+ },
+ "https://github.com/itsrakeshhq/productivity-app/issues/3": {
+  "category": "configuration_error",
+  "rationale": "MongooseError: uri parameter must be a string, got undefined — missing database URI configuration"
+ },
+ "https://github.com/bugsnag/bugsnag-js/issues/2870": {
+  "category": "resource_exhaustion",
+  "rationale": "RangeError: Maximum call stack size exceeded — stack exhaustion"
+ }
+}

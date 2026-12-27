@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .analysis import analyze_log
+from .redaction import mask_secrets
 
 
 @dataclass(frozen=True)
@@ -114,17 +115,28 @@ def _pytest(work, timeout, target=None):
     env.update(HOME=str(work.parent), PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
     command = [sys.executable, "-m", "pytest", "-q", "-rfp", "-vv", "--color=no", "-p", "no:cacheprovider"]
     if target:
+        path = target.split("::", 1)[0].replace("\\", "/")
+        if (not path or path.startswith(("/", "-", "@")) or ".." in path.split("/")
+                or re.search(r"[:;&|`$<>\x00-\x1f]", path)
+                or not (work / path).resolve().is_relative_to(work.resolve())):
+            return dict(passed=False, reason="unsafe test target")
         command.extend(["--", target])
     try:
-        proc = subprocess.run(command, cwd=work, capture_output=True, text=True, timeout=timeout,
-                              env=env, encoding="utf-8", errors="replace")
+        with tempfile.TemporaryFile() as output:
+            proc = subprocess.run(command, cwd=work, stdout=output, stderr=subprocess.DEVNULL,
+                                  timeout=timeout, env=env)
+            output.seek(0)
+            data = output.read(2_097_153)
+            if len(data) > 2_097_152:
+                return dict(passed=False, reason="pytest output exceeds 2 MiB limit")
+            stdout = data.decode("utf-8", errors="replace")
     except subprocess.TimeoutExpired:
         return dict(passed=False, reason="pytest timed out")
-    lines = proc.stdout.splitlines()
+    lines = stdout.splitlines()
     passed = [s[7:].strip().replace("\\", "/") for s in lines if s.startswith("PASSED ")]
     return dict(passed=proc.returncode == 0, exit_code=proc.returncode,
-                summary=(lines or [""])[-1], passed_tests=passed,
-                failed_tests=parse_failure_log(proc.stdout)["failed_tests"])
+                summary=mask_secrets((lines or [""])[-1]), passed_tests=passed,
+                failed_tests=parse_failure_log(stdout)["failed_tests"])
 
 
 def run_in_copy(repo, policy, patch=None, target=None):
@@ -149,7 +161,7 @@ def run_in_copy(repo, policy, patch=None, target=None):
                     return dict(out, reason=focused.get("reason", "target did not explicitly pass"))
             return dict(out, **_pytest(work, policy.timeout))
     except (ToolError, ValueError, SyntaxError, OSError, RecursionError) as exc:
-        return dict(out, reason=str(exc))
+        return dict(out, reason=mask_secrets(str(exc)))
 
 
 def verification_pipeline(box, proposals):

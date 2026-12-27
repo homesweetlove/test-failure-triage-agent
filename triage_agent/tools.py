@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from .redaction import mask_secrets
 from .verification import VerificationPolicy, run_in_copy, verification_pipeline, isolation_status
 
 
@@ -17,7 +18,7 @@ class ToolError(Exception):
     """Raised when a tool cannot complete; recorded on the tool span as an error."""
 
     def __init__(self, message: str, error_type: str = "ToolError"):
-        super().__init__(message)
+        super().__init__(mask_secrets(message))
         self.error_type = error_type
 
 
@@ -69,8 +70,8 @@ def normalize_path_fixed(raw: str, repo_root: Path) -> Path:
 # --------------------------------------------------------------------------
 
 _PY_ERRLINE = re.compile(r"^E\s+(?P<exc>[A-Za-z_][\w.]*(?:Error|Exception))(?::\s*(?P<msg>.*))?$")
-_PY_FAILED = re.compile(r"^FAILED\s+(?P<test>.+?)(?:\s+-\s+.*)?$")
-_RS_PANIC = re.compile(r"panicked at (?P<path>[^\s:]+\.rs):(?P<line>\d+):(?P<col>\d+)")
+_PY_FAILED = re.compile(r"^FAILED\s+(?P<test>.+?)(?:(?<!\s)\s+-\s+.*)?$")
+_RS_PANIC = re.compile(r"panicked at (?P<path>[^\s:]+\.rs):(?P<line>[1-9]\d{0,8}):(?P<col>\d+)")
 _RS_FAILED = re.compile(r"^test (?P<test>\S+) \.\.\. FAILED$")
 
 
@@ -95,7 +96,7 @@ def parse_failure_log(text: str) -> dict[str, Any]:
             if m:
                 errors.append({"type": m.group("exc"), "message": (m.group("msg") or "").strip()})
             s = ln.strip()
-            m = re.match(r"^(?P<path>\S+\.py):(?P<line>\d+):(?: (?P<exc>\w+))?$", s)
+            m = re.match(r"^(?P<path>\S+\.py):(?P<line>[1-9]\d{0,8}):(?: (?P<exc>\w+))?$", s)
             if m:
                 frames.append({"path": m.group("path"), "line": int(m.group("line")), "in_test": m.group("path").replace("\\", "/").split("/")[-1].startswith("test_")})
     else:
@@ -109,6 +110,7 @@ def parse_failure_log(text: str) -> dict[str, Any]:
         for i, ln in enumerate(lines):
             if "panicked at" in ln and i + 1 < len(lines):
                 errors.append({"type": "panic", "message": lines[i + 1].strip()})
+    failed = list(dict.fromkeys(failed))
     source_frames = [f for f in frames if not f["in_test"]]
     candidates = source_frames or frames
     target = candidates[-1] if len(failed) <= 1 and candidates else None
@@ -135,6 +137,21 @@ class ToolStats:
         self.calls[name] = self.calls.get(name, 0) + 1
 
 
+def _read_file(path: Path, *, log=False) -> str:
+    if not path.is_file():
+        raise ToolError("expected a regular file")
+    with path.open("rb") as stream:
+        data = stream.read(2_097_153)
+    if len(data) > 2_097_152:
+        raise ToolError("file exceeds 2 MiB limit", "FileTooLarge")
+    if not log and b"\0" in data:
+        raise ToolError("binary source", "UnsupportedSource")
+    try:
+        return data.decode("utf-8-sig", errors="replace" if log else "strict")
+    except UnicodeDecodeError:
+        raise ToolError("expected UTF-8 source", "UnsupportedSource") from None
+
+
 class Toolbox:
     def __init__(self, repo_root: Path, log_path: Path, scenario: str = "fixed", *,
                  policy: VerificationPolicy | None = None):
@@ -152,7 +169,7 @@ class Toolbox:
         lp = self.log_path
         if path and path != lp.name and Path(path).resolve() != lp.resolve():
             raise ToolError("only the configured log may be read", "PathOutsideLog")
-        text = lp.read_text(encoding="utf-8", errors="replace")
+        text = _read_file(lp, log=True)
         self.stats.file_reads += 1
         return {"log_path": str(lp.name), "log": text}
 
@@ -171,7 +188,7 @@ class Toolbox:
         self.stats.file_reads += 1
         if rp.suffix not in {".py", ".rs"}:
             raise ToolError("expected Python or Rust source", "UnsupportedSource")
-        lines = rp.read_text(encoding="utf-8").splitlines()
+        lines = _read_file(rp).splitlines()
         start, end = 1, min(len(lines), 200)
         if line is not None:
             if type(line) is not int or not 1 <= line <= len(lines) or type(context) is not int or not 0 <= context <= 50:
