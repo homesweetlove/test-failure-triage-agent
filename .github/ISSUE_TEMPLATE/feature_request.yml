@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a change to analysis, verification, reporting or integrations
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What task is difficult today?
+      description: Describe your workflow using synthetic data only.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What should change?
+      description: Give a sample input and the outcome you would expect.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Alternatives and constraints
+      description: Mention any execution, permissions, privacy or cost implications.

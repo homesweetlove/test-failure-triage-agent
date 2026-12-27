@@ -1,241 +1,181 @@
-# TestFailureTriageAgent — debugging an agent defect with Sentry AI Agent Tracing
+# Test Failure Triage Agent
 
-[Compare the failed and corrected runs in the trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/) · Synthetic logs and a deterministic mock model. No account or API key required.
+Turn a failing test log into a report with the failed test, source location, likely cause and next check.
 
-A small Python agent that triages a failing **pytest** (or **cargo test**) run:
-it reads the failure log, finds the failing source frame, reads that source,
-proposes a minimal one-line fix, and then **verifies the fix by actually running
-the test suite** on a patched copy of the repository.
+[한국어](README.ko.md) · [Sample HTML report](docs/report-demo.html) · [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-Every model call and tool call is wrapped in **real `sentry-sdk` AI Agent
-Tracing spans** (`gen_ai.invoke_agent` → `gen_ai.chat` / `gen_ai.execute_tool`),
-following Sentry's manual-instrumentation spec for Python SDK 3.x.
+**0.3.0 is unreleased.** There is no v1 tag or release. The Action and Python package have not been published to Marketplace or PyPI. Live LLM calls, Rust and Go execution, hosted Actions runs and live PR comments remain unverified.
 
-The repository contains a reproducible **intentional defect** so the traces
-have something real to show:
+## 30-second quick start
 
-* `--scenario buggy`: `read_source` uses the file path exactly as printed in the
-  CI log (`/home/runner/work/sample_repo/sample_repo/src/calc.py`). That path does
-  not exist on the local checkout, so the tool fails and the agent retries the
-  same call 3 times before giving up with a low-confidence answer and no fix.
-* `--scenario fixed`: paths from logs are mapped back into the local repository
-  (longest existing suffix, confined to the repo root). The source is read on the
-  first try, a fix is proposed, and verification passes.
-
-## Using v0.2
-
-Run only on **trusted code and trusted model output** in an isolated, disposable environment.
-pytest executes repository code and proposed changes with the current user's permissions.
-A temporary copy protects the original files from normal patch writes, but it is not a sandbox.
-Keep credentials out of the environment. Never run this on an unreviewed pull request with secrets.
+From this checkout with Python 3.10+, run the deterministic mock for free. No install, API key, network call or test execution is needed.
 
 ```bash
-python -m triage_agent --repo ./my-project --log ./pytest.log --out ./local-results
+python3 -m triage_agent analyze --log examples/pytest_failure.log --provider mock
 ```
 
-Install the target project's dependencies first. Use a complete pytest log with a
-`FAILED path::test_name` summary. The default mock only recognizes the sample scalar
-indexing error. With a proposed patch, verification requires the same test ID to fail
-in a fresh baseline, pass explicitly after patching, and the patched suite to exit 0.
-Multiple reported failures are not auto-verified. Skips, missing tests and timeouts
-do not establish a fix. Results are written to `result_fixed.json` by default.
+Look for `tests/test_calc.py::test_add`, `src/calc.py` line 5 and `type_mismatch`. The sample indexes an integer. The report says `verified: false` because no patch was tested.
 
-Single runs return 0 for a verified change and 1 for an unverified outcome.
-`--demo` expects an unverified buggy run and a verified fixed run. Use it from a source checkout.
-The fixed loop stops consecutive identical failed calls. The buggy example retains its retry loop.
+## GitHub Actions
 
-The agent records message lengths and selected tool metadata in its manual spans.
-Diagnosis JSON can contain source and logs. Keep outputs private and inspect them before sharing.
-An external model receives prompts, logs and selected source. Setting SENTRY_DSN enables
-trace forwarding. The public [viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
-and checked-in artifacts are historical v0.1 captures with synthetic data and full messages.
-The measurements below predate the new verification checks. Re-run locally for current results.
+Add these steps after checkout and dependency installation in a job with `permissions: {contents: read}`. Explicit Bash enables pipeline failure detection so `tee` preserves the log and pytest can still fail the job.
 
-## Original demo and measurement notes
+```yaml
+- name: Run tests
+  id: tests
+  shell: bash
+  run: python -m pytest -q 2>&1 | tee pytest.log
+- name: Explain failure
+  if: failure() && steps.tests.outcome == 'failure'
+  id: triage
+  uses: homesweetlove/test-failure-triage-agent@main
+  with:
+    test-log: pytest.log
+    provider: mock
+    report-format: both
+```
 
-* **Model backend.** The default `--mock-llm` backend is a deterministic,
-  rule-based *stand-in* for a model, not an LLM. Its token counts are an
-  estimate (characters / 4) and every chat span is tagged
-  `triage.token_source = "mock_estimate_chars_div_4"`. A real
-  OpenAI-compatible backend (`--llm openai`, works with OpenAI or local Ollama)
-  records the provider's `usage` values instead. **No real-LLM run has been
-  performed yet.**
-* **Sentry destination.** When `SENTRY_DSN` is set, real `sentry-sdk 3.1.0`
-  spans are sent to Sentry Cloud (verified in project
-  `test-failure-triage-agent`, environment `demo-clean`: buggy trace
-  `179e5677c7fe43f6a188af9c1c8d3767`, fixed trace
-  `a84fba3b1a724e0bb5a70b57e84cf33a`). If `SENTRY_DSN` is unset, the SDK still
-  creates the spans, and a local capture transport records them to JSONL without
-  making network requests. The interactive HTML viewer at
-  [homesweetlove.github.io/test-failure-triage-agent](https://homesweetlove.github.io/test-failure-triage-agent/)
-  renders those local JSONL captures alongside the 7-run median benchmark.
-* **Inputs are synthetic.** `examples/sample_repo` is a tiny made-up project. The
-  pytest log was produced by a real local pytest run, with only the source-frame
-  path rewritten to a CI-style absolute path. `examples/cargo_failure.log` is a
-  hand-written example of cargo output used to test the parser.
-* Historical benchmark numbers come from local runs (see
-  `artifacts/`).
+**Pin a reviewed full commit SHA** containing [action.yml](action.yml) before use. `@main` is a moving placeholder. See the [full workflow](examples/github-actions/usage.yml).
+
+The Action analyzes logs only. It writes a job summary and temporary Markdown and JSON files. `report-format` selects `markdown`, `json` or `both` (default, Markdown primary). Save `steps.triage.outputs.report-path` before the job ends if needed. `verified` is always `false`. Passing logs yield `category=none`. The entrypoint handles analysis errors by returning zero with `category=unknown` and a potentially empty path.
+
+The default `timeout-minutes` is 5. Without interval timers only provider requests are bounded. For external `max-cost-usd`, set `TRIAGE_PRICES_USD_PER_MILLION` to comma-separated input and output USD rates per million tokens. Estimates and checks after a response cannot guarantee a spending cap.
+
+## CLI
+
+Install from source in a virtual environment for the console command and traced agent. `python -m triage_agent` accepts the same arguments.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+triage-agent analyze --log examples/pytest_failure.log --format json
+triage-agent analyze --log examples/pytest_failure.log --format html --out report.html
+```
+
+`analyze` prints Markdown by default. A recognized passing log produces JSON `null`. Exit 0 means the report was generated, including for a failed test. Handled input or provider errors return 1.
+
+For the traced agent, install the target project's dependencies and pass a complete pytest log and a writable output directory. The first command leaves execution disabled. The second **runs trusted code and proposed changes without a sandbox**. Use a disposable, isolated host with no credentials.
+
+```bash
+unset SENTRY_DSN
+triage-agent --repo ./my-project --log ./pytest.log --out ./local-results
+triage-agent --repo ./my-project --log ./pytest.log --out ./local-results --trusted-local --max-fix-attempts 3
+```
+
+Inspect `result_fixed.json` and `spans_fixed.jsonl`. A single agent run returns 0 for a verified fix and 1 otherwise, including analysis only. Verification requires one failing pytest ID in the summary, a fresh baseline reproducing it, explicit focused and full-suite passes for that test, and a successful full run retaining prior passes. Changes stay in temporary copies.
+
+## Providers
+
+Use `--provider` and optional `--model` with `analyze`, or the Action's `provider` and `model` inputs. Only the mock was exercised end to end. Other adapters were tested with simulated responses.
+
+| Provider | Environment | External opt-in |
+|---|---|---|
+| `mock` | None | Offline rules |
+| `openai` | `OPENAI_API_KEY` | Required |
+| `anthropic` | `ANTHROPIC_API_KEY` | Required |
+| `gemini` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Required |
+| `ollama` | `OLLAMA_BASE_URL` (default `http://localhost:11434`) | Outside loopback |
+| `openai-compatible` | `LLM_BASE_URL` (default `http://localhost:8080/v1`), optional `LLM_API_KEY` | Outside loopback |
+
+Set `TRIAGE_ALLOW_EXTERNAL=1` only after reviewing what may leave the host. The local exceptions are `localhost`, `127.0.0.1` and `[::1]`. The traced agent separately accepts `--llm mock` or `--llm openai` with `OPENAI_BASE_URL`, `OPENAI_MODEL` and `OPENAI_API_KEY`. Remote requests still require opt-in.
+
+## Log formats and categories
+
+Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only pytest has a local verification path. Rust and Go execution is unverified.
+
+- `assertion_failure`, `type_mismatch`, `null_reference`, `index_error`
+- `dependency_error`, `import_error`, `timeout`, `configuration_error`
+- `resource_exhaustion`, `flaky_test`, `compilation_error`, `environment_mismatch`
+- `unknown`
+
+## Synthetic benchmark
+
+[Full results and definitions](benchmark/RESULTS.md) cover 54 synthetic logs. Each split has 26 failures and one pass. Scores show accuracy and the number of annotated cases. **Mock means deterministic rules, not real AI.**
+
+| Split | Method | Category | File | Line | First test | Keyword |
+|---|---|---:|---:|---:|---:|---:|
+| Eval | A · Parsers disabled | 7.7% (26) | 0.0% (25) | 0.0% (25) | 0.0% (24) | 0.0% (25) |
+| Eval | B · Rules | 96.2% (26) | 92.0% (25) | 92.0% (25) | 95.8% (24) | 92.0% (25) |
+| Eval | C · Rules + mock | 96.2% (26) | 92.0% (25) | 92.0% (25) | 95.8% (24) | 92.0% (25) |
+| Dev | A · Parsers disabled | 3.8% (26) | 0.0% (25) | 0.0% (25) | 0.0% (23) | 0.0% (25) |
+| Dev | B · Rules | 96.2% (26) | 96.0% (25) | 96.0% (25) | 100.0% (23) | 96.0% (25) |
+| Dev | C · Rules + mock | 96.2% (26) | 96.0% (25) | 96.0% (25) | 100.0% (23) | 96.0% (25) |
+
+A approximates a baseline that always returns unknown. C adds a scripted tool loop where source exists. Its **one** eval patch passed focused and regression checks. No method flagged either passing log. Keyword overlap cannot establish causality. D (real LLM) and E (real LLM with verification) were `not_run`.
+
+Reproduce with `python scripts/run_benchmark.py --trusted-local` in the source checkout. This runs the bundled Python sample. Omit the flag for analysis only.
 
 ## Architecture
 
 ```mermaid
-flowchart TD
-    CLI["CLI: python -m triage_agent<br/>--scenario buggy|fixed --demo"] --> AG["TriageAgent loop<br/>span: invoke_agent TestFailureTriageAgent"]
-    AG -->|"span: chat &lt;model&gt;"| LLM{"Model backend"}
-    LLM -->|default| MOCK["MockLLM<br/>deterministic rules, offline"]
-    LLM -->|--llm openai| OAI["OpenAI-compatible API<br/>OpenAI / Ollama"]
-    AG -->|"span: execute_tool &lt;tool&gt;"| TB["Toolbox"]
-    TB --> T1[read_failure_log]
-    TB --> T2[parse_failure_log]
-    TB --> T3["read_source<br/>buggy vs fixed path normalisation"]
-    TB --> T4["run_tests<br/>pytest on temp copy"]
-    AG -->|"span: verify_fix"| V["Deterministic verification<br/>apply patch, run pytest"]
-    AG --> SDK[sentry-sdk 3.x]
-    SDK -->|SENTRY_DSN set| SC[Sentry Cloud]
-    SDK -->|always| CAP["CaptureTransport<br/>artifacts/spans_*.jsonl"]
-    CAP --> VIEW[demo/trace_viewer.html]
+flowchart LR
+    Log[Log] --> CLI[analyze / Action]
+    CLI --> P{Provider}
+    P --> M[Mock rules and parsers]
+    P --> L[Model adapter]
+    M --> R[Read-only report]
+    L --> R
+    Log --> A[Traced agent]
+    A --> T[Log and source tools]
+    A --> B[MockLLM or OpenAI-compatible]
+    A --> V{Trusted local execution?}
+    V -->|Yes| X[Temporary copies and pytest]
+    V -->|No| Y[Analysis only]
+    A --> S[Local Sentry spans]
+    S -->|SENTRY_DSN| C[Sentry project]
 ```
 
-Span tree for one run:
+## Security model
 
-```text
-triage.run                                   (segment)
-└── invoke_agent TestFailureTriageAgent      op=gen_ai.invoke_agent
-    ├── chat <model>                         op=gen_ai.chat          (usage tokens)
-    ├── execute_tool read_failure_log        op=gen_ai.execute_tool
-    ├── chat <model>
-    ├── execute_tool parse_failure_log
-    ├── ...
-    └── verify_fix                           op=triage.verify
-```
-
-Attributes follow the Sentry docs: `gen_ai.operation.name`, `gen_ai.agent.name`,
-`gen_ai.request.model`, `gen_ai.response.model`, `gen_ai.provider.name`,
-`gen_ai.input.messages` / `gen_ai.output.messages` (JSON strings in the
-`{role, parts}` format), `gen_ai.usage.input_tokens`,
-`gen_ai.usage.output_tokens`, `gen_ai.tool.name`, `gen_ai.tool.call.arguments`,
-`gen_ai.tool.call.result`; failed tools set span status and `error.type`.
-Each run sets a conversation id via `sentry_sdk.ai.set_conversation_id()`, which
-appears as `gen_ai.conversation.id` (for the Conversations view).
-Custom `triage.*` attributes (`triage.scenario`, `triage.retry_of_failed_call`,
-`triage.token_source`, `triage.verified`) are ours, not Sentry conventions.
-
-## Quickstart (zero keys, offline)
-
-```bash
-git clone https://github.com/homesweetlove/test-failure-triage-agent.git
-cd test-failure-triage-agent
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-
-python -m triage_agent --demo            # runs buggy + fixed with the mock model
-python scripts/benchmark.py --runs 7     # medians over repeated local runs
-python scripts/build_viewer.py           # regenerates demo/trace_viewer.html
-python -m pytest                         # test suite
-```
-
-Open `demo/trace_viewer.html` locally — or view the hosted version at https://homesweetlove.github.io/test-failure-triage-agent/ — to compare the two traces.
-
-## Sending traces to Sentry (free Developer plan is enough)
-
-```bash
-export SENTRY_DSN="<your project DSN>"     # read from env only; never hard-coded
-export SENTRY_ENVIRONMENT=demo
-python -m triage_agent --demo
-```
-
-With a DSN set, the capture transport forwards every envelope to Sentry's HTTP
-transport and still writes the local JSONL copy. In Sentry, open
-**Dashboards → AI Agents** (Overview / Models / Tools), the trace's **AI Spans**
-view, or **Conversations** (conversation ids `triage-buggy` / `triage-fixed`).
-
-## Live Sentry Cloud verification
-
-Two single-run mock-LLM traces were sent directly via `sentry-sdk 3.1.0` to Sentry Cloud (environment `demo-clean`, `Explore → Agents` and `Explore → Traces`):
-
-| Run | Conversation ID | Trace ID | LLM Calls | Tool Calls | Tool Errors | Tokens (mock est.) | Root Duration |
-|---|---|---|---:|---:|---:|---:|---:|
-| buggy | `triage-buggy-clean-01` | `179e5677c7fe43f6a188af9c1c8d3767` | 7 | 6 | 4 | 6.8K | 188.35 ms |
-| fixed | `triage-fixed-clean-01` | `a84fba3b1a724e0bb5a70b57e84cf33a` | 5 | 4 | 0 | 4.6K | 344.80 ms |
-
-*(Both live runs used the short task prompt `"Triage the failing test run."`, so their estimated token counts are slightly lower than the 7-run CLI benchmark's 6456 / 4247 input tokens.)*
-
-## Real model (optional)
-
-```bash
-# OpenAI
-export OPENAI_API_KEY=...   # OPENAI_MODEL defaults to gpt-4o-mini
-python -m triage_agent --demo --llm openai
-
-# Local Ollama
-export OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_MODEL=llama3.1
-python -m triage_agent --demo --llm openai
-```
-
-The model must answer with the JSON action protocol described in
-`triage_agent/llm.py`. This path is implemented but has not been exercised
-against a live provider yet.
-
-## Results: buggy vs fixed (local, mock model, SENTRY_DSN unset)
-
-Median of 7 local runs per scenario (`artifacts/benchmark.json`):
-
-| Metric | buggy | fixed |
-|---|---:|---:|
-| Verified fix | no | yes |
-| `gen_ai.*` spans | 14 | 10 |
-| Model-call spans (`gen_ai.chat`) | 7 | 5 |
-| Tool spans (`gen_ai.execute_tool`) | 6 | 4 |
-| Tool spans with error status | 4 | 0 |
-| Retries of the same failed call | 3 | 0 |
-| Input tokens (mock estimate, chars/4) | 6456 | 4247 |
-| Output tokens (mock estimate, chars/4) | 553 | 543 |
-| Agent time excluding verification (ms) | 2.238 | 177.453 |
-| Verification step (ms) | 182.929 | 170.255 |
-| End-to-end wall clock (ms) | 185.911 | 347.285 |
-
-How to read this:
-
-* The defect is visible in the trace as **4 `execute_tool read_source` spans
-  with error status `FileNotFound`**, 3 of them flagged
-  `triage.retry_of_failed_call = true`, plus **2 extra model calls** and
-  **~52% more estimated input tokens** (6456 vs 4247) because each retry grows
-  the conversation.
-* **Latency is not the signal here.** With the mock model, model calls take
-  microseconds. End-to-end time is dominated by pytest subprocesses (~170–180 ms
-  each). The fixed run executes pytest twice (the agent's own `run_tests` check
-  plus the independent verification), and the buggy run only once, so the fixed
-  run is *slower* end-to-end. With a real model, each extra retry would also add
-  real model latency; that has not been measured.
-* Total span counts include SDK auto-instrumented `subprocess*` spans.
-
-## Tests
-
-Run `python -m pytest -q tests`. Tests cover log parsing (pytest and cargo),
-path normalisation (buggy vs fixed, traversal), deterministic verification, the
-buggy retry loop vs fixed outcome, and — through a custom `sentry_sdk`
-transport — that the expected `gen_ai.invoke_agent`, `gen_ai.chat` and
-`gen_ai.execute_tool` spans, parent/child links and attributes are emitted.
+- Keep `contents: read` and disable persisted checkout credentials. Never expose secrets or write tokens to fork PRs. Optional `pr-comment: 'true'` requires `pull-requests: write` and GitHub CLI. It targets one updatable comment on same-repository PRs and skips forks.
+- Treat logs, model output and suggested diffs as untrusted. Never execute embedded instructions. Masking is best effort. Review reports, summaries, traces and artifacts before sharing. External models may receive logs and prompts, plus selected source in agent mode.
+- `--trusted-local` and `--demo` permit unsandboxed pytest. Temporary copies, patch checks, an environment allowlist and disabled pytest plugin autoload do not isolate the filesystem or network. Sandbox binary detection is informational. See [Security](SECURITY.md).
 
 ## Limitations
 
-* Only one synthetic failure is included; the mock model's fix heuristic handles
-  the "scalar subscript" pattern and otherwise proposes nothing.
-* The mock backend does not model real LLM behaviour (nondeterminism, malformed
-  JSON, latency, real tokenisation). A real-model run is still to do.
-* `run_tests` supports pytest projects only; cargo logs are parsed but Rust
-  projects are not executed.
-* Verification relies on pytest text summaries and exit codes. Custom reporters can prevent verification. Passing tests do not prove semantic correctness.
-* Cost is not computed locally; Sentry derives cost from model + tokens for
-  models it knows. The mock model name will not resolve to a price.
+Custom reporters, truncated logs and multiple failures can prevent verification. The mock fix targets the sample scalar indexing error. Patch guards reject test edits and may also reject valid source edits. Passing tests cannot prove semantic correctness. The wheel requires explicit project and log paths for agent runs. Use the checkout for the demo.
+
+## Choosing a tool
+
+| Tool category | Typical focus | This project's scope |
+|---|---|---|
+| CI log summarizers | Condense broad build output | Extract test IDs, locations and evidence from one log |
+| Flaky-test detectors | Compare repeated outcomes across runs | Flag clues in one log without estimating flake frequency |
+| SWE agents | Explore and change a repository across tasks | Check bounded line replacements in disposable pytest copies |
+
+## Sentry AI Agent Tracing
+
+From an editable checkout, compare the intentional path bug with the corrected agent. This demo **executes the bundled sample** and expects the buggy run to remain unverified and the fixed run to verify.
+
+```bash
+unset SENTRY_DSN
+triage-agent --demo --out ./local-results
+```
+
+The buggy agent retries the same missing CI path three times. The fixed agent maps the longest existing suffix inside the repository. Compare `spans_buggy.jsonl` and `spans_fixed.jsonl` by conversation ID (`triage-buggy`, `triage-fixed`).
+
+```text
+triage.run
+└── gen_ai.invoke_agent
+    ├── gen_ai.chat
+    ├── gen_ai.execute_tool
+    └── triage.verify
+```
+
+The SDK captures spans locally. Setting `SENTRY_DSN` also forwards envelopes to Sentry independently of model opt-in. Set `SENTRY_ENVIRONMENT` to distinguish runs. Inspect `error.type`, `triage.retry_of_failed_call`, `triage.verified` and `triage.token_source`. Mock token counts estimate characters divided by four.
+
+The [historical viewer](https://homesweetlove.github.io/test-failure-triage-agent/) uses synthetic v0.1 captures with full messages and seven-run medians. These predate the current verifier. Two historical Sentry Cloud traces used SDK 3.1.0, environment `demo-clean` and a mock model.
+
+| Run | Trace ID | Chat calls | Tool calls | Tool errors |
+|---|---|---:|---:|---:|
+| buggy | `179e5677c7fe43f6a188af9c1c8d3767` | 7 | 6 | 4 |
+| fixed | `a84fba3b1a724e0bb5a70b57e84cf33a` | 5 | 4 | 0 |
 
 ## Contributing
 
-Use Python 3.10+ and `python -m pip install -e ".[dev]"` in a virtual environment.
-Unset SENTRY_DSN for offline tests. Include a synthetic regression case for changes to
-parsing or verification. Run `python -m pytest -q tests` before opening a pull request.
-Do not commit real logs, credentials or generated traces from private repositories.
+[Contributing guide](CONTRIBUTING.md) · [First issues](docs/GOOD_FIRST_ISSUES.md) · [Changelog](CHANGELOG.md) · [Marketplace checklist](docs/MARKETPLACE.md) · [PyPI checklist](docs/PYPI.md)
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache-2.0](LICENSE)

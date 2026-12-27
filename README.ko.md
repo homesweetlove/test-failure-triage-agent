@@ -1,0 +1,181 @@
+# Test Failure Triage Agent
+
+테스트 로그에서 실패한 테스트와 소스 위치, 추정 원인, 다음 확인 사항을 정리해 보고서로 만듭니다.
+
+[English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
+
+**0.3.0은 출시 전입니다.** v1 태그나 릴리스가 없으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. 실제 LLM 호출, Rust와 Go 실행, GitHub 호스팅 환경에서의 워크플로 실행과 실제 PR 댓글 작성은 아직 검증하지 않았습니다.
+
+## 30초 빠른 시작
+
+저장소 루트에서 Python 3.10 이상으로 실행하세요. 규칙 기반 모의 분석은 무료이며 별도 설치, API 키, 네트워크 연결, 테스트 실행이 필요 없습니다.
+
+```bash
+python3 -m triage_agent analyze --log examples/pytest_failure.log --provider mock
+```
+
+예시 결과에서 `tests/test_calc.py::test_add`, `src/calc.py` 5행, `type_mismatch`를 확인하세요. 정수에 인덱스로 접근한 사례입니다. 패치를 테스트하지 않았으므로 `verified`는 `false`입니다.
+
+## GitHub Actions
+
+`permissions: {contents: read}`를 지정한 작업에서 체크아웃과 의존성 설치 후 다음 단계를 추가하세요. Bash를 명시하면 `tee`로 로그를 저장하면서 pytest의 실패 상태도 유지할 수 있습니다.
+
+```yaml
+- name: Run tests
+  id: tests
+  shell: bash
+  run: python -m pytest -q 2>&1 | tee pytest.log
+- name: Explain failure
+  if: failure() && steps.tests.outcome == 'failure'
+  id: triage
+  uses: homesweetlove/test-failure-triage-agent@main
+  with:
+    test-log: pytest.log
+    provider: mock
+    report-format: both
+```
+
+`@main`은 예시용이며 가리키는 커밋이 바뀝니다. 사용 전에 [action.yml](action.yml)을 포함한 **검토된 커밋의 전체 SHA로 고정하세요**. [전체 워크플로 예시](examples/github-actions/usage.yml)도 참고하세요.
+
+액션은 로그만 분석하고 작업 요약과 임시 Markdown 및 JSON 파일을 만듭니다. `report-format`은 `markdown`, `json`, `both` 중 선택합니다. 기본값인 `both`의 대표 파일은 Markdown입니다. 보관하려면 작업이 끝나기 전에 `steps.triage.outputs.report-path`의 파일을 저장하세요. `verified`는 항상 `false`이고 통과한 로그는 `category=none`입니다. 분석 오류 시 진입 스크립트는 종료 코드 0과 `category=unknown`을 반환하며 경로가 비어 있을 수 있습니다.
+
+`timeout-minutes` 기본값은 5입니다. 인터벌 타이머가 없으면 제공자 요청에만 제한이 적용됩니다. 외부 호출에 `max-cost-usd`를 쓰려면 `TRIAGE_PRICES_USD_PER_MILLION`에 토큰 백만 개당 입력 및 출력 단가(USD)를 쉼표로 구분해 지정하세요. 사전 추정과 응답 후 검사만으로 비용 상한을 보장할 수 없습니다.
+
+## CLI
+
+가상 환경에서 소스를 설치하면 콘솔 명령과 트레이싱 에이전트를 사용할 수 있습니다. `python -m triage_agent`도 같은 인자를 받습니다.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+triage-agent analyze --log examples/pytest_failure.log --format json
+triage-agent analyze --log examples/pytest_failure.log --format html --out report.html
+```
+
+`analyze`는 기본적으로 Markdown을 출력합니다. 통과한 로그로 인식하면 JSON 결과는 `null`입니다. 테스트 실패가 있어도 보고서를 만들면 종료 코드는 0이며 처리된 입력 오류나 제공자 오류는 1입니다.
+
+에이전트를 실행하려면 대상 프로젝트의 의존성을 설치하고 전체 pytest 로그와 쓰기 가능한 출력 경로를 지정하세요. 첫 명령은 분석만 수행합니다. 두 번째 명령은 **샌드박스 없이 프로젝트 코드와 제안된 변경 사항을 실행**합니다. 신뢰할 수 있는 코드만 자격 증명이 없는 격리된 일회용 환경에서 실행하세요.
+
+```bash
+unset SENTRY_DSN
+triage-agent --repo ./my-project --log ./pytest.log --out ./local-results
+triage-agent --repo ./my-project --log ./pytest.log --out ./local-results --trusted-local --max-fix-attempts 3
+```
+
+`result_fixed.json`과 `spans_fixed.jsonl`을 확인하세요. 단일 실행은 수정이 검증되면 0, 분석 전용 등 그 외에는 1을 반환합니다. pytest 요약에 실패한 테스트 ID가 하나여야 하며 원본에서 실패가 재현되어야 합니다. 수정 후 해당 테스트가 개별 및 전체 실행에서 명시적으로 통과하고, 기존 통과 항목을 유지한 채 전체 테스트가 성공해야 합니다. 수정은 임시 복사본에만 적용합니다.
+
+## 모델 제공자
+
+`analyze`에서는 `--provider`와 선택 사항인 `--model`을, 액션에서는 `provider`와 `model`을 사용하세요. 전체 흐름을 검증한 제공자는 mock뿐입니다. 나머지 어댑터는 모의 응답으로 테스트했습니다.
+
+| 제공자 | 환경 변수 | 외부 전송 동의 |
+|---|---|---|
+| `mock` | 없음 | 오프라인 규칙 |
+| `openai` | `OPENAI_API_KEY` | 필수 |
+| `anthropic` | `ANTHROPIC_API_KEY` | 필수 |
+| `gemini` | `GEMINI_API_KEY` 또는 `GOOGLE_API_KEY` | 필수 |
+| `ollama` | `OLLAMA_BASE_URL` (기본값 `http://localhost:11434`) | 루프백 외부 |
+| `openai-compatible` | `LLM_BASE_URL` (기본값 `http://localhost:8080/v1`), 선택 사항 `LLM_API_KEY` | 루프백 외부 |
+
+전송할 내용을 검토한 뒤에만 `TRIAGE_ALLOW_EXTERNAL=1`을 설정하세요. 로컬 예외는 `localhost`, `127.0.0.1`, `[::1]`입니다. 트레이싱 에이전트는 별도로 `--llm mock` 또는 `--llm openai`와 `OPENAI_BASE_URL`, `OPENAI_MODEL`, `OPENAI_API_KEY`를 사용합니다. 원격 요청에는 동일하게 동의가 필요합니다.
+
+## 로그 형식과 분류
+
+pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 테스트했습니다. 로컬 수정 검증은 pytest만 지원합니다. Rust와 Go 실행은 검증하지 않았습니다.
+
+- `assertion_failure`, `type_mismatch`, `null_reference`, `index_error`
+- `dependency_error`, `import_error`, `timeout`, `configuration_error`
+- `resource_exhaustion`, `flaky_test`, `compilation_error`, `environment_mismatch`
+- `unknown`
+
+## 합성 로그 벤치마크
+
+[전체 결과와 지표 정의](benchmark/RESULTS.md)는 합성 로그 54개를 다룹니다. 평가용과 개발용에 각각 실패 26건과 통과 1건이 있습니다. 괄호 안은 채점 대상 수입니다. **mock은 실제 AI를 호출하지 않고 정해진 규칙으로 동작합니다.**
+
+| 구분 | 방법 | 분류 | 파일 | 행 | 첫 테스트 | 키워드 |
+|---|---|---:|---:|---:|---:|---:|
+| Eval | A · 파서 끔 | 7.7% (26) | 0.0% (25) | 0.0% (25) | 0.0% (24) | 0.0% (25) |
+| Eval | B · 규칙 | 96.2% (26) | 92.0% (25) | 92.0% (25) | 95.8% (24) | 92.0% (25) |
+| Eval | C · 규칙 + mock | 96.2% (26) | 92.0% (25) | 92.0% (25) | 95.8% (24) | 92.0% (25) |
+| Dev | A · 파서 끔 | 3.8% (26) | 0.0% (25) | 0.0% (25) | 0.0% (23) | 0.0% (25) |
+| Dev | B · 규칙 | 96.2% (26) | 96.0% (25) | 96.0% (25) | 100.0% (23) | 96.0% (25) |
+| Dev | C · 규칙 + mock | 96.2% (26) | 96.0% (25) | 96.0% (25) | 100.0% (23) | 96.0% (25) |
+
+A는 항상 unknown을 반환하는 근사 기준선입니다. C는 소스가 있을 때 정해진 순서로 도구를 호출합니다. 평가용 패치는 **단 한 건**이며 개별 테스트와 전체 회귀 검사를 통과했습니다. 실행한 방법 모두 통과 로그 두 건을 실패로 잘못 분류하지 않았습니다. 키워드 일치만으로 원인을 입증할 수 없습니다. D(실제 LLM)와 E(실제 LLM 및 검증)는 실행하지 않았습니다(`not_run`).
+
+저장소에서 `python scripts/run_benchmark.py --trusted-local`로 재현하세요. 포함된 Python 예제를 실행합니다. 분석만 하려면 플래그를 빼세요.
+
+## 아키텍처
+
+```mermaid
+flowchart LR
+    Log[Log] --> CLI[analyze / Action]
+    CLI --> P{Provider}
+    P --> M[Mock rules and parsers]
+    P --> L[Model adapter]
+    M --> R[읽기 전용 보고서]
+    L --> R
+    Log --> A[Traced agent]
+    A --> T[Log and source tools]
+    A --> B[MockLLM or OpenAI-compatible]
+    A --> V{로컬 실행 허용?}
+    V -->|Yes| X[임시 복사본에서 pytest 실행]
+    V -->|No| Y[분석 전용]
+    A --> S[로컬 Sentry 스팬]
+    S -->|SENTRY_DSN| C[Sentry project]
+```
+
+## 보안 모델
+
+- 기본 권한은 `contents: read`로 유지하고 체크아웃 자격 증명을 저장하지 마세요. 포크 PR에 시크릿이나 쓰기 토큰을 노출하지 마세요. `pr-comment: 'true'`는 `pull-requests: write`와 GitHub CLI가 필요합니다. 같은 저장소의 PR에서 댓글 한 개를 갱신하며 포크는 건너뜁니다.
+- 로그, 모델 출력, 제안된 변경 사항은 신뢰하지 마세요. 포함된 지시를 실행하지 마세요. 마스킹이 누락될 수 있으므로 공유 전에 보고서, 요약, 트레이스, 아티팩트를 검토하세요. 외부 모델에는 로그와 프롬프트가 전송될 수 있고 에이전트 모드에서는 소스 일부도 포함될 수 있습니다.
+- `--trusted-local`과 `--demo`는 샌드박스 없이 pytest를 실행합니다. 임시 복사본, 패치 검사, 환경 변수 허용 목록, pytest 플러그인 자동 로딩 비활성화로는 파일 시스템과 네트워크를 격리할 수 없습니다. 샌드박스 도구 탐지는 진단용입니다. [보안 정책](SECURITY.md)을 참고하세요.
+
+## 한계
+
+사용자 정의 리포터, 잘린 로그, 여러 테스트의 동시 실패는 검증을 막을 수 있습니다. 모의 수정은 예시의 스칼라 인덱싱 오류에 한정됩니다. 패치 검사는 테스트 변경을 거부하며 유효한 소스 변경도 거부할 수 있습니다. 테스트 통과만으로 동작의 정확성을 보장할 수 없습니다. 휠로 설치한 에이전트에는 프로젝트와 로그 경로를 지정하세요. 데모는 소스 저장소에서 실행하세요.
+
+## 도구 선택 기준
+
+| 도구 유형 | 일반적인 목적 | 이 프로젝트의 범위 |
+|---|---|---|
+| CI 로그 요약 도구 | 전체 빌드 출력 요약 | 로그 한 건에서 테스트 ID, 위치, 근거 추출 |
+| 간헐적 실패 탐지 도구 | 반복 실행 결과 비교 | 발생 빈도 추정 없이 단일 로그의 단서 표시 |
+| 소프트웨어 엔지니어링 에이전트 | 다양한 작업을 위한 저장소 탐색과 수정 | 임시 복사본에서 제한된 행 교체를 pytest로 검사 |
+
+## Sentry AI Agent Tracing
+
+편집 가능 모드로 설치한 저장소에서 의도적인 경로 오류와 수정 결과를 비교하세요. 데모는 **포함된 예제를 실행**합니다. buggy는 검증에 실패하고 fixed는 통과해야 데모가 성공합니다.
+
+```bash
+unset SENTRY_DSN
+triage-agent --demo --out ./local-results
+```
+
+buggy는 존재하지 않는 CI 경로를 세 번 재시도합니다. fixed는 경로 끝부분 중 저장소 안에 실제로 존재하는 가장 긴 경로를 찾습니다. 대화 ID(`triage-buggy`, `triage-fixed`)로 `spans_buggy.jsonl`과 `spans_fixed.jsonl`을 비교하세요.
+
+```text
+triage.run
+└── gen_ai.invoke_agent
+    ├── gen_ai.chat
+    ├── gen_ai.execute_tool
+    └── triage.verify
+```
+
+SDK는 스팬을 로컬에 기록합니다. `SENTRY_DSN`을 설정하면 모델 전송 동의와 별개로 Sentry에도 데이터를 보냅니다. `SENTRY_ENVIRONMENT`로 실행 환경을 구분하세요. `error.type`, `triage.retry_of_failed_call`, `triage.verified`, `triage.token_source`를 확인하세요. 모의 토큰 수는 문자 수를 4로 나눈 추정치입니다.
+
+[기존 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)는 현재 검증 절차 도입 전인 v0.1의 합성 데이터 전체 메시지와 7회 실행 중앙값을 보여 줍니다. 아래 두 Sentry Cloud 트레이스는 SDK 3.1.0, `demo-clean` 환경, 모의 모델로 기록했습니다.
+
+| 실행 | 트레이스 ID | 채팅 호출 | 도구 호출 | 도구 오류 |
+|---|---|---:|---:|---:|
+| buggy | `179e5677c7fe43f6a188af9c1c8d3767` | 7 | 6 | 4 |
+| fixed | `a84fba3b1a724e0bb5a70b57e84cf33a` | 5 | 4 | 0 |
+
+## 기여하기
+
+[기여 안내](CONTRIBUTING.md) · [첫 기여 후보](docs/GOOD_FIRST_ISSUES.md) · [변경 기록](CHANGELOG.md) · [Marketplace 준비](docs/MARKETPLACE.md) · [PyPI 준비](docs/PYPI.md)
+
+## 라이선스
+
+[Apache-2.0](LICENSE)

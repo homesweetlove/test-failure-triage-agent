@@ -1,6 +1,6 @@
 """Repeat the buggy/fixed demo N times and report medians of REAL local measurements.
 
-Usage: python scripts/benchmark.py [--runs 7] [--llm mock|openai]
+Usage: python scripts/benchmark.py --trusted-local [--runs 7] [--llm mock|openai]
 Each run happens in a fresh subprocess so SDK state never leaks between runs.
 """
 from __future__ import annotations
@@ -17,9 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def one_run(scenario: str, llm: str) -> dict:
+def one_run(scenario: str, llm: str, trusted_local: bool = False) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         cmd = [sys.executable, "-m", "triage_agent", "--scenario", scenario, "--llm", llm, "--out", tmp]
+        if trusted_local:
+            cmd.append("--trusted-local")
         env = dict(os.environ, SENTRY_AGENT_HINTS="0")
         proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, env=env)
         if proc.returncode not in (0, 1):
@@ -56,10 +58,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=7)
     ap.add_argument("--llm", choices=["mock", "openai"], default="mock")
+    ap.add_argument("--trusted-local", action="store_true", help="Run pytest on the bundled example")
     a = ap.parse_args()
     out = {"runs_per_scenario": a.runs, "llm_backend": a.llm, "scenarios": {}}
     for sc in ("buggy", "fixed"):
-        runs = [one_run(sc, a.llm) for _ in range(a.runs)]
+        runs = [one_run(sc, a.llm, a.trusted_local) for _ in range(a.runs)]
         med = {}
         for k in runs[0]:
             vals = [r[k] for r in runs]

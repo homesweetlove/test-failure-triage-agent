@@ -21,6 +21,7 @@ import sentry_sdk
 import sentry_sdk.ai
 
 from .llm import LLMError, SYSTEM_PROMPT, parse_action
+from .redaction import mask_secrets
 from .tools import TOOL_DEFINITIONS, ToolError, Toolbox
 
 AGENT_NAME = "TestFailureTriageAgent"
@@ -40,7 +41,7 @@ class TriageAgent:
     def run(self, task: str) -> dict[str, Any]:
         sentry_sdk.ai.set_conversation_id(self.conversation_id)
         messages: list[dict[str, str]] = [{"role": "user", "content": task}]
-        model = getattr(self.llm, "model", "unknown")
+        model = mask_secrets(getattr(self.llm, "model", "unknown"))
         stats: dict[str, Any] = {
             "llm_calls": 0, "tool_calls": 0, "tool_errors": 0, "retries": 0,
             "input_tokens": 0, "output_tokens": 0, "llm_errors": 0,
@@ -48,6 +49,7 @@ class TriageAgent:
         }
         last_failed_call: tuple[str, str] | None = None
         final: dict[str, Any] | None = None
+        checked_patch = checked_result = None
         steps = 0
         t0 = time.perf_counter()
 
@@ -78,13 +80,15 @@ class TriageAgent:
                     if "final" in action:
                         final = action["final"]
                         break
-                    name = str(action.get("tool"))
+                    name = mask_secrets(str(action.get("tool")))
                     args = action.get("arguments") or {}
                     if self.toolbox.scenario != "buggy" and last_failed_call == (name, json.dumps(args, sort_keys=True)):
                         final = {"category": "repeated_tool_failure", "root_cause": f"{name} already failed with these arguments",
                                  "confidence": "low", "patch": None}
                         break
                     result, ok = self._tool(name, args, last_failed_call, stats)
+                    if name == "run_tests" and ok and args.get("patch") is not None:
+                        checked_patch, checked_result = args["patch"], result["result"]
                     if not ok and last_failed_call == (name, json.dumps(args, sort_keys=True)):
                         stats["retries"] += 1
                     last_failed_call = None if ok else (name, json.dumps(args, sort_keys=True))
@@ -92,7 +96,7 @@ class TriageAgent:
                 else:
                     final = {"category": "max_steps_exceeded", "root_cause": f"no final answer within {self.max_steps} steps", "confidence": "low", "patch": None}
 
-                verification = self._verify(final or {})
+                verification = self._verify(final or {}, checked_patch, checked_result)
                 if final is not None:
                     final["verified"] = verification["passed"]
                     if not verification["passed"]:
@@ -183,14 +187,18 @@ class TriageAgent:
             span.set_attribute("gen_ai.tool.call.result", json.dumps(_summarize(name, result))[:4000])
             return {"result": result}, True
 
-    def _verify(self, final: dict[str, Any]) -> dict[str, Any]:
+    def _verify(self, final: dict[str, Any], checked_patch=None, checked_result=None) -> dict[str, Any]:
         """Deterministic post-check, independent of the model's own claims."""
         patch = final.get("patch") if isinstance(final, dict) else None
         with sentry_sdk.start_span(name="verify_fix", attributes={"sentry.op": "triage.verify", "triage.patch_proposed": bool(patch)}) as span:
-            out = self.toolbox.verify_patch(patch)
+            # Reuse only this run's independent pipeline result for the exact proposal.
+            if checked_result is not None and patch == checked_patch:
+                out = checked_result
+            else:
+                out = self.toolbox.verify_patch(patch)
             span.set_attribute("triage.verified", out["passed"])
             if not out["passed"]:
-                span.set_attribute("triage.verify_reason", str(out.get("reason") or "suite failed"))
+                span.set_attribute("triage.verify_reason", mask_secrets(str(out.get("reason") or "suite failed")))
             return out
 
 
