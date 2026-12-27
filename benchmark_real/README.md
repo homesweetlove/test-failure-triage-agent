@@ -117,11 +117,16 @@ per-case findings, evidence URLs and assessments are in
 Rule parser (`triage_agent.parsers.parse_failure_log`, auto framework
 detection) on the 93 cases with log text: **86.0% category accuracy
 overall** (dev 93.8%, eval 77.8%), 14.0% confident-wrong, 3.2% unknown,
-mean latency ≈0.89 ms/case. Per language, Python scored 96.3%, Go 94.4%,
+mean latency 0.858 ms/case. Per language, Python scored 96.3%, Go 94.4%,
 JavaScript 88.9%, Rust 77.8% and TypeScript 58.3%. The scripted mock
-scored identically on category. **No live LLM was run.** (Before the
+scored identically on category. **No live LLM was run.** Before the
 license audit excluded 12 logs, the same evaluation over all 105 cases
-scored 83.8% overall; the denominators differ, so do not compare directly.)
+scored [83.8% overall](ERROR_ANALYSIS.md) (88/105, dev 48/53, eval 40/52).
+The denominators differ, so do not compare directly.
+
+On the independent [holdout2](holdout2/README.md), untuned rules scored
+88.6% (31/35), with 11.4% confident-wrong (4/35). This older sample has
+no resource exhaustion, configuration error or environment mismatch cases.
 
 Only dev examples informed the rule changes. The parser assigned specific
 categories to 7 of 10 evaluated cases labeled unknown and classified three
@@ -190,7 +195,7 @@ the exclusion in its output and in `results.json`/`RESULTS.md`.
 
 ## Real-LLM benchmark
 
-`evaluate.py` above is offline (rules + scripted mock). To measure an actual
+**Not run (no API keys).** `evaluate.py` above is offline (rules + scripted mock). To measure an actual
 model on these cases, use the one-command runner in
 `triage_agent/benchmark_llm.py`. It is a **dry run by default**: it prints
 the selected cases and a token estimate and sends nothing.

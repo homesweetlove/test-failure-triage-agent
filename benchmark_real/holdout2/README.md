@@ -24,6 +24,8 @@ Categories: assertion_failure 10, compilation_error 6, null_reference 4, unknown
 
 ## Results (rules, current parser, untuned)
 
+Only the rule-based parser was evaluated. No real LLM was run.
+
 | Slice | N | Category acc | Confident-wrong | Unknown | Framework agree | Test extracted | Mean ms | p95 ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | overall | 35 | 88.6% | 11.4% | 5.7% | 88.6% | 74.3% | 0.968 | 2.227 |

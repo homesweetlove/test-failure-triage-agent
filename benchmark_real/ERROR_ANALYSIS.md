@@ -1,10 +1,13 @@
 # Error analysis — 17 misclassifications (rules, 105 real cases)
 
-Scope: rows with `condition=rules` in `results.json` joined to `cases.json`
-(88/105 correct, 83.8%; 17 errors, all confident-wrong — the parser never
-abstained on an error case). This is analysis only: **no parser rule was
-changed or tuned using these cases**, and any remedy sketched below is a
-hypothesis to validate on new data, not a fix derived from this eval set.
+This analysis covers the original rule-based run before the 2026-12-28
+license audit. The current [results](RESULTS.md) and `results.json` cover
+only the 93 retained logs. No real LLM benchmark was run.
+
+The original run matched 48/53 dev labels (90.6%) and 40/52 held-out eval labels (76.9%)
+for 88/105 correct overall (83.8%). All 17 errors were confident-wrong.
+Only dev informed the earlier rule changes. This analysis made no further
+changes. The proposed remedies need validation on new data.
 
 Headline shape:
 

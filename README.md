@@ -14,7 +14,39 @@ From this checkout with Python 3.10+, run the deterministic mock for free. No in
 python3 -m triage_agent analyze --log examples/pytest_failure.log --provider mock
 ```
 
-Look for `tests/test_calc.py::test_add`, `src/calc.py` line 5 and `type_mismatch`. The sample indexes an integer. The report says `verified: false` because no patch was tested.
+**Actual CLI output (abridged)** from a synthetic pytest log using the rule-based mock. No real LLM ran and no patch was tested.
+
+```text
+## Failed tests
+
+    tests/test_calc.py::test_add
+
+## File
+
+    /home/runner/work/sample_repo/sample_repo/src/calc.py
+
+## Line
+
+    5
+
+## Category
+
+    type_mismatch
+
+…
+
+## Recommended fix
+
+    Check the failing operation and the types supplied by its caller.
+
+## Unified diff
+
+    —
+
+## Verified
+
+    false
+```
 
 ## GitHub Actions
 
@@ -89,40 +121,31 @@ Sample logs cover pytest, unittest, Jest, Vitest, cargo test and go test. Only p
 - `resource_exhaustion`, `flaky_test`, `compilation_error`, `environment_mismatch`
 - `unknown`
 
-## Synthetic benchmark
+## Benchmarks
 
-[Full results and definitions](benchmark/RESULTS.md) cover 54 synthetic logs. Each split has 26 failures and one pass. Scores show accuracy and the number of annotated cases. **Mock means deterministic rules, not real AI.**
+Accuracy measures how often the **rule-based classifier** matched the labeled failure category. **The real LLM benchmark was not run** because no API keys were available. The mock uses scripted responses.
 
-| Split | Method | Category | File | Line | First test | Keyword |
-|---|---|---:|---:|---:|---:|---:|
-| Eval | A · Parsers disabled | 7.7% (26) | 0.0% (25) | 0.0% (25) | 0.0% (24) | 0.0% (25) |
-| Eval | B · Rules | 96.2% (26) | 92.0% (25) | 92.0% (25) | 95.8% (24) | 92.0% (25) |
-| Eval | C · Rules + mock | 96.2% (26) | 92.0% (25) | 92.0% (25) | 95.8% (24) | 92.0% (25) |
-| Dev | A · Parsers disabled | 3.8% (26) | 0.0% (25) | 0.0% (25) | 0.0% (23) | 0.0% (25) |
-| Dev | B · Rules | 96.2% (26) | 96.0% (25) | 96.0% (25) | 100.0% (23) | 96.0% (25) |
-| Dev | C · Rules + mock | 96.2% (26) | 96.0% (25) | 96.0% (25) | 100.0% (23) | 96.0% (25) |
+### Original real logs · 105 cases
 
-A approximates a baseline that always returns unknown. C adds a scripted tool loop where source exists. Its **one** eval patch passed focused and regression checks. No method flagged either passing log. Keyword overlap cannot establish causality. D (real LLM) and E (real LLM with verification) were `not_run`.
+[Historical error analysis](benchmark_real/ERROR_ANALYSIS.md) records **83.8% rule-based accuracy (88/105)** overall, with 90.6% (48/53) on dev and 76.9% (40/52) on held-out eval. The splits shared no repositories. Only dev informed rule changes. These selected GitHub issue excerpts contain no `environment_mismatch` cases or passing logs, so they cannot measure false alarms on passing runs.
 
-Reproduce with `python scripts/run_benchmark.py --trusted-local` in the source checkout. This runs the bundled Python sample. Omit the flag for analysis only.
+### Publicly distributed subset · 93 real logs
 
-## Real-world benchmark
+The [2026-12-28 license audit](benchmark_real/README.md) removed 12 log excerpts while retaining metadata and labels. [Current results](benchmark_real/RESULTS.md) show **86.0% rule-based accuracy (80/93)**. Adding the scripted mock gave the same score. **The case mix and denominator changed, so the scores are not directly comparable.** Run `python3 benchmark_real/evaluate.py` offline to evaluate only these 93 logs.
 
-The [dataset](benchmark_real/README.md) contains 105 failure logs excerpted from public issues across 95 open-source repositories. Each repository appears in only one split. Only dev examples informed the rule changes.
+### Independent holdout2 · 35 real logs
 
-| Split | Correct classifications | Category accuracy |
-|---|---:|---:|
-| Dev | 48/53 | 90.6% |
-| Held-out eval | 40/52 | 76.9% |
-| Overall | 88/105 | 83.8% |
+[Holdout2](benchmark_real/holdout2/README.md) uses 2019–2021 issues from permissively licensed repositories, with no repository or issue URL shared with the original set. Rules evaluated without tuning on this set scored **88.6% (31/35)**. They assigned an incorrect specific category in **11.4% (4/35)** of cases (confident-wrong). The sample is small and contains zero cases of `resource_exhaustion`, `configuration_error` or `environment_mismatch`.
 
-[Full results](benchmark_real/RESULTS.md) show identical accuracy for rules and the scripted mock. No live LLM was verified. The sample has **0** `environment_mismatch` cases and no passing logs, so it cannot measure false alarms on passing runs. Issue reports are selectively sampled and may contain multiple failures.
+### Separate synthetic benchmark · 54 logs
 
-Run `python3 benchmark_real/evaluate.py` offline to reproduce the scores.
+[Full synthetic results](benchmark/RESULTS.md) cover 26 failures and one pass per split. Rules alone and rules with the scripted mock each classified **96.2% (25/26)** of failures correctly on both dev and eval. The mock verified a single sample patch, too few to estimate a general fix rate.
 
-### Real-LLM benchmark (Gemini free tier / local Ollama)
+`python scripts/run_benchmark.py --trusted-local` executes the bundled Python sample. Omit the flag for analysis only.
 
-One command, dry run by default (estimate only, nothing sent):
+### Running the real LLM benchmark
+
+The default dry run prints an estimate and sends nothing.
 
 ```bash
 python -m triage_agent.benchmark_llm --provider gemini   # or --provider ollama
@@ -130,7 +153,7 @@ TRIAGE_ALLOW_EXTERNAL=1 GEMINI_API_KEY=... python -m triage_agent.benchmark_llm 
 python -m triage_agent.benchmark_llm --provider ollama --yes   # local, default llama3.2
 ```
 
-Safeguards: only free-tier Gemini models (allowlist, e.g. `gemini-2.5-flash`) and loopback Ollama are accepted — paid providers/models and remote Ollama URLs are refused; execution needs `--yes` plus `TRIAGE_ALLOW_EXTERNAL=1` for external calls; keys come from the environment only; logs are masked before sending; defaults cap the run at 20 language-stratified eval cases, 2,048 tokens/case and 40,960 total, with a 6s delay between Gemini requests and immediate abort (no retries) on HTTP 429/quota. Results (accuracy, latency, tokens, errors; labelled `real_llm` vs `mock`) land in `benchmark_real/llm_results/<provider>_<model>/results.json` + `results.csv`. Use a Gemini key from a project **without billing** — a billed project can be charged beyond free quota. See [benchmark_real/README.md](benchmark_real/README.md#real-llm-benchmark).
+Execution requires `--yes`. External calls also require `TRIAGE_ALLOW_EXTERNAL=1`, and remote Ollama requires `--allow-remote-ollama` as well. The runner defaults to 20 language-stratified eval cases. Gemini models are allowlisted, but billed projects can incur charges. See [limits and output files](benchmark_real/README.md#real-llm-benchmark).
 
 ## Architecture
 
