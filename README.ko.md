@@ -4,7 +4,7 @@
 
 [English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**0.3.0은 출시 전입니다.** v1 태그나 릴리스가 없으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. 실제 LLM 호출, Rust와 Go 실행, GitHub 호스팅 환경에서의 워크플로 실행과 실제 PR 댓글 작성은 아직 검증하지 않았습니다.
+**운영 준비 상태 — 알파(0.4.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. 실제 LLM 호출, Rust와 Go 실행, GitHub 호스팅 환경에서의 워크플로 실행과 실제 PR 댓글 작성은 아직 검증하지 않았습니다.
 
 ## 30초 빠른 시작
 
@@ -14,7 +14,39 @@
 python3 -m triage_agent analyze --log examples/pytest_failure.log --provider mock
 ```
 
-예시 결과에서 `tests/test_calc.py::test_add`, `src/calc.py` 5행, `type_mismatch`를 확인하세요. 정수에 인덱스로 접근한 사례입니다. 패치를 테스트하지 않았으므로 `verified`는 `false`입니다.
+**실제 CLI 출력 발췌** · 합성 pytest 로그를 규칙 기반 mock으로 분석했습니다. 실제 LLM 호출이나 패치 검증은 하지 않았습니다.
+
+```text
+## Failed tests
+
+    tests/test_calc.py::test_add
+
+## File
+
+    /home/runner/work/sample_repo/sample_repo/src/calc.py
+
+## Line
+
+    5
+
+## Category
+
+    type_mismatch
+
+…
+
+## Recommended fix
+
+    Check the failing operation and the types supplied by its caller.
+
+## Unified diff
+
+    —
+
+## Verified
+
+    false
+```
 
 ## GitHub Actions
 
@@ -89,22 +121,39 @@ pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 �
 - `resource_exhaustion`, `flaky_test`, `compilation_error`, `environment_mismatch`
 - `unknown`
 
-## 합성 로그 벤치마크
+## 벤치마크
 
-[전체 결과와 지표 정의](benchmark/RESULTS.md)는 합성 로그 54개를 다룹니다. 평가용과 개발용에 각각 실패 26건과 통과 1건이 있습니다. 괄호 안은 채점 대상 수입니다. **mock은 실제 AI를 호출하지 않고 정해진 규칙으로 동작합니다.**
+아래 정확도는 **규칙 기반 분류기**가 정답 범주와 일치한 비율입니다. API 키가 없어 **실제 LLM 벤치마크는 실행하지 않았습니다**. mock은 정해진 규칙에 따라 응답합니다.
 
-| 구분 | 방법 | 분류 | 파일 | 행 | 첫 테스트 | 키워드 |
-|---|---|---:|---:|---:|---:|---:|
-| Eval | A · 파서 끔 | 7.7% (26) | 0.0% (25) | 0.0% (25) | 0.0% (24) | 0.0% (25) |
-| Eval | B · 규칙 | 96.2% (26) | 92.0% (25) | 92.0% (25) | 95.8% (24) | 92.0% (25) |
-| Eval | C · 규칙 + mock | 96.2% (26) | 92.0% (25) | 92.0% (25) | 95.8% (24) | 92.0% (25) |
-| Dev | A · 파서 끔 | 3.8% (26) | 0.0% (25) | 0.0% (25) | 0.0% (23) | 0.0% (25) |
-| Dev | B · 규칙 | 96.2% (26) | 96.0% (25) | 96.0% (25) | 100.0% (23) | 96.0% (25) |
-| Dev | C · 규칙 + mock | 96.2% (26) | 96.0% (25) | 96.0% (25) | 100.0% (23) | 96.0% (25) |
+### 원본 실제 로그 105건
 
-A는 항상 unknown을 반환하는 근사 기준선입니다. C는 소스가 있을 때 정해진 순서로 도구를 호출합니다. 평가용 패치는 **단 한 건**이며 개별 테스트와 전체 회귀 검사를 통과했습니다. 실행한 방법 모두 통과 로그 두 건을 실패로 잘못 분류하지 않았습니다. 키워드 일치만으로 원인을 입증할 수 없습니다. D(실제 LLM)와 E(실제 LLM 및 검증)는 실행하지 않았습니다(`not_run`).
+[원본 오류 분석](benchmark_real/ERROR_ANALYSIS.md)에서 규칙 기반 정확도는 **83.8% (88/105)**였습니다. 개발용은 90.6% (48/53), 별도로 보관한 평가용은 76.9% (40/52)였습니다. 저장소 단위로 두 집합을 나누고 규칙 조정에는 개발용만 사용했습니다. 공개 이슈에서 선별한 실패 로그라 통과 로그의 오탐률은 알 수 없습니다. `environment_mismatch` 사례도 없습니다.
 
-저장소에서 `python scripts/run_benchmark.py --trusted-local`로 재현하세요. 포함된 Python 예제를 실행합니다. 분석만 하려면 플래그를 빼세요.
+### 공개 배포용 실제 로그 93건
+
+[2026-12-28 라이선스 검토](benchmark_real/README.md)에서 12건은 로그 본문을 제외하고 메타데이터와 정답만 남겼습니다. [현재 결과](benchmark_real/RESULTS.md)에서 규칙 기반 정확도는 **86.0% (80/93)**였습니다. 규칙에 mock을 추가해도 정확도는 같았습니다. **평가 대상과 분모가 달라 원본과 직접 비교할 수 없습니다.** `python3 benchmark_real/evaluate.py`는 본문이 있는 93건만 오프라인에서 평가합니다.
+
+### 독립 평가용 실제 로그 35건 (holdout2)
+
+[holdout2](benchmark_real/holdout2/README.md)는 허용적 라이선스를 적용한 저장소의 2019–2021년 이슈에서 수집했습니다. 원본과 겹치는 저장소나 이슈 URL은 없습니다. 이 자료로 조정하지 않은 규칙의 정확도는 **88.6% (31/35)**였고, 구체적인 범주를 잘못 지정한 비율은 **11.4% (4/35)**였습니다. 표본이 작고 `resource_exhaustion`, `configuration_error`, `environment_mismatch`는 각각 0건입니다.
+
+### 별도 합성 로그 54건
+
+[합성 로그 결과](benchmark/RESULTS.md)에서 개발용과 평가용은 각각 실패 26건과 통과 1건입니다. 규칙만 사용하거나 mock을 추가한 경우 모두 각 집합에서 실패 범주 정확도가 **96.2% (25/26)**였습니다. mock으로 패치를 검증한 예제는 1건뿐이므로 일반적인 수정 성공률은 알 수 없습니다.
+
+`python scripts/run_benchmark.py --trusted-local`은 포함된 Python 예제를 실행합니다. 분석만 하려면 플래그를 빼세요.
+
+### 실제 LLM 벤치마크 실행 방법
+
+기본값은 예상치만 출력하고 아무것도 전송하지 않는 모의 실행(dry run)입니다.
+
+```bash
+python -m triage_agent.benchmark_llm --provider gemini   # 또는 --provider ollama
+TRIAGE_ALLOW_EXTERNAL=1 GEMINI_API_KEY=... python -m triage_agent.benchmark_llm --provider gemini --yes
+python -m triage_agent.benchmark_llm --provider ollama --yes   # 로컬, 기본 llama3.2
+```
+
+실행하려면 `--yes`가 필요합니다. 외부 호출에는 `TRIAGE_ALLOW_EXTERNAL=1`도 필요하며 원격 Ollama에는 `--allow-remote-ollama`를 추가해야 합니다. 기본 평가 대상은 언어별로 고른 20건입니다. Gemini는 허용 목록에 있는 모델만 사용하며 결제 설정에 따라 비용이 발생할 수 있습니다. [실행 한도와 결과 파일](benchmark_real/README.md#real-llm-benchmark)을 확인하세요.
 
 ## 아키텍처
 

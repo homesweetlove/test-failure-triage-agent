@@ -55,7 +55,10 @@ def _post(url, headers, body, timeout):
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
     request = urllib.request.Request(url, json.dumps(body).encode(), headers)
     with opener.open(request, timeout=timeout) as response:
-        return json.load(response)
+        payload = response.read(2_097_153)
+        if len(payload) > 2_097_152:
+            raise ValueError("oversized response")
+        return json.loads(payload)
 
 
 def _send(transport, *args):
@@ -65,7 +68,11 @@ def _send(transport, *args):
         status = exc.code
         exc.close()
         kind = {401: "auth", 403: "auth", 408: "timeout", 429: "rate_limit"}.get(status, "provider_error")
-        raise ProviderError(kind, f"HTTP {status}", status in (408, 429, 500, 502, 503, 504)) from None
+        error = ProviderError(kind, f"HTTP {status}", status in (408, 429, 500, 502, 503, 504))
+        delay = (exc.headers or {}).get("Retry-After", "").strip()
+        if re.fullmatch("[0-9]{1,10}", delay):
+            error.retry_after = min(int(delay), 4)
+        raise error from None
     except (OSError, http.client.HTTPException) as exc:
         timeout = isinstance(getattr(exc, "reason", exc), TimeoutError)
         raise ProviderError("timeout" if timeout else "network", retryable=True) from None
@@ -77,9 +84,11 @@ def _mask_message(text, key):
     # Tool results and prior actions may contain nested, JSON-escaped diagnostics.
     try:
         value = json.loads(text)
-    except (ValueError, RecursionError):
+        return json.dumps(redact(value, key))
+    except ValueError:
         return mask_secrets(text, key)
-    return json.dumps(redact(value, key))
+    except RecursionError:
+        raise ProviderError("invalid_response", "message too deeply nested") from None
 
 
 class Provider:
@@ -103,7 +112,11 @@ class Provider:
         if name == "openai-compatible":
             url = os.getenv("LLM_BASE_URL") or url
         self.base_url = (base_url or url).rstrip("/")
-        parts = urlsplit(self.base_url)
+        try:
+            parts = urlsplit(self.base_url)
+            parts.port  # Force urllib to validate the port before transport.
+        except ValueError:
+            raise ValueError("Invalid provider URL") from None
         if name != "mock" and (parts.scheme not in ("http", "https") or not parts.hostname
                                or parts.username is not None or parts.query or parts.fragment):
             raise ValueError("Invalid provider URL")
@@ -145,7 +158,7 @@ class Provider:
             return "/messages", headers, dict(model=self.model, system=prompt, messages=messages, max_tokens=limit)
         if name == "gemini":
             headers["x-goog-api-key"] = self.api_key
-            content = [{"role": "user", "parts": [{"text": m["content"]}]} for m in messages]
+            content = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]} for m in messages]
             return "/models/" + quote(self.model, safe="") + ":generateContent", headers, {
                 "systemInstruction": {"parts": [{"text": prompt}]}, "contents": content,
                 "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": limit}}
@@ -159,10 +172,11 @@ class Provider:
     def _decode(self, data, estimate):
         name = self.provider
         if name == "anthropic":
-            text = data["content"][0]["text"]
+            text = "".join(block["text"] for block in data["content"] if block.get("type", "text") == "text")
             usage, keys = data.get("usage"), ("input_tokens", "output_tokens")
         elif name == "gemini":
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            text = "".join(part["text"] for part in data["candidates"][0]["content"]["parts"]
+                           if "text" in part and not part.get("thought"))
             usage, keys = data.get("usageMetadata"), ("promptTokenCount", "candidatesTokenCount")
         elif name == "ollama":
             text = data["message"]["content"]
@@ -174,18 +188,18 @@ class Provider:
         if not isinstance(text, str) or not text.strip():
             raise ValueError
         source = "provider_usage"
-        if usage is None or name == "ollama" and keys[0] not in usage:
+        if usage is None or isinstance(usage, dict) and not all(k in usage for k in keys):
             if self.max_tokens is not None or self.max_cost is not None:
                 raise ProviderError("invalid_response", "missing usage for budget check")
             inputs, outputs = estimate, estimate_tokens(text)
             source = "estimate_chars_div_4"
         else:
             inputs, outputs = (usage[k] for k in keys)
-            if any(type(n) is not int or n < 0 for n in (inputs, outputs)):
+            if any(type(n) is not int or not 0 <= n < 2**63 for n in (inputs, outputs)):
                 raise ValueError
             if name == "gemini":
                 total = usage.get("totalTokenCount", inputs + outputs)
-                if type(total) is not int or total < inputs + outputs:
+                if type(total) is not int or not inputs + outputs <= total < 2**63:
                     raise ValueError
                 outputs = total - inputs
         response = LLMResponse(text, inputs, outputs, self.model, token_source=source)
@@ -212,6 +226,19 @@ class Provider:
                         for m in messages]
         else:
             messages = redact(messages, self.api_key)
+        if not self.mock:
+            # Preserve the latest diagnostic and pytest summary within a shared prompt cap.
+            remaining = 65536
+            for i in reversed(range(len(messages))):
+                content = messages[i]["content"]
+                if len(content) > remaining:
+                    messages[i]["content"] = "[truncated]\n" + content[-remaining:]
+                    messages = messages[i:]
+                    break
+                remaining -= len(content)
+                if not remaining:
+                    messages = messages[i:]
+                    break
         estimate = estimate_tokens(prompt + "\n" + "\n".join(m["content"] for m in messages))
         self.cost = self._cost(estimate, 1)
         self._check(estimate, 1)
@@ -231,7 +258,7 @@ class Provider:
                 except ProviderError as exc:
                     if not exc.retryable or attempt == self.max_retries:
                         raise
-                    self.sleep(min(0.25 * 2**attempt, 4))
+                    self.sleep(max(min(0.25 * 2**attempt, 4), getattr(exc, "retry_after", 0)))
             try:
                 response = self._decode(data, estimate)
             except (KeyError, IndexError, TypeError, ValueError, AttributeError):

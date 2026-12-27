@@ -1,0 +1,1209 @@
+[
+ {
+  "id": "holdout2-go-001",
+  "language": "go",
+  "framework_hint": "go",
+  "split": "holdout2",
+  "log": "failed test case\n--- FAIL: TestByzantinePrevoteEquivocation (30.14s)\n    byzantine_test.go:285: Consensus Reactor 0\n        ConsensusReactor\n    byzantine_test.go:285: Consensus Reactor 1\n        ConsensusReactor\n    byzantine_test.go:285: Consensus Reactor 2\n        ConsensusReactor\n    byzantine_test.go:285: Consensus Reactor 3\n        ConsensusReactor\n    byzantine_test.go:287: Timed out waiting for validators to commit evidence\nFAIL\ncoverage: 71.5% of statements\nFAIL\tgithub.com/line/ostracon/consensus\t135.075s\n\n--- FAIL: TestStartNextHeightCorrectlyAfterTimeout (0.63s)\npanic: Timeout expired while waiting for NewBlockHeader event [recovered]\n\tpanic: Timeout expired while waiting for NewBlockHeader event\n\ngoroutine 65933 [running]:\ntesting.tRunner.func1.2(0x1262940, 0x160d080)\n\t/opt/hostedtoolcache/go/1.16.7/x64/src/testing/testing.go:1143 +0x49f\ntesting.tRunner.func1(0xc00d679680)\n\t/opt/hostedtoolcache/go/1.16.7/x64/src/testing/testing.go:1146 +0x695\npanic(0x1262940, 0x160d080)\n\t/opt/hostedtoolcache/go/1.16.7/x64/src/runtime/panic.go:971 +0x499\ngithub.com/line/ostracon/consensus.ensureNewBlockHeader(0xc00918ea20, 0x1, 0xc0023158e0, 0x20, 0x20)\n\t/home/<user>/work/ostracon/ostracon/consensus/common_test.go:661 +0x2e5\ngithub.com/line/ostracon/consensus.TestStartNextHeightCorrectlyAfterTimeout(0xc00d679680)\n\t/home/<user>/work/ostracon/ostracon/consensus/state_test.go:1760 +0xc7d\ntesting.tRunner(0xc00d679680, 0x1512310)\n\t/opt/hostedtoolcache/go/1.16.7/x64/src/testing/testing.go:1193 +0x203\ncreated by testing.(*T).Run\n\t/opt/hostedtoolcache/go/1.16.7/x64/src/testing/testing.go:1238 +0x5d8\nFAIL\tgithub.com/line/ostracon/consensus\t78.018s\n\nWARNING: DATA RACE",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/Finschia/ostracon/issues/311",
+   "repo": "Finschia/ostracon",
+   "issue_number": 311,
+   "title": "Fix the test case that often fails.",
+   "created_at": "2021-08-25T23:56:55Z",
+   "commit_sha": null,
+   "license": "Apache-2.0",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "timeout",
+   "rationale": "primary error is a timeout; primary: panic: Timeout expired while waiting for NewBlockHeader event",
+   "primary_error": "panic: Timeout expired while waiting for NewBlockHeader event",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [
+    "home_path x2"
+   ],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:2019-01-01..2021-12-31",
+   "signature_hits": 10,
+   "excerpt_lines": 37
+  }
+ },
+ {
+  "id": "holdout2-go-002",
+  "language": "go",
+  "framework_hint": "go",
+  "split": "holdout2",
+  "log": "This is likely a Newbie issue (aka Id10t). I have just brought down the library (go get) to my windows 10 computer. Attempting to run tests on the code results in the following...\nMINGW64 ~/go/src/github.com/cavaliercoder/grab (master)\n$ go test .\n--- FAIL: TestFilenameResolution (0.25s)\n    --- FAIL: TestFilenameResolution/Using_Content-Disposition_Header_with_target_directory (0.05s)\n        client_test.go:70: Filename mismatch. Expected '.test/header-filename', got '.test\\header-filename'.\n    --- FAIL: TestFilenameResolution/Using_URL_Path_with_target_directory (0.05s)\n        client_test.go:70: Filename mismatch. Expected '.test/url-filename', got '.test\\url-filename'.\npanic: runtime error: invalid memory address or nil pointer dereference [recovered]\n        panic: runtime error: invalid memory address or nil pointer dereference\n[signal 0xc0000005 code=0x0 addr=0x10 pc=0x6bff14]\n\ngoroutine 1592 [running]:\ntesting.tRunner.func1(0xc00037a900)\n        C:/Go/src/testing/testing.go:874 +0x3aa\npanic(0x71f480, 0xa05920)\n        C:/Go/src/runtime/panic.go:679 +0x1c0\ngithub.com/cavaliercoder/grab.guessFilename(0xc000471ed0, 0xc00000a0f8, 0x787a34, 0x3, 0x78fc61)\n        C:/home/<user>/go/src/github.com/cavaliercoder/grab/util.go:51 +0x34\ngithub.com/cavaliercoder/grab.TestURLFilenames.func2(0xc00037a900)\n        C:/home/<user>/go/src/github.com/cavaliercoder/grab/util_test.go:54 +0x12a\ntesting.tRunner(0xc00037a900, 0x7a3bb8)\n        C:/Go/src/testing/testing.go:909 +0xd0\ncreated by testing.(*T).Run\n        C:/Go/src/testing/testing.go:960 +0x357\nFAIL    github.com/cavaliercoder/grab   3.666s\nFAIL",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/cavaliergopher/grab/issues/68",
+   "repo": "cavaliergopher/grab",
+   "issue_number": 68,
+   "title": "Tests Panic on Windows",
+   "created_at": "2019-11-20T20:02:06Z",
+   "commit_sha": null,
+   "license": "BSD-3-Clause",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "null_reference",
+   "rationale": "dereference/attribute access on null/None/nil; primary: panic: runtime error: invalid memory address or nil pointer dereference",
+   "primary_error": "panic: runtime error: invalid memory address or nil pointer dereference",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [
+    "home_path x2"
+   ],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:2019-01-01..2021-12-31",
+   "signature_hits": 6,
+   "excerpt_lines": 27
+  }
+ },
+ {
+  "id": "holdout2-go-003",
+  "language": "go",
+  "framework_hint": "go",
+  "split": "holdout2",
+  "log": "=== RUN   TestUsage\n=== RUN   TestUsage/SingleSmallFile\n=== PAUSE TestUsage/SingleSmallFile\n=== RUN   TestUsage/MultipleSmallFile\n=== PAUSE TestUsage/MultipleSmallFile\n=== RUN   TestUsage/BiggerFiles\n=== PAUSE TestUsage/BiggerFiles\n=== RUN   TestUsage/SparseFiles\n=== PAUSE TestUsage/SparseFiles\n=== RUN   TestUsage/Hardlinks\n=== PAUSE TestUsage/Hardlinks\n=== RUN   TestUsage/HardlinkSparefile\n=== PAUSE TestUsage/HardlinkSparefile\n=== CONT  TestUsage/SingleSmallFile\n    du_test.go:129: Wrong usage size 1536, expected 132096\n=== CONT  TestUsage/HardlinkSparefile\n=== CONT  TestUsage/SparseFiles\n    du_test.go:129: Wrong usage size 2560, expected 525312\n=== CONT  TestUsage/MultipleSmallFile\n=== CONT  TestUsage/Hardlinks\n=== CONT  TestUsage/BiggerFiles\n=== CONT  TestUsage/HardlinkSparefile\n    du_test.go:129: Wrong usage size 1536, expected 263168\n=== CONT  TestUsage/MultipleSmallFile\n    du_test.go:129: Wrong usage size 2048, expected 263168\n=== CONT  TestUsage/Hardlinks\n    du_test.go:129: Wrong usage size 1536, expected 132096\n=== CONT  TestUsage/BiggerFiles\n    du_test.go:129: Wrong usage size 2560, expected 394240\n--- FAIL: TestUsage (0.00s)\n    --- FAIL: TestUsage/SingleSmallFile (0.00s)\n    --- FAIL: TestUsage/SparseFiles (0.00s)\n    --- FAIL: TestUsage/Hardlinks (0.00s)\n    --- FAIL: TestUsage/BiggerFiles (0.00s)\n    --- FAIL: TestUsage/HardlinkSparefile (0.00s)\n    --- FAIL: TestUsage/MultipleSmallFile (0.00s)\nFAIL\nFAIL\tgithub.com/containerd/continuity/fs\t0.006s",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/containerd/continuity/issues/172",
+   "repo": "containerd/continuity",
+   "issue_number": 172,
+   "title": "TestUsage broken on ZFS",
+   "created_at": "2020-12-07T07:19:56Z",
+   "commit_sha": null,
+   "license": "Apache-2.0",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "manual review: repeated 'Wrong usage size X, expected Y' value mismatches in du_test.go are assertion failures, despite the generic --- FAIL primary line",
+   "primary_error": "--- FAIL: TestUsage/MultipleSmallFile (0.00s)",
+   "label_source": "manual_override"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:2019-01-01..2021-12-31",
+   "signature_hits": 8,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-go-004",
+  "language": "go",
+  "framework_hint": "go",
+  "split": "holdout2",
+  "log": "I saw a test failure for one of the e2e tests on my local fork after merging master/upstream.\n\nTestSnapshotCacheSingleEnvoyAndXdsRelayServer: e2e_test.go:106:\n1132\n        Timed out after 1.000s.\n1133\n        Error: Unexpected non-nil/non-zero extra argument at index 1:\n1134\n        \t<int>: 9\n1135\n--- FAIL: TestSnapshotCacheSingleEnvoyAndXdsRelayServer (1.23s)\n1136\nFAIL\n1137\nFAIL\tgithub.com/envoyproxy/xds-relay/integration\t2.266s\n1138\nFAIL\n1139\nmake: *** [Makefile:25: e2e-tests] Error 1\n1140\n##[error]Process completed with exit code 2.\n\nThe flakiness is likely due to timeouts.",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/envoyproxy/xds-relay/issues/98",
+   "repo": "envoyproxy/xds-relay",
+   "issue_number": 98,
+   "title": "e2e tests exhibiting flaky behavior",
+   "created_at": "2020-06-12T21:28:16Z",
+   "commit_sha": null,
+   "license": "Apache-2.0",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "flaky_test",
+   "rationale": "excerpt itself calls the failure flaky/intermittent or passing on retry; primary: --- FAIL: TestSnapshotCacheSingleEnvoyAndXdsRelayServer (1.23s)",
+   "primary_error": "--- FAIL: TestSnapshotCacheSingleEnvoyAndXdsRelayServer (1.23s)",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:go type:issue in:body \"test timed out\" created:2019-01-01..2021-12-31",
+   "signature_hits": 3,
+   "excerpt_lines": 23
+  }
+ },
+ {
+  "id": "holdout2-go-005",
+  "language": "go",
+  "framework_hint": "go",
+  "split": "holdout2",
+  "log": "* https://ci.debian.net/data/autopkgtest/testing/armhf/g/golang-github-fxamacker-cbor/17101841/log.gz\n* https://ci.debian.net/data/autopkgtest/testing/i386/g/golang-github-fxamacker-cbor/17102133/log.gz\n\n### What did you do?\nBuild the library and run the tests on any 32bit system.\n\n### What did you expect to see?\nAll tests pass.\n\n### What did you see instead?\ngithub.com/fxamacker/cbor\n   dh_auto_test -O--builddirectory=_build -O--buildsystem=golang\n\tcd _build && go test -vet=off -v -p 160 github.com/fxamacker/cbor\n# github.com/fxamacker/cbor [github.com/fxamacker/cbor.test]\nsrc/github.com/fxamacker/cbor/bench_test.go:281:15: constant 18446744073709551615 overflows uint\nsrc/github.com/fxamacker/cbor/bench_test.go:292:3: constant 18446744073709551615 overflows uint\nsrc/github.com/fxamacker/cbor/bench_test.go:303:10: constant 18446744073709551615 overflows uint\nsrc/github.com/fxamacker/cbor/bench_test.go:314:3: constant 18446744073709551615 overflows uint\nsrc/github.com/fxamacker/cbor/bench_test.go:325:7: constant 18446744073709551615 overflows uint\nsrc/github.com/fxamacker/cbor/bench_test.go:336:3: constant 18446744073709551615 overflows uint\nsrc/github.com/fxamacker/cbor/decode_test.go:110:44: constant 1000000000000 overflows uint\nsrc/github.com/fxamacker/cbor/decode_test.go:110:86: constant 1000000000000 overflows int\nsrc/github.com/fxamacker/cbor/decode_test.go:116:51: constant 18446744073709551615 overflows uint\nsrc/github.com/fxamacker/cbor/decode_test.go:3202:29: constant 2147483648 overflows int\nsrc/github.com/fxamacker/cbor/decode_test.go:3202:29: too many errors\nFAIL\tgithub.com/fxamacker/cbor [build failed]\nFAIL",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/fxamacker/cbor/issues/302",
+   "repo": "fxamacker/cbor",
+   "issue_number": 302,
+   "title": "feature: add support for 32-bit architectures",
+   "created_at": "2021-12-01T21:14:00Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "compilation_error",
+   "rationale": "compile/build failure in excerpt; primary: FAIL\tgithub.com/fxamacker/cbor [build failed]",
+   "primary_error": "FAIL\tgithub.com/fxamacker/cbor [build failed]",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:2019-01-01..2021-12-31",
+   "signature_hits": 11,
+   "excerpt_lines": 27
+  }
+ },
+ {
+  "id": "holdout2-go-006",
+  "language": "go",
+  "framework_hint": "go",
+  "split": "holdout2",
+  "log": "At b84e0bc61a, on darwin/amd64:\n\n$ go test -run=TestDWARF/testprog -count=10 cmd/link\n--- FAIL: TestDWARFiOS (0.53s)\n    --- FAIL: TestDWARFiOS/testprog#03 (2.03s)\n        dwarf_test.go:96: exit status 255\n--- FAIL: TestDWARFiOS (0.50s)\n    --- FAIL: TestDWARFiOS/testprog#03 (1.78s)\n        dwarf_test.go:96: exit status 255\n--- FAIL: TestDWARFiOS (0.52s)\n    --- FAIL: TestDWARFiOS/testprog#03 (1.96s)\n        dwarf_test.go:96: exit status 255\n--- FAIL: TestDWARFiOS (0.54s)\n    --- FAIL: TestDWARFiOS/testprog#03 (1.83s)\n        dwarf_test.go:96: exit status 255\n--- FAIL: TestDWARFiOS (0.53s)\n    --- FAIL: TestDWARFiOS/testprog#03 (1.98s)\n        dwarf_test.go:96: exit status 255\n--- FAIL: TestDWARFiOS (0.54s)\n    --- FAIL: TestDWARFiOS/testprog#02 (1.99s)\n        dwarf_test.go:96: exit status 255\nFAIL\nFAIL\tcmd/link\t47.577s\nFAIL\n\nI've also seen\n\n--- FAIL: TestDWARF (0.22s)\n    --- FAIL: TestDWARF/testprog (3.00s)\n        dwarf_test.go:96: exit status 255",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/golang/go/issues/32218",
+   "repo": "golang/go",
+   "issue_number": 32218,
+   "title": "cmd/link: TestDWARF*/testprog is flaky on darwin/amd64",
+   "created_at": "2019-05-24T00:22:25Z",
+   "commit_sha": null,
+   "license": "BSD-3-Clause",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "unknown",
+   "rationale": "manual review: excerpt shows only repeated exit status 255 from dwarf_test.go with no diagnostic fitting a category (issue title calls it flaky, but the log excerpt itself carries no flaky/intermittent marker)",
+   "primary_error": "--- FAIL: TestDWARF/testprog (3.00s)",
+   "label_source": "manual_override"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:2019-01-01..2021-12-31",
+   "signature_hits": 15,
+   "excerpt_lines": 30
+  }
+ },
+ {
+  "id": "holdout2-go-007",
+  "language": "go",
+  "framework_hint": "go",
+  "split": "holdout2",
+  "log": "\"github.com/stretchr/testify/assert\"\n)\n\nfunc TestInDeltaSlice(t *testing.T) {\n\texpect := []float32{1.0, 2.0}\n\tactual := []float32{1.03, 1.98, 3.01}\n\n\tassert.InDeltaSlice(t, expect, actual, 0.03)\n}\n~~~\n\nexpect has 2 elements, and actual has 3 elements.\n\n~~~\n--- FAIL: TestInDeltaSlice (0.00s)\npanic: reflect: slice index out of range [recovered]\n        panic: reflect: slice index out of range\n\ngoroutine 35 [running]:\ntesting.tRunner.func1.2(0x11aa5e0, 0x1224ae0)\n        /home/<user>/git/github.com/golang/go/src/testing/testing.go:1144 +0x332\ntesting.tRunner.func1(0xc000184600)\n        /home/<user>/git/github.com/golang/go/src/testing/testing.go:1147 +0x4b6\npanic(0x11aa5e0, 0x1224ae0)\n        /home/<user>/git/github.com/golang/go/src/runtime/panic.go:965 +0x1b9\nreflect.Value.Index(0x11a6c20, 0xc00011a000, 0x97, 0x2, 0x11a9320, 0xc00011602c, 0x18d)\n        /home/<user>/git/github.com/golang/go/src/reflect/value.go:962 +0x1f2\ngithub.com/stretchr/testify/assert.InDeltaSlice(0x1227c40, 0xc000184600, 0x11a6c20, 0xc00011a000, 0x11\na6c20, 0xc00011a018, 0x3f9eb851eb851eb8, 0x0, 0x0, 0x0, ...)\n        /home/<user>/go/pkg/mod/github.com/stretchr/testify@v1.7.0/assert/assertions.go:1198 +0x405\ncommand-line-arguments.TestInDeltaSlice(0xc000184600)\n        /tmp/in_delta_slice/in_delta_slice_test.go:13 +0x145\ntesting.tRunner(0xc000184600, 0x11fb298)\n        /home/<user>/git/github.com/golang/go/src/testing/testing.go:1194 +0xef\ncreated by testing.(*T).Run\n        /home/<user>/git/github.com/golang/go/src/testing/testing.go:1239 +0x2b3\nFAIL    command-line-arguments  0.290s\nFAIL",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/stretchr/testify/issues/1059",
+   "repo": "stretchr/testify",
+   "issue_number": 1059,
+   "title": "assert.InDeltaSlice: panic if expected len < actual len",
+   "created_at": "2021-03-05T14:36:03Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "index_error",
+   "rationale": "index/slice out of range; primary: panic: reflect: slice index out of range",
+   "primary_error": "panic: reflect: slice index out of range",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [
+    "home_path x7"
+   ],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:2019-01-01..2021-12-31",
+   "signature_hits": 3,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-js-001",
+  "language": "javascript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "Thanks, Andrew. I ran the `npm test -- --runInBand` on this version and here's the result:\n\nSummary of all failing tests\n FAIL  plugins/network/sftp_client.test.js (7.932 s)\n  ● Upload handles Permission denied\n\n    expect(received).toEqual(expected) // deep equality\n\n    Expected: 1\n    Received: 2\n\n      90 |         expect(result.info).toBeNull();\n      91 |         expect(result.warning).toBeNull();\n92 |         expect(result.errors.length).toEqual(1);\n         |                                      ^\n      93 |         expect(result.errors[0]).toMatch(/authentication methods failed/);\n      94 |         done();\n      95 |     });\n\n      at SFTPClient.<anonymous> (plugins/network/sftp_client.test.js:92:38)\n      at Client.<anonymous> (plugins/network/sftp_client.js:120:18)\n      at doNextAuth (node_modules/ssh2/lib/client.js:415:12)\n      at tryNextAuth (node_modules/ssh2/lib/client.js:484:5)\n      at SSH2Stream.onUSERAUTH_FAILURE (node_modules/ssh2/lib/client.js:597:5)\n      at parsePacket (node_modules/ssh2-streams/lib/ssh.js:3682:10)\n      at SSH2Stream._transform (node_modules/ssh2-streams/lib/ssh.js:701:13)\n      at SSH2Stream._read (node_modules/ssh2-streams/lib/ssh.js:253:15)\n\n  ● Upload handles unspecfied failure",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/APTrust/dart/issues/318",
+   "repo": "APTrust/dart",
+   "issue_number": 318,
+   "title": "SFTP test errors on Mac OS Catalina",
+   "created_at": "2020-07-30T19:48:45Z",
+   "commit_sha": null,
+   "license": "BSD-2-Clause",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "assertion failure in excerpt; primary: FAIL  plugins/network/sftp_client.test.js (7.932 s)",
+   "primary_error": "FAIL  plugins/network/sftp_client.test.js (7.932 s)",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:javascript type:issue in:body jest \"expect\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 7,
+   "excerpt_lines": 29
+  }
+ },
+ {
+  "id": "holdout2-js-002",
+  "language": "javascript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "Expected behaviour:\nRunning `yarn test` runs all tests.\n\nActual behaviour\n  FAIL  src/App.test.js\n  ● Test suite failed to run\n\n    /mnt/C49EA2229EA20D4C/linux/source/js/itk-react-app/node_modules/vtk.js/Sources/Rendering/Core/Actor/index.js:1\n    ({\"Object.<anonymous>\":function(module,exports,require,__dirname,__filename,global,jest){import { vec3, mat4 } from 'gl-matrix';\n                                                                                             ^^^^^^\n\n    SyntaxError: Cannot use import statement outside a module\n\n      3 | import './App.css';\n      4 |\n5 | import vtkActor from 'vtk.js/Sources/Rendering/Core/Actor';\n        | ^\n      6 | import vtkSphereSource from 'vtk.js/Sources/Filters/Sources/SphereSource';\n      7 | import vtkMapper from 'vtk.js/Sources/Rendering/Core/Mapper';\n      8 | import vtkFullScreenRenderWindow from 'vtk.js/Sources/Rendering/Misc/FullScreenRenderWindow';\n\n      at ScriptTransformer._transformAndBuildScript (node_modules/@jest/transform/build/ScriptTransformer.js:537:17)\n      at ScriptTransformer.transform (node_modules/@jest/transform/build/ScriptTransformer.js:579:25)\n      at Object.<anonymous> (src/App.js:5:1)\n      at Object.<anonymous> (src/App.test.js:3:1)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/InsightSoftwareConsortium/create-itk-app/issues/6",
+   "repo": "InsightSoftwareConsortium/create-itk-app",
+   "issue_number": 6,
+   "title": "Couldn't get tests to work.",
+   "created_at": "2020-10-22T14:41:07Z",
+   "commit_sha": null,
+   "license": "Apache-2.0",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "compilation_error",
+   "rationale": "compile/build-time diagnostic; primary: SyntaxError: Cannot use import statement outside a module",
+   "primary_error": "SyntaxError: Cannot use import statement outside a module",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:javascript type:issue in:body jest \"expect\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 2,
+   "excerpt_lines": 29
+  }
+ },
+ {
+  "id": "holdout2-js-003",
+  "language": "javascript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "TypeError: Cannot read property 'current' of undefined\n\n      at ReactShallowRenderer.render (node_modules/react-test-renderer/cjs/react-test-renderer-shallow.development.js:703:53)\n      at node_modules/enzyme-adapter-react-16/build/ReactSixteenAdapter.js:460:37\n      at withSetStateAllowed (node_modules/enzyme-adapter-utils/build/Utils.js:143:16)\n      at Object.render (node_modules/enzyme-adapter-react-16/build/ReactSixteenAdapter.js:459:70)\n      at new ShallowWrapper (node_modules/enzyme/build/ShallowWrapper.js:206:22)\n      at shallow (node_modules/enzyme/build/shallow.js:21:10)\n      at Object.test (ui_framework/components/form/check_box/check_box_label.test.js:86:45)\n          at new Promise (<anonymous>)\n      at Promise.resolve.then.el (node_modules/p-map/index.js:46:16)\n      at process._tickCallback (internal/process/next_tick.js:68:7)\n\n FAIL  ui_framework/components/form/check_box/check_box.test.js\n  ● KuiCheckBox › Props › onChange › is called when checkbox is changed\n\n    TypeError: Cannot read property 'current' of undefined\n\n      at ReactShallowRenderer.render (node_modules/react-test-renderer/cjs/react-test-renderer-shallow.development.js:703:53)\n      at node_modules/enzyme-adapter-react-16/build/ReactSixteenAdapter.js:460:37\n      at withSetStateAllowed (node_modules/enzyme-adapter-utils/build/Utils.js:143:16)\n      at Object.render (node_modules/enzyme-adapter-react-16/build/ReactSixteenAdapter.js:459:70)\n      at new ShallowWrapper (node_modules/enzyme/build/ShallowWrapper.js:206:22)\n      at shallow (node_modules/enzyme/build/shallow.js:21:10)\n      at Object.test (ui_framework/components/form/check_box/check_box.test.js:75:45)\n          at new Promise (<anonymous>)\n      at Promise.resolve.then.el (node_modules/p-map/index.js:46:16)\n      at process._tickCallback (internal/process/next_tick.js:68:7)\n\n FAIL  ui_framework/components/button/button.test.js\n  ● KuiButton › Props › onClick › isn't called upon instantiation\n\n    TypeError: Cannot read property 'current' of undefined\n\n      at ReactShallowRenderer.render (node_modules/react-test-renderer/cjs/react-test-renderer-shallow.development.js:703:53)\n      at node_modules/enzyme-adapter-react-16/build/ReactSixteenAdapter.js:460:37\n      at withSetStateAllowed (node_modules/enzyme-adapter-utils/build/Utils.js:143:16)\n      at Object.render (node_modules/enzyme-adapter-react-16/build/ReactSixteenAdapter.js:459:70)",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/enzymejs/enzyme/issues/2005",
+   "repo": "enzymejs/enzyme",
+   "issue_number": 2005,
+   "title": "16.8 (react-test-renderer) causing build failures",
+   "created_at": "2019-02-06T14:46:20Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "null_reference",
+   "rationale": "dereference/attribute access on null/None/nil; primary: TypeError: Cannot read property 'current' of undefined",
+   "primary_error": "TypeError: Cannot read property 'current' of undefined",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:javascript type:issue in:body jest \"Cannot read property\" created:2019-01-01..2021-12-31",
+   "signature_hits": 5,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-js-004",
+  "language": "javascript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "● change hours when changing the utc offset in UTC mode\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected value to be:\n      5\n    Received:\n      4\n\n      87 |   expect(d.hour()).toBe(6)\n      88 |   expect(d.utcOffset(0).hour()).toBe(6)\n89 |   expect(d.utcOffset(-60).hour()).toBe(5)\n      90 |   expect(d.utcOffset(60).hour()).toBe(7)\n      91 |   expect(d.utcOffset(-30).format('HH:mm')).toBe('06:01')\n      92 |   expect(d.utcOffset(30).format('HH:mm')).toBe('07:01')\n\n      at Object.<anonymous> (test/plugin/utc-utcOffset.test.js:89:35)\n\n  ● keep hours when adding month in offset mode\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected value to be:\n      6\n    Received:\n      5\n\n      111 |   const dm8 = dayjs('2000-01-30T06:31:00-08:00').utcOffset(-8)\n      112 |\n113 |   expect(d10.add(1, 'month').hour()).toBe(6)\n      114 |   expect(dm8.add(1, 'month').hour()).toBe(6)\n      115 |\n      116 |   expect(d10.add(-2, 'month').hour()).toBe(6)\n\n      at Object.<anonymous> (test/plugin/utc-utcOffset.test.js:113:38)\n\n FAIL  test/plugin/timezone.test.js\n  ● DST, a time that never existed Spring Forward › 2012-03-11 01:59:59",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/iamkun/dayjs/issues/1029",
+   "repo": "iamkun/dayjs",
+   "issue_number": 1029,
+   "title": "System's timezone isn't correctly recognized/handled",
+   "created_at": "2020-08-28T15:29:29Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "assertion failure in excerpt; primary: FAIL  test/plugin/timezone.test.js",
+   "primary_error": "FAIL  test/plugin/timezone.test.js",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:javascript type:issue in:body jest \"expect\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 14,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-js-005",
+  "language": "javascript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "expect(db.connectDB).toHaveBeenCalled();\n    });\n});\n\n\n\nOutput:\n-> % npm run jest\n\njs-test@1.0.0 jest /js-test\njest\n\n FAIL  ./constMod.test.js\n  constMod\n    ✕ mocks connectDb\n\n  ● constMod › mocks connectDb\n\n    TypeError: Assignment to constant variable.\n\n      at eval (eval at __set__ (constMod.js:72:5), <anonymous>:1:11)\n      at Object.__set__ (constMod.js:72:5)\n      at Object.<anonymous> (constMod.test.js:9:18)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 1 total\nSnapshots:   0 total\nTime:        0.247 s, estimated 1 s\nRan all test suites.",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/jhnns/rewire/issues/196",
+   "repo": "jhnns/rewire",
+   "issue_number": 196,
+   "title": "type error when rewire'ing const",
+   "created_at": "2021-12-25T22:58:06Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "type_mismatch",
+   "rationale": "type error in primary diagnostic; primary: TypeError: Assignment to constant variable.",
+   "primary_error": "TypeError: Assignment to constant variable.",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:javascript type:issue in:body jest \"expect\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 4,
+   "excerpt_lines": 29
+  }
+ },
+ {
+  "id": "holdout2-js-006",
+  "language": "javascript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "await act(async () => {\n    render(<TestComp />);\n    console.log('acting...')\n    await waitFor(() => {\n      console.log('Waiting for... what is it?', screen.getByTestId(\"error\").textContent)\n    //   // If you uncomment the try-catch, there's no error\n    //   // try {\n    //   // ❌❌❌ For some reason this throws the rejected promise 😕\n      expect(screen.getByTestId(\"error\")).toHaveTextContent(errorMsg);\n      console.log('after expect')\n    //   // } catch {}\n    });\n  });\n  expect(screen.getByTestId(\"accessToken\")).toHaveTextContent(\"\");\n  expect(screen.getByTestId(\"error\")).toHaveTextContent(errorMsg);\n  spy.mockRestore()\n});\n\n### What happened:\n\n\n(node:64708) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 1)\n(Use `node --trace-warnings ...` to show where the warning was created)\n FAIL  src/AuthContext.test.js\n  ✓ Sets authState based on the response of authenticateOrRedirect (28 ms)\n  ✕ Catches error and sets error in authState (9 ms)\n\n  ● Catches error and sets error in authState\n\n    thrown: \"why the heck is this being thrown\"\n\n      at _getError (node_modules/jest-circus/build/utils.js:442:18)\n          at Array.map (<anonymous>)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 1 passed, 2 total\nSnapshots:   0 total",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/testing-library/react-testing-library/issues/982",
+   "repo": "testing-library/react-testing-library",
+   "issue_number": 982,
+   "title": "waitFor throwing an error when a rejected promise is used in a mock",
+   "created_at": "2021-10-21T22:09:45Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "unknown",
+   "rationale": "no category fits primary diagnostic; primary: FAIL  src/AuthContext.test.js",
+   "primary_error": "FAIL  src/AuthContext.test.js",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:javascript type:issue in:body jest \"expect\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 6,
+   "excerpt_lines": 37
+  }
+ },
+ {
+  "id": "holdout2-js-007",
+  "language": "javascript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "## Summary\n\n\n`Cannot find module '/home/<user>/JavaScripts/sit/test/localRepo/google-generated-creds.json' from 'file.js'`\n\nFAIL  src/main/sheets/__tests__/GSS.spec.js\n  ● GSS › #loadInfo › should return correctly\n\n    Cannot find module '/home/<user>/JavaScripts/sit/test/localRepo/google-generated-creds.json' from 'file.js'\n\n      86 | const jsonSafeLoad = (file) => {\n      87 |   const fullPath = path.resolve(currentPath, file);\n88 |   return require(fullPath);\n         |          ^\n      89 | }\n      90 |\n      91 | const packageJSON = () => {\n\n      at Resolver.resolveModule (node_modules/jest-resolve/build/index.js:276:11)\n      at jsonSafeLoad (src/main/utils/file.js:88:10)\n      at Client (src/main/sheets/GSSClient.js:27:15)\n      at GSS.loadInfo (src/main/sheets/GSS.js:38:12)\n      at Object.<anonymous> (src/main/sheets/__tests__/GSS.spec.js:14:13)\n\n  ● GSS › #getSheetNames › should return correctly\n\n    Cannot find module '/home/<user>/JavaScripts/sit/test/localRepo/google-generated-creds.json' from 'file.js'\n\n      86 | const jsonSafeLoad = (file) => {\n      87 |   const fullPath = path.resolve(currentPath, file);",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/yukihirop/sit/issues/89",
+   "repo": "yukihirop/sit",
+   "issue_number": 89,
+   "title": "npm run test fail",
+   "created_at": "2020-02-27T08:14:49Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "dependency_error",
+   "rationale": "module resolution failure; primary: Cannot find module '/home/<user>/JavaScripts/sit/test/localRepo/google-generated-creds.json' from 'file.js'",
+   "primary_error": "Cannot find module '/home/<user>/JavaScripts/sit/test/localRepo/google-generated-creds.json' from 'file.js'",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [
+    "home_path x3"
+   ],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "type:issue in:body jest \"Cannot find module\" \"FAIL\" created:2019-01-01..2021-12-31",
+   "signature_hits": 6,
+   "excerpt_lines": 30
+  }
+ },
+ {
+  "id": "holdout2-py-001",
+  "language": "python",
+  "framework_hint": "pytest",
+  "split": "holdout2",
+  "log": "** error loading plugin bucket:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/beets/plugins.py\", line 275, in load_plugins\n    namespace = __import__(modname, None, None)\nModuleNotFoundError: No module named 'beetsplug.bucket'\n\n** error loading plugin convert:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/beets/plugins.py\", line 275, in load_plugins\n    namespace = __import__(modname, None, None)\nModuleNotFoundError: No module named 'beetsplug.convert'\n\n** error loading plugin edit:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/beets/plugins.py\", line 275, in load_plugins\n    namespace = __import__(modname, None, None)\nModuleNotFoundError: No module named 'beetsplug.edit'\n\n/usr/local/lib/python3.9/site-packages/beets/mediafile.py:21: UserWarning: beets.mediafile is deprecated; use mediafile instead\n  warnings.warn(\"beets.mediafile is deprecated; use mediafile instead\")\n** error loading plugin inline:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/beets/plugins.py\", line 275, in load_plugins\n    namespace = __import__(modname, None, None)\nModuleNotFoundError: No module named 'beetsplug.inline'\n\n** error loading plugin lastgenre:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/beets/plugins.py\", line 275, in load_plugins\n    namespace = __import__(modname, None, None)\nModuleNotFoundError: No module named 'beetsplug.lastgenre'\n\n** error loading plugin mbsubmit:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.9/site-packages/beets/plugins.py\", line 275, in load_plugins\n    namespace = __import__(modname, None, None)\nModuleNotFoundError: No module named 'beetsplug.mbsubmit'",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/Holzhaus/beets-extrafiles/issues/27",
+   "repo": "Holzhaus/beets-extrafiles",
+   "issue_number": 27,
+   "title": "Installing extrafiles causes other beets plugins to fail",
+   "created_at": "2021-03-03T22:55:35Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "import_error",
+   "rationale": "module import failure; primary: ModuleNotFoundError: No module named 'beetsplug.mbsubmit'",
+   "primary_error": "ModuleNotFoundError: No module named 'beetsplug.mbsubmit'",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:python type:issue in:body \"ModuleNotFoundError\" \"Traceback\" created:2019-01-01..2021-12-31",
+   "signature_hits": 12,
+   "excerpt_lines": 37
+  }
+ },
+ {
+  "id": "holdout2-py-002",
+  "language": "python",
+  "framework_hint": "pytest",
+  "split": "holdout2",
+  "log": "ModuleNotFoundError: No module named 'pyaudio'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n    takeCommand()\n  File \"c:/home/<user>/Downloads/jarvis.py\", line 50, in takeCommand\n    with sr.Microphone() as source:\n  File \"F:\\python 3.6\\lib\\site-packages\\speech_recognition\\__init__.py\", line 79, in __init__\n    self.pyaudio_module = self.get_pyaudio()\n  File \"F:\\python 3.6\\lib\\site-packages\\speech_recognition\\__init__.py\", line 110, in get_pyaudio\n    raise AttributeError(\"Could not find PyAudio; check installation\")\nAttributeError: Could not find PyAudio; check installation\nPS C:\\Users\\<user> & \"F:/python 3.6/python.exe\" c:/home/<user>/Downloads/jarvis.py\nTraceback (most recent call last):\n  File \"F:\\python 3.6\\lib\\site-packages\\speech_recognition\\__init__.py\", line 108, in get_pyaudio\n    import pyaudio\nModuleNotFoundError: No module named 'pyaudio'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n    takeCommand()\n  File \"c:/home/<user>/Downloads/jarvis.py\", line 50, in takeCommand\n    with sr.Microphone() as source:\n  File \"F:\\python 3.6\\lib\\site-packages\\speech_recognition\\__init__.py\", line 79, in __init__\n    self.pyaudio_module = self.get_pyaudio()\nio\n    raise AttributeError(\"Could not find PyAudio; check installation\")\nAttributeError: Could not find PyAudio; check installation\nPS C:\\Users\\<user> & \"F:/python 3.6/python.exe\" c:/home/<user>/Downloads/jarvis.py\nTraceback (most recent call last):\n  File \"c:/home/<user>/Downloads/jarvis.py\", line 4, in <module>\n    import pyaudio\nModuleNotFoundError: No module named 'pyaudio'\nPS C:\\Users\\<user> & \"F:/python 3.6/python.exe\" c:/home/<user>/Downloads/jarvis.py\nTraceback (most recent call last):\n  File \"F:\\python 3.6\\lib\\site-packages\\speech_recognition\\__init__.py\", line 108, in get_pyaudio",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/Uberi/speech_recognition/issues/556",
+   "repo": "Uberi/speech_recognition",
+   "issue_number": 556,
+   "title": "raise AttributeError(\"Could not find PyAudio; check installation\") AttributeError: Could not find PyAudio; check installation",
+   "created_at": "2021-03-13T06:29:56Z",
+   "commit_sha": null,
+   "license": "BSD-3-Clause",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "import_error",
+   "rationale": "module import failure; primary: ModuleNotFoundError: No module named 'pyaudio'",
+   "primary_error": "ModuleNotFoundError: No module named 'pyaudio'",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [
+    "home_path x6",
+    "windows_user_path x3"
+   ],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:python type:issue in:body \"ModuleNotFoundError\" \"Traceback\" created:2019-01-01..2021-12-31",
+   "signature_hits": 10,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-py-003",
+  "language": "python",
+  "framework_hint": "pytest",
+  "split": "holdout2",
+  "log": "This is also what nano does:\n  GNU nano 2.0.6 File: ...filefilefilefilefilefile.txt Modified\n\na\n\nCurrently failing tests\n---------------------\n\nRunning with `pytest tests/ -k fake`:\n\n=============================================== short test summary info ===============================================\nFAILED tests/features/cut_uncut_test.py::test_cut_and_uncut[fake] - AssertionError: expected: ' *'\nFAILED tests/features/cut_uncut_test.py::test_selection_cut_uncut[fake] - AssertionError: expected: ' *'\nFAILED tests/features/cut_uncut_test.py::test_selection_cut_uncut_backwards_select[fake] - AssertionError: expected:...\nFAILED tests/features/cut_uncut_test.py::test_selection_cut_uncut_within_line[fake] - AssertionError: expected: ' *'\nFAILED tests/features/multiple_files_test.py::test_multiple_files[fake] - AssertionError: expected: 'file_a'\nFAILED tests/features/multiple_files_test.py::test_multiple_files_close_from_beginning[fake] - AssertionError: expec...\nFAILED tests/features/multiple_files_test.py::test_multiple_files_close_from_end[fake] - AssertionError: expected: '...\nFAILED tests/features/replace_test.py::test_replace_actual_contents[fake] - AssertionError: expected: ' *'\nFAILED tests/features/save_test.py::test_mixed_newlines[fake] - AssertionError: expected: 'f *'\nFAILED tests/features/save_test.py::test_modify_file_with_windows_newlines[fake] - AssertionError: expected: '*'\nFAILED tests/features/save_test.py::test_saving_file_with_multiple_lines_at_end_maintains_those[fake] - AssertionErr...\nFAILED tests/features/save_test.py::test_not_a_file[fake] - AssertionError: expected: \"d' is not a file\"\nFAILED tests/features/save_test.py::test_save_on_exit[fake] - AssertionError: expected: 'enter filename: /private/va...\nFAILED tests/features/text_editing_test.py::test_backspace_joins_lines[fake] - AssertionError: expected: 'f *'\nFAILED tests/features/text_editing_test.py::test_backspace_deletes_text[fake-BSpace] - AssertionError: expected: 'f *'\nFAILED tests/features/text_editing_test.py::test_backspace_deletes_text[fake-^H] - AssertionError: expected: 'f *'\nFAILED tests/features/text_editing_test.py::test_delete_removes_character_afterwards[fake] - AssertionError: expecte...\nFAILED tests/features/text_editing_test.py::test_delete_at_end_of_line[fake] - AssertionError: expected: 'f *'\nFAILED tests/features/text_editing_test.py::test_press_enter_beginning_of_file[fake] - AssertionError: expected: 'f *'\nFAILED tests/features/undo_redo_test.py::test_undo_redo_mixed_newlines[fake] - AssertionError: expected: ' *'\nFAILED tests/features/undo_redo_test.py::test_undo_redo_with_save[fake] - AssertionError: expected: ' *'",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/asottile/babi/issues/57",
+   "repo": "asottile/babi",
+   "issue_number": 57,
+   "title": "Too long filenames cause test failure",
+   "created_at": "2020-04-08T14:01:29Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "assertion mismatch; primary: FAILED tests/features/undo_redo_test.py::test_undo_redo_with_save[fake] - AssertionError: expected: ' *'",
+   "primary_error": "FAILED tests/features/undo_redo_test.py::test_undo_redo_with_save[fake] - AssertionError: expected: ' *'",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:python type:issue in:body pytest \"FAILED\" \"AssertionError\" created:2019-01-01..2021-12-31",
+   "signature_hits": 22,
+   "excerpt_lines": 32
+  }
+ },
+ {
+  "id": "holdout2-py-004",
+  "language": "python",
+  "framework_hint": "pytest",
+  "split": "holdout2",
+  "log": "t/unit/test_simple.py:89: AssertionError\n========================================================================= short test summary info ==========================================================================\nSKIPPED [4] t/unit/asynchronous/aws/case.py:5: could not import 'boto3': No module named 'boto3'\nSKIPPED [1] t/unit/transport/test_SQS.py:21: could not import 'boto3': No module named 'boto3'\nSKIPPED [1] t/unit/transport/test_consul.py:9: could not import 'consul': No module named 'consul'\nSKIPPED [1] t/unit/transport/test_etcd.py:9: could not import 'etcd': No module named 'etcd'\nSKIPPED [1] t/unit/transport/test_librabbitmq.py:5: could not import 'librabbitmq': No module named 'librabbitmq'\nSKIPPED [1] t/unit/transport/test_mongodb.py:10: could not import 'pymongo': No module named 'pymongo'\nSKIPPED [1] t/unit/transport/test_zookeeper.py:5: could not import 'kazoo': No module named 'kazoo'\nSKIPPED [164] t/unit/transport/test_qpid.py: Not supported in Python3\nSKIPPED [1] t/unit/test_compression.py:66: could not import 'zstandard': No module named 'zstandard'\nSKIPPED [1] t/unit/test_compression.py:29: could not import 'zstandard': No module named 'zstandard'\nSKIPPED [1] t/unit/test_connection.py:104: TODO: urllib cannot parse ipv6 urls\nSKIPPED [1] t/unit/test_connection.py:52: could not import 'pymongo': No module named 'pymongo'\nFAILED t/unit/test_serialization.py::test_Serialization::test_yaml_loads - kombu.exceptions.ContentDisallowed: Refusing to deserialize disabled content of type yaml (app...\nFAILED t/unit/test_pools.py::test_PoolGroup::test_Connections - assert <Connection: memory://localhost// at 0x7f01927e4880> is <Connection: memory://localhost// at 0x7f0...\nFAILED t/unit/transport/virtual/test_exchange.py::test_TopicMultibind::test_lookup[eFoo-stock.us.nasdaq-None-expected0] - assert {}\nFAILED t/unit/transport/virtual/test_exchange.py::test_TopicMultibind::test_lookup[eFoo-stockxeuropexOSE-None-expected2] - assert {}\nFAILED t/unit/transport/virtual/test_exchange.py::test_TopicMultibind::test_lookup[eFoo-candy.schleckpulver.snap_crackle-None-expected3] - assert {}\nFAILED t/unit/transport/virtual/test_exchange.py::test_TopicMultibind::test_lookup[eFoo-stock.europe.OSE-None-expected1] - assert {}\nFAILED t/unit/test_pidbox.py::test_Mailbox::test_call - TypeError: 'NoneType' object is not subscriptable\nFAILED t/unit/test_entity.py::test_Queue::test_basic_get__accept_disallowed - Failed: DID NOT RAISE <class 'kombu.exceptions.ContentDisallowed'>\nFAILED t/unit/test_messaging.py::test_Consumer::test_accept__content_disallowed - Failed: DID NOT RAISE <class 'kombu.exceptions.ContentDisallowed'>\nFAILED t/unit/test_simple.py::test_SimpleQueue::test_clear - assert 20 == 10\n=============================================================== 10 failed, 872 passed, 178 skipped in 19.02s ===============================================================",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/celery/kombu/issues/1348",
+   "repo": "celery/kombu",
+   "issue_number": 1348,
+   "title": "5.3.x: pytest is failing (test units depend on each other)",
+   "created_at": "2021-06-04T12:21:38Z",
+   "commit_sha": null,
+   "license": "BSD-3-Clause",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "assertion/expectation mismatch; primary: FAILED t/unit/test_simple.py::test_SimpleQueue::test_clear - assert 20 == 10",
+   "primary_error": "FAILED t/unit/test_simple.py::test_SimpleQueue::test_clear - assert 20 == 10",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:python type:issue in:body pytest \"NoneType\" \"FAILED\" created:2019-01-01..2021-12-31",
+   "signature_hits": 12,
+   "excerpt_lines": 25
+  }
+ },
+ {
+  "id": "holdout2-py-005",
+  "language": "python",
+  "framework_hint": "pytest",
+  "split": "holdout2",
+  "log": "def get_validator(version=None, version_minor=None, relax_add_props=False):\n        \"\"\"Load the JSON schema into a Validator\"\"\"\n        if version is None:\n            from . import current_nbformat\n            version = current_nbformat\n\n        v = import_item(\"nbformat.v%s\" % version)\n        current_minor = getattr(v, 'nbformat_minor', 0)\n        if version_minor is None:\n            version_minor = current_minor\n\n        current_validator = get_current_validator()\n      version_tuple = (current_validator.name, version, version_minor)\nE       AttributeError: 'NoneType' object has no attribute 'name'\n\nnbformat/validator.py:53: AttributeError\n========================================================================= short test summary info ==========================================================================\nFAILED nbformat/tests/test_validator.py::test_nb2[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_nb3[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_nb4[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_nb4_document_info[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_nb4custom[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_nb4jupyter_metadata[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_nb4jupyter_metadata_timings[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_invalid[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_validate_empty[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_future[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_iter_validation_empty[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_validation_no_version[fastjsonschema] - AttributeError: 'NoneType' object has no attribute 'name'\nFAILED nbformat/tests/test_validator.py::test_fallback_validator_with_iter_errors_using_ref - AttributeError: 'NoneType' object has no attribute 'name'\n====================================================================== 13 failed, 153 passed in 9.14s ======================================================================",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/jupyter/nbformat/issues/225",
+   "repo": "jupyter/nbformat",
+   "issue_number": 225,
+   "title": "5.1.3: pytest warnings",
+   "created_at": "2021-06-12T18:54:18Z",
+   "commit_sha": null,
+   "license": "BSD-3-Clause",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "null_reference",
+   "rationale": "dereference/attribute access on null/None/nil; primary: AttributeError: 'NoneType' object has no attribute 'name'",
+   "primary_error": "AttributeError: 'NoneType' object has no attribute 'name'",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:python type:issue in:body pytest \"NoneType\" \"FAILED\" created:2019-01-01..2021-12-31",
+   "signature_hits": 16,
+   "excerpt_lines": 31
+  }
+ },
+ {
+  "id": "holdout2-py-006",
+  "language": "python",
+  "framework_hint": "pytest",
+  "split": "holdout2",
+  "log": "pid, status = os.waitpid(self.pid, os.WNOHANG)\n            except OSError as e:\n                if e.errno == errno.ECHILD:\n                    # no child process\n                    pid = None\n                else:\n                    raise\n        except:\n          log.msg('Failed to reap %d:' % self.pid)\nE           TypeError: %d format: a number is required, not NoneType\n\n/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/internet/process.py:307: TypeError\n--------------------------------------------------------------------- Captured stderr call ---------------------------------------------------------------------\nUnhandled Error\nTraceback (most recent call last):\n  File \"/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/python/log.py\", line 103, in callWithLogger\n    return callWithContext({\"system\": lp}, func, *args, **kw)\n  File \"/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/python/log.py\", line 86, in callWithContext\n    return context.call({ILogContext: newCtx}, func, *args, **kw)\n  File \"/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/python/context.py\", line 122, in callWithContext\n    return self.currentContext().callWithContext(ctx, func, *args, **kw)\n  File \"/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/python/context.py\", line 85, in callWithContext\n    return func(*args,**kw)\n--- <exception caught here> ---\n  File \"/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/internet/posixbase.py\", line 614, in _doReadOrWrite\n    why = selectable.doRead()\n  File \"/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/internet/posixbase.py\", line 227, in doRead\n    process.reapAllProcesses()\n  File \"/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/internet/process.py\", line 63, in reapAllProcesses\n    process.reapProcess()\n  File \"/home/<user>/.local/share/virtualenvs/scrapy-R00A9LxV/lib/python3.6/site-packages/twisted/internet/process.py\", line 307, in reapProcess\n    log.msg('Failed to reap %d:' % self.pid)\nbuiltins.TypeError: %d format: a number is required, not NoneType\n\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_command_fetch.py::FetchTest::test_headers - TypeError: %d format: a number is required, not NoneType\n================================================================= 1 failed, 3 passed in 4.51s ==================================================================",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/pytest-dev/pytest-twisted/issues/93",
+   "repo": "pytest-dev/pytest-twisted",
+   "issue_number": 93,
+   "title": "Pytest 5.4.0 breaks tests",
+   "created_at": "2020-03-13T13:04:30Z",
+   "commit_sha": null,
+   "license": "BSD-3-Clause",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "type_mismatch",
+   "rationale": "type error in primary diagnostic; primary: TypeError: %d format: a number is required, not NoneType",
+   "primary_error": "TypeError: %d format: a number is required, not NoneType",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [
+    "home_path x9"
+   ],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:python type:issue in:body pytest \"NoneType\" \"FAILED\" created:2019-01-01..2021-12-31",
+   "signature_hits": 5,
+   "excerpt_lines": 37
+  }
+ },
+ {
+  "id": "holdout2-py-007",
+  "language": "python",
+  "framework_hint": "pytest",
+  "split": "holdout2",
+  "log": "'NoneType' object is not iterable\n\nDuring handling of the above exception, another exception occurred:\nNOTE: Incompatible Exception Representation, displaying natively:\n\ntwisted.trial.util.DirtyReactorAggregateError: Reactor was unclean.\nDelayedCalls: (set twisted.internet.base.DelayedCall.debug = True to debug)\n<DelayedCall 0x7f61f1fe0340 [0.29947805404663086s] called=0 cancelled=0 TC.test_three.<locals>.f()>\n_________________________________ TC.test_two __________________________________\n\n_ = None\n\n    def f(_):\n      crash\nE       NameError: name 'crash' is not defined\n\ntest_trial_error.py:11: NameError\n=============================== warnings summary ===============================\ntest_trial_error.py::TC::test_four\ntest_trial_error.py::TC::test_two\n  ...pytest/.tox/py310-unittestextras/lib/python3.10/site-packages/twisted/python/threadable.py:107: DeprecationWarning: currentThread() is deprecated, use current_thread() instead\n    return threadingmodule.currentThread().ident\n\n-- Docs: https://docs.pytest.org/en/stable/warnings.html\n=========================== short test summary info ============================\nFAILED test_trial_error.py::TC::test_four - NameError: name 'crash' is not de...\nFAILED test_trial_error.py::TC::test_one - NameError: name 'crash' is not def...\nFAILED test_trial_error.py::TC::test_three\nFAILED test_trial_error.py::TC::test_two - NameError: name 'crash' is not def...\nERROR test_trial_error.py::TC::test_four\n==================== 4 failed, 2 warnings, 1 error in 0.64s ====================\n=========================== short test summary info ============================\nFAILED testing/test_unittest.py::TestTrialUnittest::test_trial_error - Failed...\n=================== 1 failed, 67 passed, 1 skipped in 5.40s ====================\nERROR: InvocationError for command ...pytest/.tox/py310-unittestextras/bin/pytest testing/test_unittest.py (exited with code 1)\n___________________________________ summary ____________________________________\nERROR:   py310-unittestextras: commands failed",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/pytest-dev/pytest/issues/8663",
+   "repo": "pytest-dev/pytest",
+   "issue_number": 8663,
+   "title": "Python 3.10: TestTrialUnittest.test_trial_error fails due to DeprecationWarning in twisted",
+   "created_at": "2021-05-12T10:45:51Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "unknown",
+   "rationale": "no category fits primary diagnostic; primary: NameError: name 'crash' is not defined",
+   "primary_error": "NameError: name 'crash' is not defined",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:python type:issue in:body pytest \"NoneType\" \"FAILED\" created:2019-01-01..2021-12-31",
+   "signature_hits": 9,
+   "excerpt_lines": 37
+  }
+ },
+ {
+  "id": "holdout2-rs-001",
+  "language": "rust",
+  "framework_hint": "cargo",
+  "split": "holdout2",
+  "log": "After reading the README and cloning the repo, it is still unclear which packages must be installed.\nA simple list of cargo, rustup, podman etc. would simplify the process.\n\nThings to install I have found:\n- podman\n- rustup (note not to use pkg manager but https://rustup.rs/ )\n\nWhile running `cross build` I get the following error\n\n    error[E0463]: can't find crate for `core`\n      |\n      = note: the `arm-unknown-linux-gnueabihf` target may not be installed\n\n    error: aborting due to previous error\n\n    For more information about this error, try `rustc --explain E0463`.\n    error: could not compile `cfg-if`.\n\n    To learn more, run the command again with --verbose.\n    warning: build failed, waiting for other jobs to finish...\n    error[E0463]: can't find crate for `core`\n      |\n      = note: the `arm-unknown-linux-gnueabihf` target may not be installed\n\n    error: aborting due to previous error\n\n    For more information about this error, try `rustc --explain E0463`.\n    error: could not compile `gimli`.\n\n    To learn more, run the command again with --verbose.\n    warning: build failed, waiting for other jobs to finish...\n    error: build failed",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/Quanalogy/The-Aquaponics-Project/issues/2",
+   "repo": "Quanalogy/The-Aquaponics-Project",
+   "issue_number": 2,
+   "title": "Clearly show dependencies",
+   "created_at": "2020-06-06T13:09:31Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "compilation_error",
+   "rationale": "compile/build-time diagnostic; primary: error[E0463]: can't find crate for `core`",
+   "primary_error": "error[E0463]: can't find crate for `core`",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:rust type:issue in:body \"could not compile\" \"error\" created:2019-01-01..2021-12-31",
+   "signature_hits": 4,
+   "excerpt_lines": 32
+  }
+ },
+ {
+  "id": "holdout2-rs-002",
+  "language": "rust",
+  "framework_hint": "cargo",
+  "split": "holdout2",
+  "log": "On MacOS it does not build.\n\nWith latest HEAD, I get:\n   Compiling as-slice v0.1.5\nerror[E0433]: failed to resolve: could not find `linux` in `os`\n  --> /home/<user>/.cargo/registry/src/github.com-1ecc6299db9ec823/procfs-0.8.1/src/process/mod.rs:62:14\n   |\n62 | use std::os::linux::fs::MetadataExt;\n   |              ^^^^^ could not find `linux` in `os`\n\nerror: aborting due to previous error\n\nFor more information about this error, try `rustc --explain E0433`.\nerror: could not compile `procfs`\n\nWith v0.2.8, I get:\n   Compiling palaver v0.2.8 (/home/<user>/tmp/palaver)\nerror[E0432]: unresolved import `nix::sys::memfd`\n   --> src/file.rs:185:8\n    |\n185 |             use nix::sys::memfd;\n    |                 ^^^^^^^^^^^^^^^ no `memfd` in `sys`\n\nerror[E0425]: cannot find function `shm_open` in module `mman`\n   --> src/file.rs:213:9\n    |\n213 |         mman::shm_open(\n    |               ^^^^^^^^ not found in `mman`\n\nerror[E0425]: cannot find function `shm_unlink` in module `mman`\n   --> src/file.rs:226:10\n    |\n226 |             mman::shm_unlink(name).unwrap();\n    |                   ^^^^^^^^^^ not found in `mman`\n\nwarning: ignoring -C extra-filename flag due to -o flag",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/alecmocatta/palaver/issues/49",
+   "repo": "alecmocatta/palaver",
+   "issue_number": 49,
+   "title": "Android buid fails on MacOS",
+   "created_at": "2021-09-06T10:46:15Z",
+   "commit_sha": null,
+   "license": "Apache-2.0",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "compilation_error",
+   "rationale": "compile/build-time diagnostic; primary: error[E0425]: cannot find function `shm_unlink` in module `mman`",
+   "primary_error": "error[E0425]: cannot find function `shm_unlink` in module `mman`",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [
+    "home_path x2"
+   ],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:rust type:issue in:body \"could not compile\" \"error\" created:2019-01-01..2021-12-31",
+   "signature_hits": 5,
+   "excerpt_lines": 36
+  }
+ },
+ {
+  "id": "holdout2-rs-003",
+  "language": "rust",
+  "framework_hint": "cargo",
+  "split": "holdout2",
+  "log": "Running `/builddir/build/BUILD/aparato-6.0.0/target/release/deps/aparato-5a9ba48135f0c5e6`\nrunning 10 tests\ntest linux::tests::test_address ... ok\ntest linux::tests::test_class_id ... FAILED\ntest linux::tests::test_device_id ... FAILED\ntest linux::tests::test_path ... ok\ntest linux::tests::test_class_name ... FAILED\ntest linux::tests::test_revision ... FAILED\ntest linux::tests::test_subsystem_device_id ... FAILED\ntest linux::tests::test_subsystem_vendor_id ... FAILED\ntest linux::tests::test_vendor_id ... FAILED\ntest linux::tests::test_numa_node ... ok\nfailures:\n---- linux::tests::test_class_id stdout ----\nthread 'linux::tests::test_class_id' panicked at 'assertion failed: `(left != right)`\n  left: `[]`,\n right: `[]`', src/linux/mod.rs:556:9\n---- linux::tests::test_device_id stdout ----\nthread 'linux::tests::test_device_id' panicked at 'assertion failed: `(left != right)`\n  left: `[]`,\n right: `[]`', src/linux/mod.rs:568:9\n---- linux::tests::test_class_name stdout ----\nthread 'linux::tests::test_class_name' panicked at 'assertion failed: `(left != right)`\n  left: `\"\"`,\n right: `\"\"`', src/linux/mod.rs:598:9\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n---- linux::tests::test_revision stdout ----\nthread 'linux::tests::test_revision' panicked at 'assertion failed: `(left != right)`\n  left: `[]`,\n right: `[]`', src/linux/mod.rs:580:9\n---- linux::tests::test_subsystem_device_id stdout ----\nthread 'linux::tests::test_subsystem_device_id' panicked at 'assertion failed: `(left != right)`\n  left: `[]`,\n right: `[]`', src/linux/mod.rs:592:9\n---- linux::tests::test_subsystem_vendor_id stdout ----\nthread 'linux::tests::test_subsystem_vendor_id' panicked at 'assertion failed: `(left != right)`\n  left: `[]`,\n right: `[]`', src/linux/mod.rs:586:9",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/grtcdr/aparato/issues/9",
+   "repo": "grtcdr/aparato",
+   "issue_number": 9,
+   "title": "test failures on ppc64le and s390x",
+   "created_at": "2021-07-20T05:19:47Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "assertion/expectation mismatch; primary: thread 'linux::tests::test_subsystem_vendor_id' panicked at 'assertion failed: `(left != right)`",
+   "primary_error": "thread 'linux::tests::test_subsystem_vendor_id' panicked at 'assertion failed: `(left != right)`",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:rust type:issue in:body \"panicked at\" assertion created:2019-01-01..2021-12-31",
+   "signature_hits": 13,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-rs-004",
+  "language": "rust",
+  "framework_hint": "cargo",
+  "split": "holdout2",
+  "log": "Finished test [unoptimized + debuginfo] target(s) in 0.01s\n     Running target/debug/deps/env_proxy-e799bf1b7b6e89e3\n\nrunning 13 tests\ntest tests::default_proxy_url_scheme ... FAILED\ntest tests::http_proxy_fallback ... FAILED\ntest tests::ftp_proxy_fallback ... FAILED\ntest tests::ftp_proxy_specific ... FAILED\ntest tests::no_proxy_subdomain ... ok\ntest tests::no_proxy_subdomain_dot ... ok\ntest tests::https_proxy_fallback ... FAILED\ntest tests::no_proxy_global ... ok\ntest tests::no_proxy_multiple_list ... ok\ntest tests::no_proxy_simple_name ... ok\ntest tests::http_proxy_specific ... FAILED\ntest tests::https_proxy_specific ... FAILED\ntest tests::proxy_url_with_explicit_scheme_port ... FAILED\n\nfailures:\n\n---- tests::default_proxy_url_scheme stdout ----\nthread 'tests::default_proxy_url_scheme' panicked at 'assertion failed: `(left == right)`\n  left: `None`,\n right: `Some((\"proxy.example.com\", 8080))`', src/lib.rs:405:9\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace.\n\n---- tests::http_proxy_fallback stdout ----\nthread 'tests::http_proxy_fallback' panicked at 'assertion failed: `(left == right)`\n  left: `None`,\n right: `Some((\"proxy.example.com\", 8080))`', src/lib.rs:437:9\n\n---- tests::ftp_proxy_fallback stdout ----\nthread 'tests::ftp_proxy_fallback' panicked at 'assertion failed: `(left == right)`\n  left: `None`,\n right: `Some((\"proxy.example.org\", 8081))`', src/lib.rs:515:9\n\n---- tests::ftp_proxy_specific stdout ----\nthread 'tests::ftp_proxy_specific' panicked at 'assertion failed: `(left == right)`",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/inejge/env_proxy/issues/8",
+   "repo": "inejge/env_proxy",
+   "issue_number": 8,
+   "title": "to_url broken with url > 2.1.1",
+   "created_at": "2020-03-04T11:32:05Z",
+   "commit_sha": "7efdc53193adfdfd65c1d39bc7ad4762dd4c272b",
+   "license": "Apache-2.0",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "assertion/expectation mismatch; primary: thread 'tests::ftp_proxy_specific' panicked at 'assertion failed: `(left == right)`",
+   "primary_error": "thread 'tests::ftp_proxy_specific' panicked at 'assertion failed: `(left == right)`",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:rust type:issue in:body \"panicked at\" assertion created:2019-01-01..2021-12-31",
+   "signature_hits": 12,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-rs-005",
+  "language": "rust",
+  "framework_hint": "cargo",
+  "split": "holdout2",
+  "log": "---- v16::i8x2_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `2`,\n right: `1`', src/v16.rs:5:1\nnote: Run with `RUST_BACKTRACE=1` environment variable to display a backtrace.\n---- v16::m8x2_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `2`,\n right: `1`', src/v16.rs:13:1\n---- v16::u8x2_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `2`,\n right: `1`', src/v16.rs:9:1\n---- v32::i16x2_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `2`,\n right: `1`', src/v32.rs:18:1\n---- v32::i8x4_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `10`,\n right: `5`', src/v32.rs:5:1\n---- v32::m16x2_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `2`,\n right: `1`', src/v32.rs:26:1\n---- v32::m8x4_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `10`,\n right: `5`', src/v32.rs:13:1\n---- v32::u16x2_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `2`,\n right: `1`', src/v32.rs:22:1\n---- v32::u8x4_bitmask::bitmask stdout ----\nthread 'main' panicked at 'assertion failed: `(left == right)`\n  left: `10`,\n right: `5`', src/v32.rs:9:1\n---- v64::i16x4_bitmask::bitmask stdout ----",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/rust-lang/packed_simd/issues/210",
+   "repo": "rust-lang/packed_simd",
+   "issue_number": 210,
+   "title": "`vec::bitmask` produces incorrect results for 16-bit, 32-bit, and 64-bit wide vectors on mips, mips64, sparc64, and s390x.",
+   "created_at": "2019-01-31T16:05:57Z",
+   "commit_sha": null,
+   "license": "Apache-2.0",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "assertion/expectation mismatch; primary: thread 'main' panicked at 'assertion failed: `(left == right)`",
+   "primary_error": "thread 'main' panicked at 'assertion failed: `(left == right)`",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:rust type:issue in:body \"panicked at\" assertion created:2019-01-01..2021-12-31",
+   "signature_hits": 9,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-rs-006",
+  "language": "rust",
+  "framework_hint": "cargo",
+  "split": "holdout2",
+  "log": "31: rustc_interface::passes::QueryContext::enter\n  32: rustc_interface::queries::Queries::ongoing_codegen\n  33: rustc_interface::queries::<impl rustc_interface::interface::Compiler>::enter\n  34: rustc_span::with_source_map\n  35: rustc_interface::interface::create_compiler_and_run\n  36: rustc_span::with_session_globals\n\n\n\n\nI think the sequence is not the shortest, but I'll leave that long version here, because when I first experienced the problem\nand starting reducing the sequence, I once got this (so it might be a useful clue):\n\n   Compiling succotash v0.1.0 (/home/<user>/Proj/succotash)\nthread 'rustc' panicked at 'index out of bounds: the len is 0 but the index is 0', compiler/rustc_middle/src/ty/query/on_disk_cache.rs:883:18\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nerror: internal compiler error: unexpected panic\n\nnote: the compiler unexpectedly panicked. this is a bug.\n\nnote: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md\n\nnote: rustc 1.51.0 (2fd73fabe 2021-03-23) running on x86_64-unknown-linux-gnu\n\nnote: compiler flags: -C embed-bitcode=no -C debuginfo=2 -C incremental\n\nnote: some of the compiler flags provided by cargo are hidden\n\nquery stack during panic:\n#0 [optimized_mir] optimizing MIR for `main`\n#1 [collect_and_partition_mono_items] collect_and_partition_mono_items\nend of query stack\nthread 'rustc' panicked at 'failed to lookup `SourceFile` in new context', compiler/rustc_middle/src/ty/query/on_disk_cache.rs:710:22\nerror: could not compile `succotash`\n\nTo learn more, run the command again with --verbose.\nwarning: build failed, waiting for other jobs to finish...",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/rust-lang/rust/issues/83961",
+   "repo": "rust-lang/rust",
+   "issue_number": 83961,
+   "title": "ICE when moving bin to a new place when having a bin and a lib in one project",
+   "created_at": "2021-04-07T08:34:12Z",
+   "commit_sha": null,
+   "license": "Apache-2.0",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "compilation_error",
+   "rationale": "compile/build failure in excerpt; primary: thread 'rustc' panicked at 'failed to lookup `SourceFile` in new context', compiler/rustc_middle/src/ty/query/on_disk_cache.rs:710:22",
+   "primary_error": "thread 'rustc' panicked at 'failed to lookup `SourceFile` in new context', compiler/rustc_middle/src/ty/query/on_disk_cache.rs:710:22",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [
+    "home_path x1"
+   ],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:rust type:issue in:body \"panicked at\" \"index out of bounds\" created:2019-01-01..2021-12-31",
+   "signature_hits": 3,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-rs-007",
+  "language": "rust",
+  "framework_hint": "cargo",
+  "split": "holdout2",
+  "log": "handles.push(thread::spawn(move || {}));\n\n    handles.push(thread::spawn(move || {}));\n\n    handles.push(thread::spawn(move || {}));\n\n    for handle in handles {\n        handle.join().unwrap();\n    }\n})\n\nwill panic with\n\nrunning 1 test\nthread 'test_try_receive' panicked at 'index out of bounds: the len is 4 but the index is 4', /root/.cargo/registry/src/github.com-1ecc6299db9ec823/loom-0.5.1/src/rt/execution.rs:82:9\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\ntest test_try_receive ... FAILED\n\nfailures:\n\nfailures:\n    test_try_receive\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nerror: test failed, to rerun pass '--test try_receive'",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/tokio-rs/loom/issues/228",
+   "repo": "tokio-rs/loom",
+   "issue_number": 228,
+   "title": "loom internal bug: index out of bounds: the len is 4 but the index is 4",
+   "created_at": "2021-09-18T06:53:07Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "index_error",
+   "rationale": "index/slice out of range; primary: thread 'test_try_receive' panicked at 'index out of bounds: the len is 4 but the index is 4', /root/.cargo/registry/src/github.com-1ecc6299db9ec823/loom-0.5.1/s",
+   "primary_error": "thread 'test_try_receive' panicked at 'index out of bounds: the len is 4 but the index is 4', /root/.cargo/registry/src/github.com-1ecc6299db9ec823/loom-0.5.1/src/rt/execution.rs:82:9",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:rust type:issue in:body \"panicked at\" \"index out of bounds\" created:2019-01-01..2021-12-31",
+   "signature_hits": 3,
+   "excerpt_lines": 26
+  }
+ },
+ {
+  "id": "holdout2-ts-001",
+  "language": "typescript",
+  "framework_hint": "tsc",
+  "split": "holdout2",
+  "log": "node_modules/activitypub-objects/dst/activities/accept.d.ts(8,29): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/accept.d.ts(9,39): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/accept.d.ts(10,23): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/accept.d.ts(12,32): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/accept.d.ts(12,62): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/accept.d.ts(12,76): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/activity.d.ts(5,21): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/activity.d.ts(5,41): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/activity.d.ts(6,31): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/activity.d.ts(6,67): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/activity.d.ts(8,31): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/activity.d.ts(10,31): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/add.d.ts(8,29): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/add.d.ts(9,39): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/add.d.ts(10,23): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/add.d.ts(11,23): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/add.d.ts(13,32): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/add.d.ts(13,62): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/add.d.ts(13,76): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/add.d.ts(13,119): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/announce.d.ts(8,29): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/announce.d.ts(9,33): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/announce.d.ts(10,23): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/announce.d.ts(12,32): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/announce.d.ts(12,56): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/announce.d.ts(12,70): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/arrive.d.ts(8,29): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/arrive.d.ts(9,35): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/arrive.d.ts(10,23): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/arrive.d.ts(12,32): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/arrive.d.ts(12,58): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/arrive.d.ts(12,72): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/block.d.ts(8,29): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/block.d.ts(9,39): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/block.d.ts(11,32): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/block.d.ts(11,62): error TS2304: Cannot find name 'URL'.\nnode_modules/activitypub-objects/dst/activities/create.d.ts(8,29): error TS2304: Cannot find name 'URL'.",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/Aoinu/activitypub-objects/issues/6",
+   "repo": "Aoinu/activitypub-objects",
+   "issue_number": 6,
+   "title": "Cannot find name 'URL'...",
+   "created_at": "2019-07-05T02:58:42Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "compilation_error",
+   "rationale": "compile/build-time diagnostic; primary: node_modules/activitypub-objects/dst/activities/create.d.ts(8,29): error TS2304: Cannot find name 'URL'.",
+   "primary_error": "node_modules/activitypub-objects/dst/activities/create.d.ts(8,29): error TS2304: Cannot find name 'URL'.",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:typescript type:issue in:body \"error TS\" created:2019-01-01..2021-12-31",
+   "signature_hits": 38,
+   "excerpt_lines": 37
+  }
+ },
+ {
+  "id": "holdout2-ts-002",
+  "language": "typescript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "### What is the problem?\n\nOnly User model data can be retrieved while testing.\n\n### Paste all your error logs here:\n\nyarn test --verbose -t \"Prisma concrete query test\"\nyarn run v1.22.15\njest --verbose -t 'Prisma concrete query test'\n FAIL   SERVER  app/githubs/queries/github.queries.test.ts\n  Prisma concrete query test\n    ✕ should get the real count for each model (163 ms)\n\n  ● Prisma concrete query test › should get the real count for each model\n\n    expect(received).resolves.toBeGreaterThan(expected)\n\n    Expected: > 0\n    Received:   0\n\n       5 |\n       6 |         await expect(db.user.count()).resolves.toBeGreaterThan(0)\n 7 |         await expect(db.githubRepo.count()).resolves.toBeGreaterThan(0)\n         |                                                      ^\n       8 |\n       9 |     });\n      10 | });\n\n      at Object.toBeGreaterThan (node_modules/expect/build/index.js:198:20)\n      at Object.<anonymous> (app/githubs/queries/github.queries.test.ts:7:54)\n\n  console.log\n    prisma:info Starting a sqlite pool with 9 connections.\n\n      at Object.log (node_modules/@prisma/client/runtime/index.js:38162:11)\n\nTest Suites: 1 failed, 4 skipped, 1 of 5 total",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/blitz-js/legacy-framework/issues/369",
+   "repo": "blitz-js/legacy-framework",
+   "issue_number": 369,
+   "title": "Only User model data can be retrieved while testing",
+   "created_at": "2021-12-09T14:01:26Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "assertion failure in excerpt; primary: FAIL   SERVER  app/githubs/queries/github.queries.test.ts",
+   "primary_error": "FAIL   SERVER  app/githubs/queries/github.queries.test.ts",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:javascript type:issue in:body jest \"expect\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 6,
+   "excerpt_lines": 37
+  }
+ },
+ {
+  "id": "holdout2-ts-003",
+  "language": "typescript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "● Test suite failed to run\n\n    ReferenceError: nameof is not defined\n\n      1 | import foo from '../../foo';\n      2 |\n3 | describe(nameof(foo), () => {\n        | ^\n      4 |   it('passes', () => {\n      5 |     expect(true).toBe(true)\n      6 |   })\n\n      at Object.<anonymous> (test/foo.test.ts:3:1)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        3.652 s\nRan all test suites.\nnpm ERR! Test failed.  See above for more details.\nHowever, tests work perfectly when ran in `older-dependencies`. Both use the setup mentioned [here.](https://github.com/dsherret/ts-nameof/blob/master/packages/ts-nameof/setup/jest.md).\n\nNode v: v14.15.1.\nOS: Windows.",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/dsherret/ts-nameof/issues/119",
+   "repo": "dsherret/ts-nameof",
+   "issue_number": 119,
+   "title": "Appears to not work with jest@27.0.6: ReferenceError: nameof is not defined",
+   "created_at": "2021-08-21T19:59:30Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "unknown",
+   "rationale": "no category fits primary diagnostic; primary: ReferenceError: nameof is not defined",
+   "primary_error": "ReferenceError: nameof is not defined",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:typescript type:issue in:body jest \"FAIL\" \"expect\" created:2019-01-01..2021-12-31",
+   "signature_hits": 3,
+   "excerpt_lines": 24
+  }
+ },
+ {
+  "id": "holdout2-ts-004",
+  "language": "typescript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "FAIL  tests/Post.test.ts\n  ✕ ensures that a draft can be created and published (45 ms)\n\n  ● ensures that a draft can be created and published\n\n    called start() with surprising state started\n\n      at ApolloServer.<anonymous> (node_modules/apollo-server-core/src/ApolloServer.ts:510:13)\n      at node_modules/apollo-server-core/dist/ApolloServer.js:8:71\n      at Object.<anonymous>.__awaiter (node_modules/apollo-server-core/dist/ApolloServer.js:4:12)\n      at ApolloServer._start (node_modules/apollo-server-core/dist/ApolloServer.js:226:16)\n      at ApolloServer.<anonymous> (node_modules/apollo-server/src/index.ts:108:16)\n      at node_modules/apollo-server/dist/index.js:18:71\n\n  ● ensures that a draft can be created and published\n\n    TypeError: Cannot read property 'request' of undefined\n\n       5 | it('ensures that a draft can be created and published', async () => {\n       6 |   // Create a new draft\n 7 |   const draftResult = await ctx.client.request(`\n         |                                        ^\n       8 |     mutation {\n       9 |       createDraft(title: \"Nexus\", body: \"...\") {\n      10 |         id\n\n      at Object.<anonymous> (tests/Post.test.ts:7:40)\n\n  console.log\n    🚀 Server ready at http://localhost:4000/\n\n      at api/server.ts:8:11\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 1 total\nSnapshots:   0 total\nTime:        0.622 s, estimated 1 s\nRan all test suites.",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/graphql-nexus/tutorial/issues/24",
+   "repo": "graphql-nexus/tutorial",
+   "issue_number": 24,
+   "title": "Test at the end of Section 4 does not run",
+   "created_at": "2021-04-17T22:37:22Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "null_reference",
+   "rationale": "dereference/attribute access on null/None/nil; primary: TypeError: Cannot read property 'request' of undefined",
+   "primary_error": "TypeError: Cannot read property 'request' of undefined",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "type:issue in:body ts-jest \"FAIL\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 4,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-ts-005",
+  "language": "typescript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "helpMenu: {\n            open: openMenu,\n        },\n    };\n};\n\n// index.test.ts\nimport { DEFAULT_CONFIG, getDefaultConfig } from \"./index\";\n\ntest(\"config\", () => {\n    expect(DEFAULT_CONFIG).toEqual(DEFAULT_CONFIG);\n});\n\ntest(\"config wrapped in function\", () => {\n    expect(getDefaultConfig(true)).toEqual(getDefaultConfig(true));\n});\n\n FAIL  src/index.test.ts\n  ✓ sanity\n  ✓ config\n  ✕ config wrapped in function (1 ms)\n\n  ● config wrapped in function\n\n    TypeError: b[IteratorSymbol] is not a function\n\n      10 |\n      11 | test(\"config wrapped in function\", () => {\n12 |     expect(getDefaultConfig(true)).toEqual(getDefaultConfig(true));\n         |                                    ^\n      13 | });\n      14 |\n\n      at Object.<anonymous> (src/index.test.ts:12:36)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 2 passed, 3 total\nSnapshots:   0 total",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/jestjs/jest/issues/10788",
+   "repo": "jestjs/jest",
+   "issue_number": 10788,
+   "title": "Jest complains when function returning object containing a Proxy is tested with isEqual",
+   "created_at": "2020-11-06T00:50:08Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "type_mismatch",
+   "rationale": "type error in primary diagnostic; primary: TypeError: b[IteratorSymbol] is not a function",
+   "primary_error": "TypeError: b[IteratorSymbol] is not a function",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "type:issue in:body ts-jest \"FAIL\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 5,
+   "excerpt_lines": 38
+  }
+ },
+ {
+  "id": "holdout2-ts-006",
+  "language": "typescript",
+  "framework_hint": "tsc",
+  "split": "holdout2",
+  "log": "src/app/header/navigation/navigation.component.ts(2,33): error TS2307: Cannot find module 'src/app/shared/services/category.service'.\nsrc/app/header/navigation/navigation.component.ts(3,27): error TS2307: Cannot find module 'src/app/shared/models/category.model'.\nsrc/app/header/navigation/navigation.component.ts(4,30): error TS2307: Cannot find module 'src/app/shared/services/brand.service'.\nsrc/app/cart/cart-dropdown/cart-dropdown.component.ts(5,39): error TS2307: Cannot find module 'src/app/auth/authentication.service'.\nsrc/app/notification/notification-dropdown/notification-dropdown.component.ts(5,39): error TS2307: Cannot find module 'src/app/auth/authentication.service'.\nsrc/app/user/user-dropdown/user-dropdown.component.ts(3,39): error TS2307: Cannot find module 'src/app/auth/authentication.service'.\nsrc/app/cart/cart-mobile-dropdown/cart-mobile-dropdown.component.ts(5,39): error TS2307: Cannot find module 'src/app/auth/authentication.service'.\nsrc/app/notification/notification-mobile-dropdown/notification-mobile-dropdown.component.ts(5,39): error TS2307: Cannot find module 'src/app/auth/authentication.service'.\nsrc/app/user/user-mobile-dropdown/user-mobile-dropdown.component.ts(3,39): error TS2307: Cannot find module 'src/app/auth/authentication.service'.\nsrc/app/checkout/post-checkout/post-checkout-va-bca.component.ts(3,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/checkout/post-checkout/post-checkout-va-mandiri.component.ts(3,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/checkout/post-checkout/post-checkout-va-maybank.component.ts(3,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/checkout/post-checkout/post-checkout-va-permata.component.ts(3,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/checkout/post-checkout/post-checkout-va-bni.component.ts(3,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/checkout/post-checkout/post-checkout-va-cimb.component.ts(3,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/checkout/post-checkout/post-checkout-va-kebhanabank.component.ts(3,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/checkout/post-checkout/post-checkout-va-bri.component.ts(3,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/happypay/happy-pay-top-up/add-happy-pay-top-up.component.ts(6,29): error TS2307: Cannot find module 'src/app/shared/services/enum.service'.\nsrc/app/happypay/happy-pay-top-up/add-happy-pay-top-up.component.ts(8,32): error TS2307: Cannot find module 'src/app/shared/services/nicepay.service'.\nsrc/app/happypay/happy-pay-bank-account/add-happy-pay-bank-account.component.ts(5,23): error TS2307: Cannot find module 'src/app/shared/models/bank.model'.\nsrc/app/happypay/happy-pay-bank-account/add-happy-pay-bank-account.component.ts(6,29): error TS2307: Cannot find module 'src/app/shared/services/bank.service'.\nsrc/app/happypay/happy-pay-bank-account/edit-happy-pay-bank-account.component.ts(5,23): error TS2307: Cannot find module 'src/app/shared/models/bank.model'.\nsrc/app/happypay/happy-pay-bank-account/edit-happy-pay-bank-account.component.ts(6,29): error TS2307: Cannot find module 'src/app/shared/services/bank.service'.\nsrc/app/user/shop/add/add-shop.component.ts(5,33): error TS2307: Cannot find module 'src/app/shared/services/location.service'.\nsrc/app/user/shop/edit/edit-shop.component.ts(5,33): error TS2307: Cannot find module 'src/app/shared/services/location.service'.\nsrc/app/user/profile/user-profile.component.ts(6,27): error TS2307: Cannot find module 'src/app/shared/models/skin-type.model'.\nsrc/app/user/profile/user-profile.component.ts(8,33): error TS2307: Cannot find module 'src/app/shared/services/skin-type.service'.",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/maciejtreder/ng-toolkit/issues/561",
+   "repo": "maciejtreder/ng-toolkit",
+   "issue_number": 561,
+   "title": "Error when run npm run build:prod",
+   "created_at": "2019-01-30T09:19:39Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "dependency_error",
+   "rationale": "module resolution failure; primary: src/app/user/profile/user-profile.component.ts(8,33): error TS2307: Cannot find module 'src/app/shared/services/skin-type.service'.",
+   "primary_error": "src/app/user/profile/user-profile.component.ts(8,33): error TS2307: Cannot find module 'src/app/shared/services/skin-type.service'.",
+   "label_source": "reviewed_proposal"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:typescript type:issue in:body \"error TS\" created:2019-01-01..2021-12-31",
+   "signature_hits": 37,
+   "excerpt_lines": 27
+  }
+ },
+ {
+  "id": "holdout2-ts-007",
+  "language": "typescript",
+  "framework_hint": "jest",
+  "split": "holdout2",
+  "log": "module.exports = {\n  preset: 'ts-jest',\n  testEnvironment: 'node',\n  setupFilesAfterEnv: [\"jest-chain\"]\n};\n\n**What happened :**\n\nIf I let jest-chain\n\n// jest.config\n FAIL  src/lib/index.test.ts\n  index\n    try doSomething with multi called\n      ✕ should make multi called to async wait (6 ms)\n\n  ● index › try doSomething with multi called › should make multi called to async wait\n\n    expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\n    Expected number of calls: 6\n    Received number of calls: 2\n\n      15 |     it(\"should make multi called to async wait\", async () => {\n      16 |       await expect(doSomething()).resolves.toEqual(\"foo\");\n17 |       expect(spyOnWait).toHaveBeenCalledTimes(6);\n         |                         ^\n      18 |     });\n      19 |   });\n      20 | });\n\n      at src/lib/index.test.ts:17:25\n      at fulfilled (src/lib/index.test.ts:5:58)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 1 total\n\nIf I let `jest-chain`",
+  "source": {
+   "type": "github_issue",
+   "url": "https://github.com/mattphillips/jest-chain/issues/32",
+   "repo": "mattphillips/jest-chain",
+   "issue_number": 32,
+   "title": "Multi async call are not handle with jest-chain",
+   "created_at": "2021-05-14T17:29:53Z",
+   "commit_sha": null,
+   "license": "MIT",
+   "license_source": "github.com repo page spdxId"
+  },
+  "expected": {
+   "category": "assertion_failure",
+   "rationale": "manual review: expect(jest.fn()).toHaveBeenCalledTimes(expected), Expected 6 calls, Received 2 — assertion mismatch, despite the generic FAIL primary line",
+   "primary_error": "FAIL  src/lib/index.test.ts",
+   "label_source": "manual_override"
+  },
+  "redaction": {
+   "checked": true,
+   "applied": [],
+   "residual_scan": "clean"
+  },
+  "extraction": {
+   "query": "language:javascript type:issue in:body jest \"expect\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "signature_hits": 6,
+   "excerpt_lines": 38
+  }
+ }
+]

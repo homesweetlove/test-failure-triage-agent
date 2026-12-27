@@ -1,5 +1,13 @@
 # PROGRESS
 
+Current package **0.4.0** (unreleased) on `feature/production-readiness`.
+See the [benchmarks](README.md#benchmarks) for rule-based and scripted mock results.
+The real LLM benchmark was not run (no API keys).
+
+## Historical phases 1–8
+
+Versions, test counts and environment details below refer to the original branch.
+
 - 2026-12-28: cloned, branch `feature/llm-github-actions` from main 488cfb6. Baseline: 40 passed in 7.75s.
 - Toolchains: python3.12, node present; cargo/go absent -> Rust/Go support is log-parsing only, execution unverified.
 - No LLM API keys in env; real-provider live calls unverified by design (contract tests with fake transports).
@@ -24,4 +32,4 @@
 - Local validation passed all 138 tests with `.venv/bin/python -m pytest -q`. The offline demo reproduced three buggy retries and a verified fixed run. Checked local Markdown links, parsed the two issue forms and both workflow snippets as YAML, and matched both README benchmark tables to the recorded scores.
 - Live LLM calls, Rust and Go execution, hosted Action runs and live PR comments remain unverified. No v1 tag or release exists. Marketplace and PyPI publication remain pending.
 - Phase 8 local verification: 138 passed, compileall ok, wheel+sdist build ok, secret scan clean (only redaction regex), YAML parsed, HTML demo screenshot checked.
-- Push attempted 2026-12-28: plain git push has no credentials; GitHub connector create_branch returned 403 "Resource not accessible by integration" (repo likely not selected for the Muse GitHub App). Branch remains local-only; no bypass attempted. GitHub Actions self-test therefore not yet run on GitHub.
+- Push attempted 2026-12-28: plain git push has no credentials; GitHub connector create_branch returned 403 "Resource not accessible by integration" (repo likely not selected for the Muse GitHub App). The branch was local-only at that point. No hosted self-test was verified during this phase.

@@ -1,0 +1,38 @@
+{
+ "https://github.com/PistonDevelopers/texture_packer/issues/79": {
+  "exclude": true,
+  "reason": "manual review: two different panics in one excerpt (assertion failed: i < len, then index out of bounds after removing the assert); no single primary category"
+ },
+ "https://github.com/alacritty/alacritty/issues/5203": {
+  "exclude": true,
+  "reason": "manual review: competing panics (PTY reader index out of bounds vs main thread disconnected channel); primary is ambiguous"
+ },
+ "https://github.com/containerd/continuity/issues/172": {
+  "category": "assertion_failure",
+  "rationale": "manual review: repeated 'Wrong usage size X, expected Y' value mismatches in du_test.go are assertion failures, despite the generic --- FAIL primary line"
+ },
+ "https://github.com/joltup/rn-fetch-blob/issues/706": {
+  "exclude": true,
+  "reason": "manual review: three sequential distinct failures (unexpected token, catch of undefined, DocumentDir of undefined) as config changed; no single primary category"
+ },
+ "https://github.com/mattphillips/jest-chain/issues/32": {
+  "category": "assertion_failure",
+  "rationale": "manual review: expect(jest.fn()).toHaveBeenCalledTimes(expected), Expected 6 calls, Received 2 \u2014 assertion mismatch, despite the generic FAIL primary line"
+ },
+ "https://github.com/dsnet/compress/issues/66": {
+  "category": "assertion_failure",
+  "rationale": "manual review: repeated mismatching error got/want checks in reader_test.go are assertion failures, despite the generic --- FAIL primary line"
+ },
+ "https://github.com/getlantern/lantern-shadowsocks/issues/7": {
+  "category": "assertion_failure",
+  "rationale": "manual review: testify Not equal expected/actual mismatches are assertion failures, despite the generic --- FAIL primary line"
+ },
+ "https://github.com/go-redis/redis_rate/issues/57": {
+  "category": "assertion_failure",
+  "rationale": "manual review: expected/actual mismatch checks are assertion failures, despite the generic --- FAIL primary line"
+ },
+ "https://github.com/golang/go/issues/32218": {
+  "category": "unknown",
+  "rationale": "manual review: excerpt shows only repeated exit status 255 from dwarf_test.go with no diagnostic fitting a category (issue title calls it flaky, but the log excerpt itself carries no flaky/intermittent marker)"
+ }
+}

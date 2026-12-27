@@ -11,4 +11,4 @@ These are suggestions for small PRs. Check for existing work first. Follow the [
 7. **Passing CLI output.** Add a subprocess test for `analyze --format json --out` on a passing pytest log. Assert exit 0 and a file decoding to null.
 8. **HTML keyboard review.** Open `docs/report-demo.html` and operate the theme control with only the keyboard. Record the browser and check visible focus in both themes. Add focus styling if needed.
 9. **Provider configuration errors.** Exercise a malformed `LLM_BASE_URL` via the CLI with a fake credential. Assert a nonzero exit and no credential in stderr.
-10. **Benchmark glossary.** Add worked examples to the benchmark documentation showing why 25/26 category matches and 23/25 file matches have different denominators. Keep generated results untouched.
+10. **Benchmark glossary.** Add worked examples to the benchmark documentation showing why the synthetic eval results for rules and the scripted mock show 25/26 category matches and 23/25 file matches have different denominators. Keep generated results untouched.

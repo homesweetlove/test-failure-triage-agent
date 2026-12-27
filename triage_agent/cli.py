@@ -18,7 +18,7 @@ from .redaction import redact, mask_secrets
 from .html_report import render_html
 from .report import render_json, render_markdown
 from .llm import MockLLM, OpenAICompatLLM
-from .tools import Toolbox
+from .tools import Toolbox, ToolError, _read_file
 from .verification import VerificationPolicy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,8 +64,13 @@ def make_llm(kind: str):
     return OpenAICompatLLM()
 
 
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        super().error(mask_secrets(message))
+
+
 def analyze_cli(argv):
-    parser = argparse.ArgumentParser(prog="triage_agent analyze", description="Analyze a log without running code.")
+    parser = _Parser(prog="triage_agent analyze", description="Analyze a log without running code.")
     parser.add_argument("--log", required=True, type=Path)
     parser.add_argument("--provider", choices=DEFAULTS, default="mock")
     parser.add_argument("--model")
@@ -73,7 +78,7 @@ def analyze_cli(argv):
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     try:
-        log = args.log.read_text(encoding="utf-8", errors="replace")
+        log = _read_file(args.log, log=True)
         provider = Provider(args.provider, model=args.model)
         result = provider.analyze(log)
         if args.format == "html":
@@ -88,7 +93,7 @@ def analyze_cli(argv):
             args.out.write_text(report, encoding="utf-8")
         else:
             print(report)
-    except (ProviderError, ValueError, OSError) as exc:
+    except (ProviderError, ToolError, ValueError, OSError) as exc:
         print(mask_secrets(str(exc)), file=sys.stderr)
         return 1
     return 0
@@ -98,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["analyze"]:
         return analyze_cli(argv[1:])
-    ap = argparse.ArgumentParser(epilog="Use triage_agent analyze --help for read-only log analysis.", prog="triage_agent", description="Trace test-failure triage with Sentry AI Agent Tracing.")
+    ap = _Parser(epilog="Use triage_agent analyze --help for read-only log analysis.", prog="triage_agent", description="Trace test-failure triage with Sentry AI Agent Tracing.")
     ap.add_argument("--scenario", choices=["buggy", "fixed"], default="fixed")
     ap.add_argument("--demo", action="store_true", help="run both scenarios with unsandboxed pytest on the bundled example")
     g = ap.add_mutually_exclusive_group()
@@ -118,6 +123,14 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("provide an existing --repo directory and --log file")
     if a.demo and (a.repo.resolve() != DEFAULT_REPO.resolve() or a.log.resolve() != DEFAULT_LOG.resolve()):
         ap.error("--demo is reserved for the bundled example")
+    try:
+        return _run(a, policy)
+    except (OSError, ValueError, ToolError) as exc:
+        print(mask_secrets(str(exc)), file=sys.stderr)
+        return 1
+
+
+def _run(a, policy):
     a.out.mkdir(parents=True, exist_ok=True)
 
     scenarios = ["buggy", "fixed"] if a.demo else [a.scenario]

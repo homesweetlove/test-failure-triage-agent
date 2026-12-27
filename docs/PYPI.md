@@ -1,6 +1,6 @@
 # PyPI preparation
 
-**Unpublished.** The working version is 0.3.0. Building distributions locally does not publish them.
+**Unpublished.** The working version is 0.4.0. Building distributions locally does not publish them.
 
 - [ ] Confirm ownership and availability of `test-failure-triage-agent`, project URLs and the approved publisher identity.
 - [ ] Check version consistency in `pyproject.toml`, `triage_agent/__init__.py` and release notes. Review license, dependencies and README rendering. Check relative links from PyPI.
