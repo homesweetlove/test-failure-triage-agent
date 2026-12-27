@@ -10,6 +10,8 @@ Diagnose failing pytest and Cargo test logs with a traced Python agent, then com
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/homesweetlove/test-failure-triage-agent/actions/workflows/tests.yml)
 
+![test-failure-triage-agent demo](docs/demo.gif)
+
 [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/) · [Local viewer](demo/trace_viewer.html) · No Sentry account or model API key required for the default demo.
 
 ## What It Does
