@@ -4,7 +4,7 @@
 
 [English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**운영 준비 상태 — 알파(0.4.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. GitHub 호스팅 러너에서 [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. 실제 LLM 호출과 실제 PR 댓글 작성은 아직 검증하지 않았습니다.
+**운영 준비 상태 — 알파(0.5.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. GitHub 호스팅 러너에서 [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. [로컬 모델 실험](docs/ADVICE.md)으로 조언 기능을 확인했습니다. 외부 모델 API와 실제 PR 댓글 작성은 미검증 상태입니다.
 
 ## 30초 빠른 시작
 
@@ -47,6 +47,16 @@ python3 -m triage_agent analyze --log examples/pytest_failure.log --provider moc
 
     false
 ```
+
+## 파서 판정을 유지하면서 모델 조언 받기
+
+기존 동작은 기본값인 `direct`로 유지합니다. `hybrid`는 실패 로그마다 모델에 설명을 요청하고, `selective`는 신뢰도가 낮거나 오류 유형이 불명확할 때만 요청합니다. 두 모드 모두 오류 유형과 소스 위치를 파서가 결정합니다. 모델 호출이 실패하면 파서 결과를 유지합니다. 아래 예시는 Ollama와 설치된 로컬 모델이 필요합니다.
+
+```bash
+python3 -m triage_agent analyze --log examples/pytest_failure.log --mode hybrid --provider ollama --model llama3.2
+```
+
+GitHub Action에서도 `mode`를 설정할 수 있습니다. JSON의 `advice`는 검증 전 제안입니다. [실행 방법과 CPU 실험 결과](docs/ADVICE.md)
 
 ## GitHub Actions
 
@@ -125,7 +135,7 @@ pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 �
 
 ## 벤치마크
 
-아래 정확도는 **규칙 기반 분류기**가 정답 범주와 일치한 비율입니다. API 키가 없어 **실제 LLM 벤치마크는 실행하지 않았습니다**. mock은 정해진 규칙에 따라 응답합니다.
+아래 정확도는 **규칙 기반 분류기**가 정답 범주와 일치한 비율입니다. 로컬 모델 실험에서는 조언 기능만 평가했습니다. mock은 정해진 규칙에 따라 응답합니다.
 
 ### 원본 실제 로그 105건
 

@@ -12,6 +12,7 @@ import textwrap
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from triage_agent.tools import _read_file
+from triage_agent.advice import diagnose
 from triage_agent.analysis import AnalysisResult
 from triage_agent.providers import Provider
 from triage_agent.redaction import mask_secrets, redact
@@ -59,11 +60,11 @@ def analyze(seconds):
     provider = Provider(os.getenv("INPUT_PROVIDER") or "mock", model=os.getenv("INPUT_MODEL"),
                         timeout=seconds, max_retries=0, max_cost=float(budget) if budget else None,
                         prices=tuple(map(float, prices.split(","))) if prices else None)
-    result = provider.analyze(log)
+    result, advice = diagnose(log, provider, os.getenv("INPUT_MODE") or "direct")
     if result:
         result = AnalysisResult.from_dict(redact(result.to_dict(), *secrets))
         result.verified = False
-    return result
+    return result, redact(advice, *secrets)
 
 
 def append(variable, text):
@@ -77,7 +78,7 @@ def deadline(*_):
 
 
 def main():
-    category, path = "unknown", ""
+    category, path, status = "unknown", "", "none"
     try:
         fmt = os.getenv("INPUT_REPORT_FORMAT") or "both"
         seconds = float(os.getenv("INPUT_TIMEOUT_MINUTES") or 5) * 60
@@ -86,9 +87,10 @@ def main():
         if hasattr(signal, "setitimer"):
             signal.signal(signal.SIGALRM, deadline)
             signal.setitimer(signal.ITIMER_REAL, seconds)
-        result = analyze(seconds)
+        result, advice = analyze(seconds)
+        status = advice["status"] if advice else "none"
         category = result.category if result else "none"
-        md, data = render_markdown(result), render_json(result)
+        md, data = render_markdown(result, advice=advice), render_json(result, advice=advice)
         directory = Path(tempfile.mkdtemp(prefix="triage-", dir=os.getenv("RUNNER_TEMP")))
         (directory / "report.md").write_text(md, encoding="utf-8")
         (directory / "report.json").write_text(data, encoding="utf-8")
@@ -111,7 +113,7 @@ def main():
         if hasattr(signal, "setitimer"):
             signal.setitimer(signal.ITIMER_REAL, 0)
         try:
-            append("GITHUB_OUTPUT", f"report-path={path}\ncategory={category}\nverified=false")
+            append("GITHUB_OUTPUT", f"report-path={path}\ncategory={category}\nverified=false\nadvice-status={status}")
         except OSError:
             print("Could not write action outputs.")
     return 0

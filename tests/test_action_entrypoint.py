@@ -103,3 +103,47 @@ def test_action_log_limit(tmp_path, extra):
     assert bool(outputs["report-path"]) == (extra == 0)
     assert ("unavailable" in summary) == (extra == 1)
     assert "Traceback" not in console
+
+
+@pytest.mark.parametrize("provider,status", [("mock", "disabled"), ("openai", "fallback")])
+def test_advice_output_and_report(tmp_path, provider, status):
+    outputs, text, console = invoke(tmp_path, "FAILED test_a.py::test_example - AssertionError",
+                                    INPUT_PROVIDER=provider, INPUT_MODE="hybrid")
+    assert outputs["category"] == "assertion_failure" and outputs["advice-status"] == status
+    assert "Model advice (unverified)" in text
+    doc = json.loads(Path(outputs["report-path"]).with_suffix(".json").read_text())
+    assert doc["advice"]["status"] == status and doc["verified"] is False
+    assert not console
+
+
+def test_hybrid_loopback(tmp_path):
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from threading import Thread
+    requests = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            requests.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            reply = {"explanation": "An unexpected value reached the assertion.",
+                     "next_step": "Inspect the expected count."}
+            message = {"content": json.dumps(reply)}
+            data = json.dumps({"choices": [{"message": message}]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+    with HTTPServer(("127.0.0.1", 0), Handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            outputs, text, _ = invoke(tmp_path, "FAILED test_a.py::test_x - AssertionError: token=hidden",
+                                      INPUT_PROVIDER="openai-compatible", INPUT_MODE="hybrid",
+                                      LLM_BASE_URL=f"http://127.0.0.1:{server.server_port}/v1")
+        finally:
+            server.shutdown()
+            worker.join()
+    assert len(requests) == 1 and "hidden" not in str(requests)
+    assert outputs["advice-status"] == "available"
+    assert "Inspect the expected count" in text
+    assert outputs["category"] == "assertion_failure"

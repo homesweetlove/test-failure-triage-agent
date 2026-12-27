@@ -62,7 +62,7 @@ def _benchmark(summary):
 
 
 def render_html(result: AnalysisResult | None, verification=None, benchmark=None, *,
-                stats=None, synthetic=False, log=None) -> str:
+                stats=None, synthetic=False, log=None, advice=None) -> str:
     """Pass verification from Toolbox.verify_patch separately from model output."""
     v = verification or {}
     stats = stats or {}
@@ -97,6 +97,11 @@ def render_html(result: AnalysisResult | None, verification=None, benchmark=None
             steps.append(v.get("reason") or ("Verification incomplete" if v else "Verification not run"))
     else:
         badge = ""
+    if result and advice is not None:
+        body += "<section><h2>Model advice (unverified)</h2>"
+        for key, value in advice.items():
+            body += f"<p>{_text(key.replace('_', ' ').capitalize())}</p><pre>{_text(value)}</pre>"
+        body += "</section>"
     if log is not None:
         body += f"<section><details><summary>Input log</summary><pre>{_text(log)}</pre></details></section>"
     usage = "No usage recorded"

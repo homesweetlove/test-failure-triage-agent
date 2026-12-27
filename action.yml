@@ -1,6 +1,9 @@
 name: Test failure triage agent
 description: Analyze a test log without executing repository code or verifying changes
 inputs:
+  mode:
+    description: "direct (original behavior), hybrid (rules plus model advice), or selective (uncertain cases only)"
+    default: direct
   provider:
     description: Analysis provider
     default: mock
@@ -23,6 +26,9 @@ inputs:
     description: Analysis time limit in minutes
     default: '5'
 outputs:
+  advice-status:
+    description: "available, fallback, skipped, disabled or none"
+    value: ${{ steps.triage.outputs.advice-status }}
   report-path:
     description: Primary report file (Markdown for both)
     value: ${{ steps.triage.outputs.report-path }}
@@ -41,6 +47,7 @@ runs:
     - id: triage
       shell: bash
       env:
+        INPUT_MODE: ${{ inputs.mode }}
         INPUT_PROVIDER: ${{ inputs.provider }}
         INPUT_MODEL: ${{ inputs.model }}
         INPUT_TEST_LOG: ${{ inputs.test-log }}
