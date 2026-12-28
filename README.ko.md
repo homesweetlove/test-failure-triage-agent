@@ -149,6 +149,10 @@ pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 �
 
 [2026-12-28 라이선스 검토](benchmark_real/README.md)에서 12건은 로그 본문을 제외하고 메타데이터와 정답만 남겼습니다. [현재 결과](benchmark_real/RESULTS.md)에서 규칙 기반 정확도는 **86.0% (80/93)**였습니다. 규칙에 mock을 추가해도 정확도는 같았습니다. **평가 대상과 분모가 달라 원본과 직접 비교할 수 없습니다.** `python3 benchmark_real/evaluate.py`는 본문이 있는 93건만 오프라인에서 평가합니다.
 
+### 공개 이슈 200건 추가 평가
+
+[추가 평가](benchmark_real/field/README.md)에서 기존 표본과 겹치지 않는 저장소 200곳의 이슈를 분석했습니다. 규칙 파서와 AI가 임시로 붙인 분류의 일치율은 수정 전후 모두 **171/200(85.5%)**였습니다. 이 표본은 출처·해시·분류 결과만 배포합니다. 수정 후 기존 두 표본의 일치 건수는 각각 **81/93**, **31/35**였습니다.
+
 ### 독립 평가용 실제 로그 35건 (holdout2)
 
 [holdout2](benchmark_real/holdout2/README.md)는 허용적 라이선스를 적용한 저장소의 2019–2021년 이슈에서 수집했습니다. 원본과 겹치는 저장소나 이슈 URL은 없습니다. 이 자료로 조정하지 않은 규칙의 정확도는 **88.6% (31/35)**였고, 구체적인 범주를 잘못 지정한 비율은 **11.4% (4/35)**였습니다. 표본이 작고 `resource_exhaustion`, `configuration_error`, `environment_mismatch`는 각각 0건입니다.

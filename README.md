@@ -145,7 +145,11 @@ Accuracy measures how often the **rule-based classifier** matched the labeled fa
 
 ### Publicly distributed subset · 93 real logs
 
-The [2026-12-28 license audit](benchmark_real/README.md) removed 12 log excerpts while retaining metadata and labels. [Current results](benchmark_real/RESULTS.md) show **86.0% rule-based accuracy (80/93)**. Adding the scripted mock gave the same score. **The case mix and denominator changed, so the scores are not directly comparable.** Run `python3 benchmark_real/evaluate.py` offline to evaluate only these 93 logs.
+The [2026-12-28 license audit](benchmark_real/README.md) removed 12 log excerpts while retaining metadata and labels. [Original subset results](benchmark_real/RESULTS.md) show **86.0% rule-based accuracy (80/93)**. Adding the scripted mock gave the same score. **The case mix and denominator changed, so the scores are not directly comparable.** Run `python3 benchmark_real/evaluate.py` offline to evaluate only these 93 logs.
+
+### Public issue panel · 200 additional cases
+
+[Field replay](benchmark_real/field/README.md) covers 200 new repositories. Rules matched **171/200 (85.5%)** provisional AI labels both before and after the parser fix. Only metadata and predictions are distributed for this panel. Replaying the earlier sets with the patch gave **81/93** and **31/35**.
 
 ### Independent holdout2 · 35 real logs
 
