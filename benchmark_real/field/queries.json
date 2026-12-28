@@ -1,0 +1,17 @@
+{
+  "00-py": "\"short test summary info\" \"FAILED\" pytest is:public type:issue in:body created:2023-01-01..2025-12-31",
+  "01-go": "\"--- FAIL:\" \"go test\" \"panic:\" is:public type:issue in:body created:2023-01-01..2025-12-31",
+  "02-rs": "\"test result: FAILED\" \"panicked at\" \"cargo test\" is:public type:issue in:body created:2023-01-01..2025-12-31",
+  "03-ts": "language:typescript \"Test Suites:\" \"Tests:\" \"FAIL\" jest is:public type:issue in:body created:2023-01-01..2025-12-31",
+  "04-js": "language:javascript \"Test Suites:\" \"failed\" jest is:public type:issue in:body created:2023-01-01..2025-12-31",
+  "05-py": "\"FAILED\" \"pytest\" \"test session starts\" \"Error\" is:public type:issue in:body created:2020-01-01..2022-12-31",
+  "06-go": "\"--- FAIL:\" \"go test\" \"expected\" \"actual\" is:public type:issue in:body created:2020-01-01..2022-12-31",
+  "07-rs": "\"test result: FAILED\" \"panicked at\" \"assertion failed\" is:public type:issue in:body created:2020-01-01..2022-12-31",
+  "08-ts": "language:typescript \"Test Files\" \"vitest\" \"FAIL\" is:public type:issue in:body created:2020-01-01..2022-12-31",
+  "09-js": "language:javascript \"Test suite failed to run\" \"FAIL\" is:public type:issue in:body created:2020-01-01..2022-12-31",
+  "10-ts": "language:typescript \"Test Suites\" \"failed to run\" \"jest\" is:public type:issue in:body created:2026-01-01..2026-10-31",
+  "11-js": "language:javascript \"Test Suites\" \"Expected\" \"Received\" \"jest\" is:public type:issue in:body created:2026-01-01..2026-10-31",
+  "12-go": "\"--- FAIL:\" \"panic: runtime error\" \"FAIL\" is:public type:issue in:body created:2026-01-01..2026-10-31",
+  "13-rs": "\"cargo test\" \"panicked at\" \"FAILED\" is:public type:issue in:body created:2026-01-01..2026-10-31",
+  "14-py": "\"pytest\" \"FAILED\" \"short test summary info\" is:public type:issue in:body created:2026-01-01..2026-10-31"
+}

@@ -4,6 +4,11 @@
 
 The working package version is 0.5.0. There is no v1 tag and v1.0.0 remains unreleased. Marketplace and PyPI publication are pending.
 
+### Parser and evaluation
+
+- Preserve pytest lookup, division and conversion exceptions raised during assertion evaluation. Read Rust panic details after masked paths.
+- Add a [200-repository panel](benchmark_real/field/README.md) with metadata-only replay. Agreement stayed at 171/200. The 10 generated CPU pilot failures improved from 7 to 10 matching categories on replay, including three expected unknowns. The five reused holdout cases stayed at 3/5.
+
 ### Added
 
 - Optional hybrid and selective advice for the CLI and Action. Structured model suggestions remain separate from parser findings. Added a local replay script and per-case CPU pilot metrics.

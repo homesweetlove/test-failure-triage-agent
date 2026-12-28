@@ -89,6 +89,10 @@ def parse_failure_log(text: str, framework: str = "auto") -> dict:
             msg = line.split("panicked at", 1)[1].strip()
             if frame:
                 msg = line[frame.end():].strip(": ") or (lines[i + 1].strip() if i + 1 < len(lines) else "")
+            elif re.search(r"\.rs:\d+:\d+:$", msg) and i + 1 < len(lines):
+                # Redacted paths (for example /home/<user>/...) need not
+                # match the path extractor to identify the next-line panic.
+                msg = lines[i + 1].strip()
             errors.append(("panic", msg))
         elif match := _ERROR.search(line):
             prefix = line[:match.start(1)].strip()
@@ -123,7 +127,17 @@ def parse_failure_log(text: str, framework: str = "auto") -> dict:
             category = specific
             error_type, message = kind, msg
         break
-    if category == "unknown":
+    # An exception raised while evaluating assert is not a failed comparison.
+    # Preserve the taxonomy when no specific category covers the exception.
+    last_exception = next(((k, m) for k, m in reversed(errors)
+                           if k.endswith(("Error", "Exception")) and m), None)
+    if (framework == "pytest" and last_exception
+            and last_exception[0] in ("KeyError", "ZeroDivisionError", "ValueError")
+            and category in ("unknown", "assertion_failure")
+            and len(failed) <= 1):
+        error_type, message = last_exception
+        category = "unknown"
+    elif category == "unknown":
         category = classify(text)
     elif re.search(_EXPLICIT_FLAKY, text, re.I) or (
         category == "assertion_failure" and re.search(_RULES["flaky_test"], text, re.I)
