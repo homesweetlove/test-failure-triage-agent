@@ -1,0 +1,61 @@
+number,model,id,target,prediction,status,reason,selective,cause,check,classification_s,advice_s,classification_tokens,advice_tokens,sha256
+1,q15,holdout2-py-004,assertion_failure,assertion_failure,available,,True,0,0,6.7693,6.9445,"[887, 11]","[531, 58]",3bbda9b97b509492b291240c7c6d410254b4b774074b18d0080873ee49cf3c60
+2,rules,py-08,timeout,timeout,rules,,False,1,0,,,,,960f73fad44e7f95d7eff32e1c65c43b4fc163301abca50bf2e81fa1eea8386c
+3,smol,py-02,index_error,index_error,fallback,invalid_response,False,0,0,2.4545,9.0127,"[254, 8]","[257, 143]",b1633299a02671f3b755ac41ef47a155c3f878c0929d4ccb36820318e43ced95
+4,rules,py-05,unknown,assertion_failure,rules,,False,1,0,,,,,673c2ff0fadbfdfbec4cd69bb91fb7d374326700d1c082e99f059466d8e5f1e6
+5,rules,holdout2-go-004,flaky_test,timeout,rules,,False,0,0,,,,,943742b6d460837aa5671ade43d735bd4b19e63da3b558a4d3432347ce709eb5
+6,qwen,py-07,import_error,import_error,available,,False,0,0,1.2322,4.2208,"[255, 7]","[336, 66]",8084c71af6a6d100a6a2c2c2583e6d52a5b99e71d741422831c2fcdf364609e8
+7,qwen,py-01,type_mismatch,type_mismatch,available,,False,0,0,1.4166,2.8785,"[226, 8]","[249, 45]",ed12ee69990fe969d20983fca44b60f8a9cd23ec750fd6cedabf351a8de34ae1
+8,qwen,holdout2-ts-004,null_reference,environment_mismatch,available,,False,1,0,1.8753,3.3776,"[493, 8]","[300, 51]",5be31c8b99a0254f545842f2ef8d2802616e7d72c8edd673b2973d8cedc19d2a
+9,q15,holdout2-js-004,assertion_failure,null_reference,available,,True,0,0,3.917,6.3056,"[523, 6]","[170, 95]",edf2c343f8f72c248b2ed9374a955d0b6e597ea25ac45f791ee0ec8a35a25289
+10,smol,py-04,assertion_failure,unknown,fallback,invalid_response,False,0,0,2.3273,9.2972,"[261, 6]","[270, 156]",73ca82f2befe160d5304dc562ad4461ba3a526dc7f10f574f0eb46d963d3c035
+11,rules,py-10,null_reference,null_reference,rules,,False,1,0,,,,,62958250f49a9e48ede3a165003f794e0d880e19db4037bd188eb91c804dc916
+12,rules,py-02,index_error,index_error,rules,,False,1,1,,,,,b1633299a02671f3b755ac41ef47a155c3f878c0929d4ccb36820318e43ced95
+13,rules,holdout2-js-004,assertion_failure,assertion_failure,rules,,True,0,0,,,,,edf2c343f8f72c248b2ed9374a955d0b6e597ea25ac45f791ee0ec8a35a25289
+14,rules,holdout2-rs-004,assertion_failure,assertion_failure,rules,,True,0,0,,,,,209c5d58cda7ff1ad95094d9426cb889f6c147deb2f3499869aea1ad70f4c3a2
+15,rules,py-03,null_reference,null_reference,rules,,False,1,0,,,,,c70a3f452dcad2ba15ddd300b150873a9b03dbf5b4a284e2a16d47483f758761
+16,smol,holdout2-rs-004,assertion_failure,invalid,available,,True,1,0,7.1959,6.7035,"[654, 12]","[333, 61]",209c5d58cda7ff1ad95094d9426cb889f6c147deb2f3499869aea1ad70f4c3a2
+17,q15,py-06,unknown,invalid,fallback,invalid_response,False,0,0,1.9836,4.9806,"[218, 11]","[235, 57]",68a5c7aec15583baf94064d2c6d14d5459f8f9f83c68b22b30288ae5766c0508
+18,smol,holdout2-js-004,assertion_failure,invalid,fallback,invalid_response,True,0,0,6.2211,5.3172,"[579, 10]","[186, 72]",edf2c343f8f72c248b2ed9374a955d0b6e597ea25ac45f791ee0ec8a35a25289
+19,smol,py-08,timeout,timeout,fallback,invalid_response,False,0,0,3.0358,6.5812,"[280, 10]","[205, 91]",960f73fad44e7f95d7eff32e1c65c43b4fc163301abca50bf2e81fa1eea8386c
+20,rules,py-04,assertion_failure,assertion_failure,rules,,False,1,0,,,,,73ca82f2befe160d5304dc562ad4461ba3a526dc7f10f574f0eb46d963d3c035
+21,qwen,holdout2-rs-004,assertion_failure,environment_mismatch,available,,True,0,0,2.2412,4.0221,"[525, 8]","[286, 44]",209c5d58cda7ff1ad95094d9426cb889f6c147deb2f3499869aea1ad70f4c3a2
+22,qwen,py-05,unknown,environment_mismatch,available,,False,0,0,1.0832,2.9699,"[214, 8]","[177, 51]",673c2ff0fadbfdfbec4cd69bb91fb7d374326700d1c082e99f059466d8e5f1e6
+23,q15,holdout2-rs-004,assertion_failure,assertion_failure,available,,True,1,0,3.944,5.314,"[525, 7]","[286, 57]",209c5d58cda7ff1ad95094d9426cb889f6c147deb2f3499869aea1ad70f4c3a2
+24,smol,py-09,unknown,unknown,available,,False,1,1,3.0584,6.2083,"[265, 6]","[282, 68]",a690d1f728e487a92c624e0fd94f1026da54915097f7da3f045681d240af70f1
+25,rules,py-06,unknown,assertion_failure,rules,,False,1,0,,,,,68a5c7aec15583baf94064d2c6d14d5459f8f9f83c68b22b30288ae5766c0508
+26,smol,py-05,unknown,unknown,fallback,invalid_response,False,0,0,2.031,4.8643,"[250, 6]","[190, 78]",673c2ff0fadbfdfbec4cd69bb91fb7d374326700d1c082e99f059466d8e5f1e6
+27,q15,py-01,type_mismatch,type_mismatch,available,,False,0,1,2.1804,4.7364,"[226, 11]","[249, 54]",ed12ee69990fe969d20983fca44b60f8a9cd23ec750fd6cedabf351a8de34ae1
+28,qwen,py-02,index_error,environment_mismatch,available,,False,1,0,1.2426,4.3869,"[218, 8]","[233, 79]",b1633299a02671f3b755ac41ef47a155c3f878c0929d4ccb36820318e43ced95
+29,qwen,py-04,assertion_failure,type_mismatch,available,,False,0,0,1.2413,4.2488,"[223, 8]","[244, 71]",73ca82f2befe160d5304dc562ad4461ba3a526dc7f10f574f0eb46d963d3c035
+30,q15,py-05,unknown,configuration_error,available,,False,0,0,1.7484,3.6131,"[214, 7]","[177, 42]",673c2ff0fadbfdfbec4cd69bb91fb7d374326700d1c082e99f059466d8e5f1e6
+31,qwen,holdout2-py-004,assertion_failure,environment_mismatch,available,,True,0,0,3.8575,5.2778,"[887, 8]","[531, 77]",3bbda9b97b509492b291240c7c6d410254b4b774074b18d0080873ee49cf3c60
+32,qwen,holdout2-js-004,assertion_failure,environment_mismatch,available,,True,0,0,2.8585,6.0185,"[523, 8]","[170, 110]",edf2c343f8f72c248b2ed9374a955d0b6e597ea25ac45f791ee0ec8a35a25289
+33,q15,holdout2-go-004,flaky_test,timeout,available,,False,1,0,2.2236,4.2038,"[315, 5]","[227, 52]",943742b6d460837aa5671ade43d735bd4b19e63da3b558a4d3432347ce709eb5
+34,qwen,py-06,unknown,timeout,available,,False,1,0,1.0432,2.8324,"[218, 6]","[235, 41]",68a5c7aec15583baf94064d2c6d14d5459f8f9f83c68b22b30288ae5766c0508
+35,rules,py-01,type_mismatch,type_mismatch,rules,,False,1,0,,,,,ed12ee69990fe969d20983fca44b60f8a9cd23ec750fd6cedabf351a8de34ae1
+36,q15,py-09,unknown,configuration_error,available,,False,1,1,1.9518,4.578,"[227, 10]","[256, 53]",a690d1f728e487a92c624e0fd94f1026da54915097f7da3f045681d240af70f1
+37,q15,py-08,timeout,timeout,available,,False,1,1,1.8735,5.349,"[241, 6]","[190, 74]",960f73fad44e7f95d7eff32e1c65c43b4fc163301abca50bf2e81fa1eea8386c
+38,rules,holdout2-py-004,assertion_failure,null_reference,rules,,True,0,0,,,,,3bbda9b97b509492b291240c7c6d410254b4b774074b18d0080873ee49cf3c60
+39,smol,py-10,null_reference,unknown,available,,False,1,1,3.0244,6.7939,"[274, 6]","[281, 83]",62958250f49a9e48ede3a165003f794e0d880e19db4037bd188eb91c804dc916
+40,q15,holdout2-ts-004,null_reference,null_reference,available,,False,0,0,3.6482,5.3914,"[493, 9]","[300, 54]",5be31c8b99a0254f545842f2ef8d2802616e7d72c8edd673b2973d8cedc19d2a
+41,rules,holdout2-ts-004,null_reference,null_reference,rules,,False,1,0,,,,,5be31c8b99a0254f545842f2ef8d2802616e7d72c8edd673b2973d8cedc19d2a
+42,q15,py-04,assertion_failure,assertion_failure,available,,False,1,1,1.9625,4.6822,"[223, 11]","[244, 52]",73ca82f2befe160d5304dc562ad4461ba3a526dc7f10f574f0eb46d963d3c035
+43,smol,holdout2-go-004,flaky_test,flaky_test,available,,False,1,0,3.5325,4.603,"[355, 8]","[244, 51]",943742b6d460837aa5671ade43d735bd4b19e63da3b558a4d3432347ce709eb5
+44,rules,py-07,import_error,import_error,rules,,False,1,0,,,,,8084c71af6a6d100a6a2c2c2583e6d52a5b99e71d741422831c2fcdf364609e8
+45,qwen,py-09,unknown,environment_mismatch,available,,False,0,0,1.1136,6.1727,"[227, 8]","[256, 113]",a690d1f728e487a92c624e0fd94f1026da54915097f7da3f045681d240af70f1
+46,qwen,py-08,timeout,timeout,available,,False,1,0,1.1637,3.2443,"[241, 6]","[190, 50]",960f73fad44e7f95d7eff32e1c65c43b4fc163301abca50bf2e81fa1eea8386c
+47,smol,py-03,null_reference,unknown,available,,False,1,0,2.3107,5.2268,"[263, 6]","[273, 65]",c70a3f452dcad2ba15ddd300b150873a9b03dbf5b4a284e2a16d47483f758761
+48,smol,holdout2-ts-004,null_reference,unknown,fallback,invalid_response,False,0,0,6.7508,12.2993,"[557, 8]","[347, 160]",5be31c8b99a0254f545842f2ef8d2802616e7d72c8edd673b2973d8cedc19d2a
+49,q15,py-07,import_error,import_error,available,,False,1,1,2.1029,6.1647,"[255, 10]","[336, 74]",8084c71af6a6d100a6a2c2c2583e6d52a5b99e71d741422831c2fcdf364609e8
+50,qwen,py-03,null_reference,environment_mismatch,available,,False,0,1,1.1225,4.6854,"[224, 8]","[247, 80]",c70a3f452dcad2ba15ddd300b150873a9b03dbf5b4a284e2a16d47483f758761
+51,rules,py-09,unknown,assertion_failure,rules,,False,1,0,,,,,a690d1f728e487a92c624e0fd94f1026da54915097f7da3f045681d240af70f1
+52,smol,py-07,import_error,import_error,fallback,invalid_response,False,0,0,2.9013,11.4495,"[302, 10]","[386, 160]",8084c71af6a6d100a6a2c2c2583e6d52a5b99e71d741422831c2fcdf364609e8
+53,q15,py-10,null_reference,null_reference,available,,False,1,1,2.2086,5.4064,"[236, 10]","[257, 69]",62958250f49a9e48ede3a165003f794e0d880e19db4037bd188eb91c804dc916
+54,smol,py-01,type_mismatch,unknown,available,,False,0,0,2.7316,6.2727,"[262, 6]","[280, 78]",ed12ee69990fe969d20983fca44b60f8a9cd23ec750fd6cedabf351a8de34ae1
+55,qwen,holdout2-go-004,flaky_test,flaky_test,available,,False,1,0,1.7354,3.1557,"[315, 8]","[227, 49]",943742b6d460837aa5671ade43d735bd4b19e63da3b558a4d3432347ce709eb5
+56,smol,holdout2-py-004,assertion_failure,unknown,available,,True,0,0,12.4216,14.4118,"[1093, 8]","[648, 134]",3bbda9b97b509492b291240c7c6d410254b4b774074b18d0080873ee49cf3c60
+57,qwen,py-10,null_reference,environment_mismatch,available,,False,0,0,1.2018,3.9701,"[236, 8]","[257, 59]",62958250f49a9e48ede3a165003f794e0d880e19db4037bd188eb91c804dc916
+58,q15,py-02,index_error,index_error,available,,False,0,0,1.8006,4.5939,"[218, 7]","[233, 58]",b1633299a02671f3b755ac41ef47a155c3f878c0929d4ccb36820318e43ced95
+59,smol,py-06,unknown,unknown,available,,False,0,1,2.09,4.9642,"[253, 6]","[262, 59]",68a5c7aec15583baf94064d2c6d14d5459f8f9f83c68b22b30288ae5766c0508
+60,q15,py-03,null_reference,null_reference,available,,False,1,1,1.8979,5.2681,"[224, 7]","[247, 64]",c70a3f452dcad2ba15ddd300b150873a9b03dbf5b4a284e2a16d47483f758761

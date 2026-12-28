@@ -1,0 +1,242 @@
+[
+  {
+    "number": 2,
+    "id": "py-08",
+    "explanation": "TimeoutError: request exceeded 5s",
+    "next_step": "Identify the blocked operation and check its termination conditions."
+  },
+  {
+    "number": 3,
+    "id": "py-02",
+    "explanation": null,
+    "next_step": null
+  },
+  {
+    "number": 4,
+    "id": "py-05",
+    "explanation": "KeyError: 'retry'",
+    "next_step": "Compare actual and expected values against the test contract."
+  },
+  {
+    "number": 6,
+    "id": "py-07",
+    "explanation": "The error occurred because the 'squareroot' function was not found in the 'math' module. This can happen if the 'math' module is not installed or not properly imported.",
+    "next_step": "Inspect and check the 'math' module to ensure it is correctly installed and imported."
+  },
+  {
+    "number": 7,
+    "id": "py-01",
+    "explanation": "in one sentence explain why that operation failed",
+    "next_step": "inspect and check the variable or file where the error occurred and verify the type of the values and types used in the operation."
+  },
+  {
+    "number": 10,
+    "id": "py-04",
+    "explanation": null,
+    "next_step": null
+  },
+  {
+    "number": 11,
+    "id": "py-10",
+    "explanation": "AttributeError: 'NoneType' object has no attribute 'upper'",
+    "next_step": "Trace where the missing value originates and check the expected null handling."
+  },
+  {
+    "number": 12,
+    "id": "py-02",
+    "explanation": "IndexError: list index out of range",
+    "next_step": "Compare the requested index with the collection length at the failing frame."
+  },
+  {
+    "number": 15,
+    "id": "py-03",
+    "explanation": "AttributeError: 'NoneType' object has no attribute 'get'",
+    "next_step": "Trace where the missing value originates and check the expected null handling."
+  },
+  {
+    "number": 17,
+    "id": "py-06",
+    "explanation": null,
+    "next_step": null
+  },
+  {
+    "number": 19,
+    "id": "py-08",
+    "explanation": null,
+    "next_step": null
+  },
+  {
+    "number": 20,
+    "id": "py-04",
+    "explanation": "assertion: E   assert 5 == 6",
+    "next_step": "Compare actual and expected values against the test contract."
+  },
+  {
+    "number": 22,
+    "id": "py-05",
+    "explanation": "The assertion `config['retry'] == 3` failed because the value was not 3.",
+    "next_step": "Inspect and check the value of `config['retry']` to ensure it is indeed 3."
+  },
+  {
+    "number": 24,
+    "id": "py-09",
+    "explanation": "The '12ms' value in the 'text' variable is not a valid integer. It is a string that cannot be converted to an integer using the int() function with a base of 10.",
+    "next_step": "Check the 'text' variable for any non-integer values."
+  },
+  {
+    "number": 25,
+    "id": "py-06",
+    "explanation": "ZeroDivisionError: division by zero",
+    "next_step": "Compare actual and expected values against the test contract."
+  },
+  {
+    "number": 26,
+    "id": "py-05",
+    "explanation": null,
+    "next_step": null
+  },
+  {
+    "number": 27,
+    "id": "py-01",
+    "explanation": "The operation failed because the type of the 'port' variable is an integer, but it is being concatenated with a string.",
+    "next_step": "Check the type of 'port' variable and ensure it is an integer."
+  },
+  {
+    "number": 28,
+    "id": "py-02",
+    "explanation": "In the test case 'test_case_2', the list index '2' is out of range. This error occurs because the list index is trying to access an element that does not exist in the list.",
+    "next_step": "Inspect and check the code for any potential issues related to list indexing and ensure that the list is properly initialized before accessing its elements."
+  },
+  {
+    "number": 29,
+    "id": "py-04",
+    "explanation": "The assertion `assert sum(items) == 6` failed because the value of `items` is not a list or a tuple, and the sum of the elements in the list is not 6.",
+    "next_step": "Inspect and check the value of `items` and ensure it is a list or a tuple."
+  },
+  {
+    "number": 30,
+    "id": "py-05",
+    "explanation": "The assertion failed because the value of 'retry' in the config dictionary is not 3.",
+    "next_step": "Check the value of 'retry' in the config dictionary."
+  },
+  {
+    "number": 34,
+    "id": "py-06",
+    "explanation": "A division by zero error occurred because the denominator (count) was zero.",
+    "next_step": "Inspect and check the code for any potential issues related to division by zero."
+  },
+  {
+    "number": 35,
+    "id": "py-01",
+    "explanation": "TypeError: can only concatenate str (not \"...",
+    "next_step": "Check the failing operation and the types supplied by its caller."
+  },
+  {
+    "number": 36,
+    "id": "py-09",
+    "explanation": "The assertion failed because the string '12ms' cannot be converted to an integer with base 10.",
+    "next_step": "Check the value of `text` in the test case function `test_case_9`."
+  },
+  {
+    "number": 37,
+    "id": "py-08",
+    "explanation": "The `elapsed` variable is being compared to a `limit` of 5, but the `elapsed` value is 8, which exceeds the 5-second limit. This is causing the `TimeoutError` to be raised.",
+    "next_step": "Check the value of `elapsed` and `limit` variables."
+  },
+  {
+    "number": 39,
+    "id": "py-10",
+    "explanation": "The 'NoneType' object has no attribute 'upper' because the 'name' key in the payload dictionary is being set to None, which is a special type in Python that has no attributes.",
+    "next_step": "Check the payload dictionary for any incorrect or unexpected values. Specifically, verify that the 'name' key is not None and that its value is a string."
+  },
+  {
+    "number": 42,
+    "id": "py-04",
+    "explanation": "The assertion failed because the sum of the list [2, 3] is 5, not 6.",
+    "next_step": "Check the list [2, 3] and verify that it contains the correct elements."
+  },
+  {
+    "number": 44,
+    "id": "py-07",
+    "explanation": "ImportError: cannot import name 'squareroo...",
+    "next_step": "Check the import path and installed modules in the test environment."
+  },
+  {
+    "number": 45,
+    "id": "py-09",
+    "explanation": "The operation failed because the input value '12ms' is not a valid integer. The value should be an integer, and the operation attempted to convert a string to an integer using the base 10, which is not allowed. To fix this, ensure that the input value is an integer before attempting to convert it to an integer using the base 10.",
+    "next_step": "Inspect and check the input value to ensure it is an integer before attempting to convert it to an integer using the base 10."
+  },
+  {
+    "number": 46,
+    "id": "py-08",
+    "explanation": "The operation was interrupted due to a timeout, with the reason being that the request exceeded 5 seconds.",
+    "next_step": "Inspect and check the context to identify the specific variable or file that is causing the timeout."
+  },
+  {
+    "number": 47,
+    "id": "py-03",
+    "explanation": "The 'get' method was called on a 'NoneType' object, which has no 'get' method. Check if the 'name' attribute exists in the 'user' object.",
+    "next_step": "Check if the 'name' attribute exists in the 'user' object."
+  },
+  {
+    "number": 49,
+    "id": "py-07",
+    "explanation": "The import statement attempted to import the 'squareroot' function from the 'math' module, but the 'squareroot' function does not exist in the 'math' module.",
+    "next_step": "Check the spelling of the function name 'squareroot' and ensure it is correctly imported from the 'math' module."
+  },
+  {
+    "number": 50,
+    "id": "py-03",
+    "explanation": "In the test case 'test_case_3', the 'get' method on the 'user' object is called with a NoneType, which is not allowed. This results in an AttributeError.",
+    "next_step": "Inspect and check the 'user' object to ensure it has a 'get' method and verify the value of 'name' is 'Ann'."
+  },
+  {
+    "number": 51,
+    "id": "py-09",
+    "explanation": "ValueError: invalid literal for int() with base 10: '12ms'",
+    "next_step": "Compare actual and expected values against the test contract."
+  },
+  {
+    "number": 52,
+    "id": "py-07",
+    "explanation": null,
+    "next_step": null
+  },
+  {
+    "number": 53,
+    "id": "py-10",
+    "explanation": "The test is attempting to call the `upper()` method on a `NoneType` object, which does not have an `upper()` method.",
+    "next_step": "Check the value of `payload['name']` to ensure it is not `None` before calling `upper()` on it."
+  },
+  {
+    "number": 54,
+    "id": "py-01",
+    "explanation": "The 'port' variable is an integer, but the 'port + 1' operation is expecting a string. To fix this, you need to convert the integer to a string before concatenating.",
+    "next_step": "Check the 'port' variable and ensure it is a string before concatenating it with the 'port + 1' value."
+  },
+  {
+    "number": 57,
+    "id": "py-10",
+    "explanation": "In the test case, the payload object is `NoneType` and the `upper` method is not available on `NoneType` objects.",
+    "next_step": "Inspect and check the `upper` method for `NoneType` objects in the payload object."
+  },
+  {
+    "number": 58,
+    "id": "py-02",
+    "explanation": "The test attempted to access the 2nd element of the `names` list, but the list is empty, resulting in an IndexError.",
+    "next_step": "Check the `names` list to ensure it contains at least 2 elements."
+  },
+  {
+    "number": 59,
+    "id": "py-06",
+    "explanation": "The test case failed because the 'count' variable was not defined, causing a ZeroDivisionError.",
+    "next_step": "Check the 'count' variable in the 'test_case_6' test case to ensure it is defined and not zero."
+  },
+  {
+    "number": 60,
+    "id": "py-03",
+    "explanation": "The test_case_3 function attempted to call the 'get' method on a 'NoneType' object, which does not have the 'get' method.",
+    "next_step": "Check the 'user' object to ensure it is not None before calling 'get'."
+  }
+]
