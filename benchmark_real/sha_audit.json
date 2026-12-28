@@ -1,0 +1,924 @@
+{
+ "audit_date": "2026-12-28",
+ "scope": "Recover the original commit SHA (the commit the failure was reported at) for cases where source.commit_sha was null (103/105).",
+ "method": [
+  "Searched issue title/body for SHA patterns: explicit Commit:/SHA/revision/main-at/checkout/version statements, commit/blob/tree links, short SHAs in version strings, and linked GitHub Actions runs. Bodies were taken from the collector's cached GitHub Search API responses and then re-verified live: every adopted case's issue was fetched unauthenticated via GET https://api.github.com/repos/{owner}/{repo}/issues/{n} and the stated SHA/run id confirmed present in the current title/body (48/48).",
+  "Short SHAs were expanded only via https://github.com/{repo}/commit/{short}, which redirects to the full SHA; full SHAs were verified to resolve as commit pages in the source repo (HTTP 200). No SHA was guessed or borrowed from a sibling case.",
+  "Where the body linked a failing Actions run, head_sha was taken from unauthenticated GET https://api.github.com/repos/{owner}/{repo}/actions/runs/{id}. For pull_request/merge_group events head_sha can be the synthetic merge commit CI tested; those cases are noted.",
+  "Not adopted: blob permalinks that merely pin referenced code, commits in other repos (dependencies, repro repos, toolchain version hashes), ambiguous log-internal hashes, deleted Actions runs (404), and stated commits that no longer resolve. Fixing-PR / timeline merge commits were not adopted as the 'original' commit, since they postdate the failure."
+ ],
+ "summary": {
+  "with_commit_sha_before": 2,
+  "newly_recovered": 48,
+  "with_commit_sha_after": 50,
+  "total_cases": 105,
+  "not_recovered": 55
+ },
+ "existing_before_audit": [
+  {
+   "id": "real-rs-013",
+   "repo": "isitlive/pica",
+   "commit_sha": "3a8cc5304902bf9de362b6541613c2f90ad2e428",
+   "note": "Set by the collector from the first commit link in the body. That link is the locked upstream anomalyco/rune commit, not a commit in isitlive/pica; retained and flagged here rather than silently changed. The body also links the upstream latest commit fe9b5cfd... and the bisect-introduced commit 1061fc74...."
+  },
+  {
+   "id": "real-ts-004",
+   "repo": "bugsnag/bugsnag-js",
+   "commit_sha": "88125081b62822a64e37bceae653b86744851102",
+   "note": "Set by the collector; body states 'Commit: 88125081...' on branch next. Verified consistent with the audit criteria."
+  }
+ ],
+ "recovered": [
+  {
+   "id": "real-go-001",
+   "repo": "3xDevOps/cloudfield",
+   "commit_sha": "52537c41317cc52201a21ef964824bba0c4ca8a8",
+   "stated_as": "52537c4131",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/3xDevOps/cloudfield/issues/2791",
+    "issue_api_url": "https://api.github.com/repos/3xDevOps/cloudfield/issues/2791",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "_access_test.go` (lines 86 and 133) fail intermittently, on `main` at 52537c4131 as well as on branches. ``` --- FAIL: TestConnectorTurnCannotCallAcc",
+    "commit_url": "https://github.com/3xDevOps/cloudfield/commit/52537c41317cc52201a21ef964824bba0c4ca8a8",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-003",
+   "repo": "ClickHouse/ch-go",
+   "commit_sha": "d9ee203084e4e630b10e8fc2af1a6203e7be69ab",
+   "stated_as": "d9ee203",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/ClickHouse/ch-go/issues/1265",
+    "issue_api_url": "https://api.github.com/repos/ClickHouse/ch-go/issues/1265",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "s `--timeout 30m`. Its `-race` job shows the same duration: on `main` d9ee203, `proto` took 321.5 s with `-race` and 51.8 s without it ([run 458190",
+    "commit_url": "https://github.com/ClickHouse/ch-go/commit/d9ee203084e4e630b10e8fc2af1a6203e7be69ab",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-004",
+   "repo": "ClickHouse/ch-go",
+   "commit_sha": "745d45b6998dfb4333cb11511bedbe19ba56fb03",
+   "stated_as": "745d45b6998dfb4333cb11511bedbe19ba56fb03",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/ClickHouse/ch-go/issues/1319",
+    "issue_api_url": "https://api.github.com/repos/ClickHouse/ch-go/issues/1319",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "r line ([`cht/log.go:83-88`](https://github.com/ClickHouse/ch-go/blob/745d45b6998dfb4333cb11511bedbe19ba56fb03/cht/log.go#L83-L88)). On a longer line, `Scan` returns `false` (`bufi",
+    "commit_url": "https://github.com/ClickHouse/ch-go/commit/745d45b6998dfb4333cb11511bedbe19ba56fb03",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-008",
+   "repo": "argoproj/argo-workflows",
+   "commit_sha": "8f575eb7ae40d50c9bccc5d106e6c777d1c9c24d",
+   "stated_as": "8f575eb7ae40d50c9bccc5d106e6c777d1c9c24d",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/argoproj/argo-workflows/issues/18285",
+    "issue_api_url": "https://api.github.com/repos/argoproj/argo-workflows/issues/18285",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "EEE-754 Floats (`NaN`, `+Inf`, `-Inf`, `Infinity`) - **Commit SHA:** `8f575eb7ae40d50c9bccc5d106e6c777d1c9c24d` - **File Path:** `util/env/env.go` - **Line Numbers:** `74-86` (sp",
+    "commit_url": "https://github.com/argoproj/argo-workflows/commit/8f575eb7ae40d50c9bccc5d106e6c777d1c9c24d",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-009",
+   "repo": "bhanuprakaash/reef-bot",
+   "commit_sha": "62cbba17d4cece8f1f055fd07d3b173ba7b590fe",
+   "stated_as": "62cbba1",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/bhanuprakaash/reef-bot/issues/433",
+    "issue_api_url": "https://api.github.com/repos/bhanuprakaash/reef-bot/issues/433",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "`, then passed on one rerun with no edit (`scripts/gotest`). Commit: 62cbba1 Load at the failure: ` 7:12 up 16 mins, 1 user, load averages: 8.77",
+    "commit_url": "https://github.com/bhanuprakaash/reef-bot/commit/62cbba17d4cece8f1f055fd07d3b173ba7b590fe",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-010",
+   "repo": "cockroachdb/pebble",
+   "commit_sha": "cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d",
+   "stated_as": "cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/cockroachdb/pebble/issues/6292",
+    "issue_api_url": "https://api.github.com/repos/cockroachdb/pebble/issues/6292",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "rnal/rangekey/rangekey.go` (`decodeVarstring`, lines 413–422, commit `cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d`), only `n <= 0` is checked before slicing `data[n : n+int(l)]` and `",
+    "commit_url": "https://github.com/cockroachdb/pebble/commit/cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-011",
+   "repo": "cockroachdb/pebble",
+   "commit_sha": "cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d",
+   "stated_as": "cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/cockroachdb/pebble/issues/6293",
+    "issue_api_url": "https://api.github.com/repos/cockroachdb/pebble/issues/6293",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "nternal/rangekey/rangekey.go` (`DecodeEndKey`, lines 326–331, commit `cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d`), the bounds check computes `uint64(n)+v >= uint64(len(data))`. When",
+    "commit_url": "https://github.com/cockroachdb/pebble/commit/cc74a0dc6fc2cc5f6009e608d2debcc4f0c1ae8d",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-012",
+   "repo": "cortexproject/cortex",
+   "commit_sha": "03ca7acb2b6d9b02ee0a518a5635b4441bff127b",
+   "stated_as": "actions run 47970196417",
+   "method": "failing Actions run linked in issue body; head_sha from api.github.com/repos/{repo}/actions/runs/{id}",
+   "evidence": {
+    "issue_url": "https://github.com/cortexproject/cortex/issues/8007",
+    "issue_api_url": "https://api.github.com/repos/cortexproject/cortex/issues/8007",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "79. Failed job: https://github.com/cortexproject/cortex/actions/runs/47970196417/job/147156785100 <details> <summary>Log excerpt</summary> ``` 02:29",
+    "actions_run_api_url": "https://api.github.com/repos/cortexproject/cortex/actions/runs/47970196417",
+    "actions_run_html_url": "https://github.com/cortexproject/cortex/actions/runs/47970196417",
+    "run_head_branch": "discardedseries-stop-trackers",
+    "run_event": "pull_request",
+    "run_conclusion": "failure"
+   },
+   "note": "Actions run head_sha adopted; event=pull_request, so head_sha may be the synthetic PR merge commit that CI tested."
+  },
+  {
+   "id": "real-go-013",
+   "repo": "elastic/beats",
+   "commit_sha": "8a94602860729db5c86eaf01ddb5eb8a78dd9d37",
+   "stated_as": "8a94602860729db5c86eaf01ddb5eb8a78dd9d37",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/elastic/beats/issues/31736",
+    "issue_api_url": "https://api.github.com/repos/elastic/beats/issues/31736",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "ns/Beats%2Fbeats%2Fmain/detail/main/500/ * **PR:** None * **Commit:** 8a94602860729db5c86eaf01ddb5eb8a78dd9d37 ### Error details ``` Failed ``` ### Stack Trace ``` === RUN Te",
+    "commit_url": "https://github.com/elastic/beats/commit/8a94602860729db5c86eaf01ddb5eb8a78dd9d37",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-016",
+   "repo": "goccy/go-yaml",
+   "commit_sha": "edee2f91616c6d73112a13e7c0dbde72ce938877",
+   "stated_as": "edee2f91616c6d73112a13e7c0dbde72ce938877",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/goccy/go-yaml/issues/1059",
+    "issue_api_url": "https://api.github.com/repos/goccy/go-yaml/issues/1059",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "n Exported `ErrUnsupported*PositionType` Functions - **Commit SHA:** `edee2f91616c6d73112a13e7c0dbde72ce938877` - **File Path:** `error.go` - **Line Numbers:** `32-42` (`ErrUnsup",
+    "commit_url": "https://github.com/goccy/go-yaml/commit/edee2f91616c6d73112a13e7c0dbde72ce938877",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-017",
+   "repo": "goreleaser/goreleaser",
+   "commit_sha": "a086113c26b60d595d4794ade83f8842ea30b421",
+   "stated_as": "a086113c26b60d595d4794ade83f8842ea30b421",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/goreleaser/goreleaser/issues/7456",
+    "issue_api_url": "https://api.github.com/repos/goreleaser/goreleaser/issues/7456",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "ics with nil pointer dereference when opts.Target is nil **Commit:** `a086113c26b60d595d4794ade83f8842ea30b421` **Location:** `internal/tmpl/tmpl.go:219-248` (`WithBuildOptions` /",
+    "commit_url": "https://github.com/goreleaser/goreleaser/commit/a086113c26b60d595d4794ade83f8842ea30b421",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-go-018",
+   "repo": "version-fox/vfox",
+   "commit_sha": "e965305cc60831ec44207d55bf4f6f70614feb53",
+   "stated_as": "e965305",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/version-fox/vfox/issues/1185",
+    "issue_api_url": "https://api.github.com/repos/version-fox/vfox/issues/1185",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "y address or nil pointer dereference` ## Version vfox 1.1.1 and main (e965305). Both pin gopher-lua v1.1.1 (`go.mod:35`), as does every release tag",
+    "commit_url": "https://github.com/version-fox/vfox/commit/e965305cc60831ec44207d55bf4f6f70614feb53",
+    "commit_page_status": 200
+   },
+   "note": "Adopted vfox main e965305; other SHAs in body are gopher-lua (dependency) commits, not adopted."
+  },
+  {
+   "id": "real-go-019",
+   "repo": "vitessio/vitess",
+   "commit_sha": "3363176f6ad24e90dcdf9f316c1d57dbff6a29a5",
+   "stated_as": "3363176f6ad24e90dcdf9f316c1d57dbff6a29a5",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/vitessio/vitess/issues/14697",
+    "issue_api_url": "https://api.github.com/repos/vitessio/vitess/issues/14697",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "t: TestMaxLifetime FAIL ``` ### Binary Version ```sh `3363176f6ad24e90dcdf9f316c1d57dbff6a29a5` ```",
+    "commit_url": "https://github.com/vitessio/vitess/commit/3363176f6ad24e90dcdf9f316c1d57dbff6a29a5",
+    "commit_page_status": 200
+   },
+   "note": "Full SHA given as the binary version in the issue template; resolves in vitessio/vitess."
+  },
+  {
+   "id": "real-go-020",
+   "repo": "wagoodman/dive",
+   "commit_sha": "a998451ea66676a37ec7fe690e0256db0f839004",
+   "stated_as": "a998451ea66676a37ec7fe690e0256db0f839004",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/wagoodman/dive/issues/756",
+    "issue_api_url": "https://api.github.com/repos/wagoodman/dive/issues/756",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "anic When `Analyze` Is Called with a `nil` Context - **Commit SHA:** `a998451ea66676a37ec7fe690e0256db0f839004` - **File Path:** `dive/analysis.go` - **Line Numbers:** `64-70`, `",
+    "commit_url": "https://github.com/wagoodman/dive/commit/a998451ea66676a37ec7fe690e0256db0f839004",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-js-002",
+   "repo": "Heroic-Games-Launcher/HeroicGamesLauncher",
+   "commit_sha": "f2fc3e3ce294c1d9adfa4b810de5dd558e969342",
+   "stated_as": "f2fc3e3",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/6309",
+    "issue_api_url": "https://api.github.com/repos/Heroic-Games-Launcher/HeroicGamesLauncher/issues/6309",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "pm test` (jest --runInBand) on a clean checkout of tag v3.0.0-beta.3 (f2fc3e3) fails: 2 suites failed, 161 passed; 5 tests failed, 1107 passed. Fou",
+    "commit_url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/commit/f2fc3e3ce294c1d9adfa4b810de5dd558e969342",
+    "commit_page_status": 200
+   },
+   "note": "Commit of tag v3.0.0-beta.3 as stated in body; clean-checkout test failure reported at that tag."
+  },
+  {
+   "id": "real-js-003",
+   "repo": "MichaelLeeHobbs/dcmtk.js",
+   "commit_sha": "4725e5dee563a214705a0017456f2335fde69ca8",
+   "stated_as": "4725e5d",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/MichaelLeeHobbs/dcmtk.js/issues/66",
+    "issue_api_url": "https://api.github.com/repos/MichaelLeeHobbs/dcmtk.js/issues/66",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "ounds and fail when the machine is busy. On a loaded Windows host at `4725e5d` (`main`), the full `pnpm run test` failed 4 of 2422 tests. Re-runnin",
+    "commit_url": "https://github.com/MichaelLeeHobbs/dcmtk.js/commit/4725e5dee563a214705a0017456f2335fde69ca8",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-js-005",
+   "repo": "bldrs-ai/conway",
+   "commit_sha": "8804e1995e4c3f6995ab80f29350e7acba25a001",
+   "stated_as": "8804e199",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/bldrs-ai/conway/issues/770",
+    "issue_api_url": "https://api.github.com/repos/bldrs-ai/conway/issues/770",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "happens In a 4-vCPU / 15 GB cloud container, `yarn test` on `main` (8804e199) fails with one suite that never runs. Every test that does run passe",
+    "commit_url": "https://github.com/bldrs-ai/conway/commit/8804e1995e4c3f6995ab80f29350e7acba25a001",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-js-010",
+   "repo": "jessealama/decimal128",
+   "commit_sha": "66a0909717894af09b3c613d77668f329dfceaf4",
+   "stated_as": "66a0909717894af09b3c613d77668f329dfceaf4",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/jessealama/decimal128/issues/94",
+    "issue_api_url": "https://api.github.com/repos/jessealama/decimal128/issues/94",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "st ## Reproduce checkout to today's latest ```sh git checkout 66a0909717894af09b3c613d77668f329dfceaf4 npm i ``` ```sh npm test ```",
+    "commit_url": "https://github.com/jessealama/decimal128/commit/66a0909717894af09b3c613d77668f329dfceaf4",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-js-012",
+   "repo": "linagora/cozy-client",
+   "commit_sha": "0619509d0618d695c92265c1f0cfecba3225aeb6",
+   "stated_as": "0619509d",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/linagora/cozy-client/issues/1818",
+    "issue_api_url": "https://api.github.com/repos/linagora/cozy-client/issues/1818",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "ifests and account identifiers), found after 27 executions, on commit 0619509d. --- _Found by twake-fuzz (coverage-guided fuzzing), scenario `15-ko",
+    "commit_url": "https://github.com/linagora/cozy-client/commit/0619509d0618d695c92265c1f0cfecba3225aeb6",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-js-013",
+   "repo": "linagora/cozy-client",
+   "commit_sha": "0619509d0618d695c92265c1f0cfecba3225aeb6",
+   "stated_as": "0619509d",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/linagora/cozy-client/issues/1825",
+    "issue_api_url": "https://api.github.com/repos/linagora/cozy-client/issues/1825",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "rs, trigger messages and app labels), found in a 900 s run, on commit 0619509d. --- _Found by twake-fuzz (coverage-guided fuzzing), scenario `16-ko",
+    "commit_url": "https://github.com/linagora/cozy-client/commit/0619509d0618d695c92265c1f0cfecba3225aeb6",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-js-015",
+   "repo": "nativewind/nativewind",
+   "commit_sha": "90fc768e6afd400e0ef0c47c4cd2bfb12ea98d9d",
+   "stated_as": "90fc768e6afd400e0ef0c47c4cd2bfb12ea98d9d",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/nativewind/nativewind/issues/1878",
+    "issue_api_url": "https://api.github.com/repos/nativewind/nativewind/issues/1878",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "[`src/test-utils.tsx`](https://github.com/nativewind/nativewind/blob/90fc768e6afd400e0ef0c47c4cd2bfb12ea98d9d/src/test-utils.tsx#L133-L158) collects the class names to compile wit",
+    "commit_url": "https://github.com/nativewind/nativewind/commit/90fc768e6afd400e0ef0c47c4cd2bfb12ea98d9d",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-js-018",
+   "repo": "sandeep-miriyala/AIHACK",
+   "commit_sha": "ce2dab659e427d3691a906b0a9c8cad6dadb8007",
+   "stated_as": "actions run 41170892310",
+   "method": "failing Actions run linked in issue body; head_sha from api.github.com/repos/{repo}/actions/runs/{id}",
+   "evidence": {
+    "issue_url": "https://github.com/sandeep-miriyala/AIHACK/issues/3",
+    "issue_api_url": "https://api.github.com/repos/sandeep-miriyala/AIHACK/issues/3",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "` [Run log](https://github.com/sandeepmiriyala03/AIHACK/actions/runs/41170892310)",
+    "actions_run_api_url": "https://api.github.com/repos/sandeepmiriyala03/AIHACK/actions/runs/41170892310",
+    "actions_run_html_url": "https://github.com/sandeep-miriyala/AIHACK/actions/runs/41170892310",
+    "run_head_branch": "master",
+    "run_event": "workflow_dispatch",
+    "run_conclusion": "failure"
+   },
+   "note": "Run linked under sandeepmiriyala03/AIHACK (account since renamed to sandeep-miriyala); head_sha from that run adopted."
+  },
+  {
+   "id": "real-py-004",
+   "repo": "Comfy-Org/ComfyUI",
+   "commit_sha": "cab5f4e13b83c58482cd514afb22ca925e117638",
+   "stated_as": "cab5f4e13",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/Comfy-Org/ComfyUI/issues/17977",
+    "issue_api_url": "https://api.github.com/repos/Comfy-Org/ComfyUI/issues/17977",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "bytearray, not NoneType ``` ### Other - Tested on ComfyUI v0.46.3 (cab5f4e13), Windows 11, Python 3.12, `--cpu --disable-all-custom-nodes`. The sa",
+    "commit_url": "https://github.com/Comfy-Org/ComfyUI/commit/cab5f4e13b83c58482cd514afb22ca925e117638",
+    "commit_page_status": 200
+   },
+   "note": "Adopted the tested release commit cab5f4e13 (v0.46.3); body also mentions master 0d0e105 with the same code, not adopted."
+  },
+  {
+   "id": "real-py-007",
+   "repo": "Virus7976/Reelsift",
+   "commit_sha": "d5b61e44a0bb6fcc537784f19e9470722d08c8e9",
+   "stated_as": "actions run 51686657886",
+   "method": "failing Actions run linked in issue body; head_sha from api.github.com/repos/{repo}/actions/runs/{id}",
+   "evidence": {
+    "issue_url": "https://github.com/Virus7976/Reelsift/issues/76",
+    "issue_api_url": "https://api.github.com/repos/Virus7976/Reelsift/issues/76",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": ".7.0 failed in run https://github.com/Virus7976/Reelsift/actions/runs/51686657886. Error lines: ``` 39:E IndexError: pop from empty list 41:test",
+    "actions_run_api_url": "https://api.github.com/repos/Virus7976/Reelsift/actions/runs/51686657886",
+    "actions_run_html_url": "https://github.com/Virus7976/Reelsift/actions/runs/51686657886",
+    "run_head_branch": "v1.7.0",
+    "run_event": "push",
+    "run_conclusion": "failure"
+   },
+   "note": "Release run head_sha (tag v1.7.0) adopted."
+  },
+  {
+   "id": "real-py-008",
+   "repo": "darnitdevorg/darnit",
+   "commit_sha": "322628525840b6b1940f1aaf731812ff1e459493",
+   "stated_as": "3226285",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/darnitdevorg/darnit/issues/1043",
+    "issue_api_url": "https://api.github.com/repos/darnitdevorg/darnit/issues/1043",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "code filenames are also left unencoded. ## Environment - Revision: `3226285` (upstream main) - Python: 3.12.13 - OS: macOS 26.5.2 ## Additional",
+    "commit_url": "https://github.com/darnitdevorg/darnit/commit/322628525840b6b1940f1aaf731812ff1e459493",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-py-009",
+   "repo": "darnitdevorg/darnit",
+   "commit_sha": "322628525840b6b1940f1aaf731812ff1e459493",
+   "stated_as": "3226285",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/darnitdevorg/darnit/issues/1044",
+    "issue_api_url": "https://api.github.com/repos/darnitdevorg/darnit/issues/1044",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "EADME, and `README.md` when one exists. ## Environment - Revision: `3226285` (upstream main) - Python: 3.12.13 - OS: macOS 26.5.2 ## Additional",
+    "commit_url": "https://github.com/darnitdevorg/darnit/commit/322628525840b6b1940f1aaf731812ff1e459493",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-py-010",
+   "repo": "decompteam/decompdecomp",
+   "commit_sha": "fc03e59dbdf38f51cf2fc1776cca7e07d5eb39ac",
+   "stated_as": "fc03e59",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/decompteam/decompdecomp/issues/319",
+    "issue_api_url": "https://api.github.com/repos/decompteam/decompdecomp/issues/319",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "il ### What happened The Windows job failed on my fork's `main` at `fc03e59` (1.0.10-alpha.3). Upstream's run of the same commit passed, so it se",
+    "commit_url": "https://github.com/decompteam/decompdecomp/commit/fc03e59dbdf38f51cf2fc1776cca7e07d5eb39ac",
+    "commit_page_status": 200
+   },
+   "note": "Body says the failure was on the reporter's fork main at fc03e59 and upstream ran the same commit; the commit resolves in the upstream repo."
+  },
+  {
+   "id": "real-py-013",
+   "repo": "gbtweilai-star/GBT-V9",
+   "commit_sha": "959720de127b93697862fa4a17cb2d3b0c1da991",
+   "stated_as": "actions run 37443471089",
+   "method": "failing Actions run linked in issue body; head_sha from api.github.com/repos/{repo}/actions/runs/{id}",
+   "evidence": {
+    "issue_url": "https://github.com/gbtweilai-star/GBT-V9/issues/1",
+    "issue_api_url": "https://api.github.com/repos/gbtweilai-star/GBT-V9/issues/1",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "act run failed: https://github.com/gbtweilai-star/GBT-V9/actions/runs/37443471089 Failing test count: 0 ### Failing tests ```text No JUnit reports we",
+    "actions_run_api_url": "https://api.github.com/repos/gbtweilai-star/GBT-V9/actions/runs/37443471089",
+    "actions_run_html_url": "https://github.com/gbtweilai-star/GBT-V9/actions/runs/37443471089",
+    "run_head_branch": "main",
+    "run_event": "schedule",
+    "run_conclusion": "failure"
+   }
+  },
+  {
+   "id": "real-py-015",
+   "repo": "iossifovlab/gain",
+   "commit_sha": "62f00532ad0f87bb4a87e8e9fa489d6b35382ab6",
+   "stated_as": "62f00532a",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/iossifovlab/gain/issues/1449",
+    "issue_api_url": "https://api.github.com/repos/iossifovlab/gain/issues/1449",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "regression `#166` (green) and `#167` (red) ran the **same** commit, 62f00532a. The 3.12 and 3.13 cells of #167 passed. This is a flake in the guard",
+    "commit_url": "https://github.com/iossifovlab/gain/commit/62f00532ad0f87bb4a87e8e9fa489d6b35382ab6",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-py-017",
+   "repo": "jmorrison-juniper/MistHelper",
+   "commit_sha": "6be1d947ab3293c89781cd94511dcdfeb3cd2a9e",
+   "stated_as": "6be1d947ab3293c89781cd94511dcdfeb3cd2a9e",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/jmorrison-juniper/MistHelper/issues/5740",
+    "issue_api_url": "https://api.github.com/repos/jmorrison-juniper/MistHelper/issues/5740",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "profile HTTP status ### MistHelper Version Local #4713 candidate on `6be1d947ab3293c89781cd94511dcdfeb3cd2a9e`. ### Environment Local (Windows), Python 3.15.2. All SDK responses",
+    "commit_url": "https://github.com/jmorrison-juniper/MistHelper/commit/6be1d947ab3293c89781cd94511dcdfeb3cd2a9e",
+    "commit_page_status": 200
+   },
+   "note": "Body: local candidate on this full SHA; the commit resolves in the repo (commit page HTTP 200)."
+  },
+  {
+   "id": "real-py-018",
+   "repo": "kubeedge/ianvs",
+   "commit_sha": "f3f69d20dc8d7f0c39087f4cf938ec61afb89e99",
+   "stated_as": "f3f69d2",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/kubeedge/ianvs/issues/1081",
+    "issue_api_url": "https://api.github.com/repos/kubeedge/ianvs/issues/1081",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "ent: Ubuntu 22.04 (WSL2), Python 3.10.12, `ianvs` `0.3.0` on `main` (`f3f69d2`). - Affected lines: `core/cmd/benchmarking.py` lines 31–36 and 48–53",
+    "commit_url": "https://github.com/kubeedge/ianvs/commit/f3f69d20dc8d7f0c39087f4cf938ec61afb89e99",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-py-030",
+   "repo": "zigpy/bellows",
+   "commit_sha": "5293dcb158676dc456ce6d716de263c2d440ba93",
+   "stated_as": "5293dcb158676dc456ce6d716de263c2d440ba93",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/zigpy/bellows/issues/810",
+    "issue_api_url": "https://api.github.com/repos/zigpy/bellows/issues/810",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "bellows/config/\\_\\_init\\_\\_.py](https://github.com/zigpy/bellows/blob/5293dcb158676dc456ce6d716de263c2d440ba93/bellows/config/__init__.py#L31): `vol.Optional(CONF_PARAM_MAX_WATCHDO",
+    "commit_url": "https://github.com/zigpy/bellows/commit/5293dcb158676dc456ce6d716de263c2d440ba93",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-rs-001",
+   "repo": "LunchBox951/pokeemerald-rs",
+   "commit_sha": "9729208cd7603fae58546ab34d3e86c8e300fd4a",
+   "stated_as": "9729208cd760",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/LunchBox951/pokeemerald-rs/issues/4594",
+    "issue_api_url": "https://api.github.com/repos/LunchBox951/pokeemerald-rs/issues/4594",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "tes/pokeemerald-rs/src/overworld/grass/tests.rs, detached worktree at 9729208cd760; nothing committed, worktree removed afterwards): +#[test] +fn a_dis",
+    "commit_url": "https://github.com/LunchBox951/pokeemerald-rs/commit/9729208cd7603fae58546ab34d3e86c8e300fd4a",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-rs-003",
+   "repo": "Sixteen1-6/eileen",
+   "commit_sha": "0efc83b297e6e7e000baa126861d1d1c5ba7f420",
+   "stated_as": "0efc83b297e6",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/Sixteen1-6/eileen/issues/1191",
+    "issue_api_url": "https://api.github.com/repos/Sixteen1-6/eileen/issues/1191",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "Tests that fail now and then CI failed on `main` at [`0efc83b297e6`](https://github.com/Sixteen1-6/eileen/actions/runs/51701862671) on 2",
+    "commit_url": "https://github.com/Sixteen1-6/eileen/commit/0efc83b297e6e7e000baa126861d1d1c5ba7f420",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-rs-004",
+   "repo": "Styxiasy/Liquid-Hud",
+   "commit_sha": "d6475a43588e6c743002e5aaf5867ad1f750506a",
+   "stated_as": "d6475a43588e6c743002e5aaf5867ad1f750506a",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/Styxiasy/Liquid-Hud/issues/20",
+    "issue_api_url": "https://api.github.com/repos/Styxiasy/Liquid-Hud/issues/20",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "[build] failure - d6475a4 Automatic build report for commit d6475a43588e6c743002e5aaf5867ad1f750506a. - Outcome: **failure** - Run: https://github.com/Styxiasy/amd-liqui",
+    "commit_url": "https://github.com/Styxiasy/Liquid-Hud/commit/d6475a43588e6c743002e5aaf5867ad1f750506a",
+    "commit_page_status": 200
+   },
+   "note": "Build-report issue for this commit; linked run is under Styxiasy/amd-liquid-hud, but the commit resolves in Styxiasy/Liquid-Hud."
+  },
+  {
+   "id": "real-rs-005",
+   "repo": "agent-of-empires/agent-of-empires",
+   "commit_sha": "e85e53b2b85d3d4f642b86d130aa2f0e04c205d5",
+   "stated_as": "e85e53b",
+   "method": "short SHA stated in issue body + linked Actions run head_sha (api.github.com/repos/{repo}/actions/runs/{id})",
+   "evidence": {
+    "issue_url": "https://github.com/agent-of-empires/agent-of-empires/issues/7591",
+    "issue_api_url": "https://api.github.com/repos/agent-of-empires/agent-of-empires/issues/7591",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "ns/50661852528/job/156329205724 (Cargo Test (macos), 2026-12-20, head e85e53b) Error excerpt: ``` thread 'cli::runtime_read::pack_tests::all_recor",
+    "actions_run_api_url": "https://api.github.com/repos/agent-of-empires/agent-of-empires/actions/runs/50661852528",
+    "actions_run_html_url": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/50661852528",
+    "run_head_branch": "feat/plugin-page-terminal-row",
+    "run_event": "pull_request"
+   },
+   "note": "Short head e85e53b stated in body did not resolve as a commit page (404, likely PR-head/merge commit); the linked Actions run's head_sha e85e53b2... starts with the stated short SHA, cross-confirming it."
+  },
+  {
+   "id": "real-rs-007",
+   "repo": "clap-rs/clap",
+   "commit_sha": "275db34ea9ac56b0f07bba784ab77a535bb492cc",
+   "stated_as": "275db34ea9ac56b0f07bba784ab77a535bb492cc",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/clap-rs/clap/issues/6639",
+    "issue_api_url": "https://api.github.com/repos/clap-rs/clap/issues/6639",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "rc/util/flat_map.rs` (`Entry::or_insert_with`, lines 167–176, commit `275db34ea9ac56b0f07bba784ab77a535bb492cc`), `entry.v.keys.push(entry.key)` runs before calling `default()`. If",
+    "commit_url": "https://github.com/clap-rs/clap/commit/275db34ea9ac56b0f07bba784ab77a535bb492cc",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-rs-012",
+   "repo": "giong-run/Giong",
+   "commit_sha": "e90b513e2d9a12f43bfea680fb15b5389dd71c13",
+   "stated_as": "actions run 52162534772",
+   "method": "failing Actions run linked in issue body; head_sha from api.github.com/repos/{repo}/actions/runs/{id}",
+   "evidence": {
+    "issue_url": "https://github.com/giong-run/Giong/issues/1298",
+    "issue_api_url": "https://api.github.com/repos/giong-run/Giong/issues/1298",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "queue Merge-queue run https://github.com/giong-run/Giong/actions/runs/52162534772, testing #1291 on top of `main` and the pull requests ahead of it: -",
+    "actions_run_api_url": "https://api.github.com/repos/giong-run/Giong/actions/runs/52162534772",
+    "actions_run_html_url": "https://github.com/giong-run/Giong/actions/runs/52162534772",
+    "run_head_branch": "gh-readonly-queue/main/pr-1291-55ac578cb8efafcf4416e0f212f8490055a828a7",
+    "run_event": "merge_group",
+    "run_conclusion": "cancelled"
+   },
+   "note": "Actions run head_sha adopted; event=merge_group, so head_sha is the merge-queue commit CI tested, not a commit on main."
+  },
+  {
+   "id": "real-rs-014",
+   "repo": "isonomic-org/isonomic-desktop",
+   "commit_sha": "b7865b47e222049cf1a4b44ea4dbb415f7917eb0",
+   "stated_as": "actions run 51754699627",
+   "method": "failing Actions run linked in issue body; head_sha from api.github.com/repos/{repo}/actions/runs/{id}",
+   "evidence": {
+    "issue_url": "https://github.com/isonomic-org/isonomic-desktop/issues/231",
+    "issue_api_url": "https://api.github.com/repos/isonomic-org/isonomic-desktop/issues/231",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "ce Run: https://github.com/isonomic-org/isonomic-desktop/actions/runs/51754699627 ``` error[E0433]: cannot find `unix` in `os` --> xtask\\src\\c",
+    "actions_run_api_url": "https://api.github.com/repos/isonomic-org/isonomic-desktop/actions/runs/51754699627",
+    "actions_run_html_url": "https://github.com/isonomic-org/isonomic-desktop/actions/runs/51754699627",
+    "run_head_branch": "main",
+    "run_event": "schedule",
+    "run_conclusion": "failure"
+   }
+  },
+  {
+   "id": "real-ts-001",
+   "repo": "GauravKarakoti/SecureFlow",
+   "commit_sha": "d60a2c64c2e8ce16e22eb62cc4523adf159960fe",
+   "stated_as": "d60a2c64",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/GauravKarakoti/SecureFlow/issues/3152",
+    "issue_api_url": "https://api.github.com/repos/GauravKarakoti/SecureFlow/issues/3152",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "`, `gate-config.test.ts`, and `npm run typecheck` to fail on `main` (`d60a2c64`). ## Expected behavior - `src/lib/rules/ansible-serverless-rules.ts",
+    "commit_url": "https://github.com/GauravKarakoti/SecureFlow/commit/d60a2c64c2e8ce16e22eb62cc4523adf159960fe",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-ts-002",
+   "repo": "GauravKarakoti/SecureFlow",
+   "commit_sha": "d60a2c64c2e8ce16e22eb62cc4523adf159960fe",
+   "stated_as": "d60a2c64",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/GauravKarakoti/SecureFlow/issues/3155",
+    "issue_api_url": "https://api.github.com/repos/GauravKarakoti/SecureFlow/issues/3155",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": ".comment-format.test.ts`, `scripts/start-worker.test.ts`) on `main` (`d60a2c64`). ## Expected behavior - Commit email checks do not trigger duplica",
+    "commit_url": "https://github.com/GauravKarakoti/SecureFlow/commit/d60a2c64c2e8ce16e22eb62cc4523adf159960fe",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-ts-003",
+   "repo": "accordproject/template-engine",
+   "commit_sha": "6dc5b02f796bc14a028ddd88e9ef4ddfb2e14344",
+   "stated_as": "6dc5b02",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/accordproject/template-engine/issues/246",
+    "issue_api_url": "https://api.github.com/repos/accordproject/template-engine/issues/246",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "es, 16 GB RAM - Node v24.22.1, npm 11.19.1 - Jest 29.7.0 - `main` at `6dc5b02` ### Possible fixes I'd like to open a PR for this and would welcom",
+    "commit_url": "https://github.com/accordproject/template-engine/commit/6dc5b02f796bc14a028ddd88e9ef4ddfb2e14344",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-ts-005",
+   "repo": "desagencydes-rgb/TimeLAB-showcase",
+   "commit_sha": "90e80838dd7cf294f1ec4f92a4164fe45c5f78af",
+   "stated_as": "90e8083",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/15",
+    "issue_api_url": "https://api.github.com/repos/desagencydes-rgb/TimeLAB-showcase/issues/15",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "o reproduce 1. On Windows 10, check out `TimeLAB-showcase` at commit `90e8083` and install with `pnpm install --frozen-lockfile`. 2. Start the loca",
+    "commit_url": "https://github.com/desagencydes-rgb/TimeLAB-showcase/commit/90e80838dd7cf294f1ec4f92a4164fe45c5f78af",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-ts-008",
+   "repo": "khiyarusa/Atomia",
+   "commit_sha": "55db7e704d8c7566ca898eceaad282dcf5416e4c",
+   "stated_as": "55db7e704d8c7566ca898eceaad282dcf5416e4c",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/khiyarusa/Atomia/issues/26",
+    "issue_api_url": "https://api.github.com/repos/khiyarusa/Atomia/issues/26",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "CI failure 55db7e7 Commit: 55db7e704d8c7566ca898eceaad282dcf5416e4c ### ci-typecheck.log ``` > atomia@1.0.0 typecheck > tsc --noEmit -p",
+    "commit_url": "https://github.com/khiyarusa/Atomia/commit/55db7e704d8c7566ca898eceaad282dcf5416e4c",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-ts-009",
+   "repo": "khiyarusa/Atomia",
+   "commit_sha": "d61828c47bea47e1319dc86e860448cc95da6bb8",
+   "stated_as": "d61828c47bea47e1319dc86e860448cc95da6bb8",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/khiyarusa/Atomia/issues/40",
+    "issue_api_url": "https://api.github.com/repos/khiyarusa/Atomia/issues/40",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "CI failure d61828c Commit: d61828c47bea47e1319dc86e860448cc95da6bb8 ### ci-typecheck.log ``` > atomia@2.0.0 typecheck > tsc --noEmit -p",
+    "commit_url": "https://github.com/khiyarusa/Atomia/commit/d61828c47bea47e1319dc86e860448cc95da6bb8",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-ts-011",
+   "repo": "mxs2/urbanize",
+   "commit_sha": "22ebb212f9941d845253338c87e7a7d20b358590",
+   "stated_as": "22ebb21",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/mxs2/urbanize/issues/47",
+    "issue_api_url": "https://api.github.com/repos/mxs2/urbanize/issues/47",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "hou (evento `workflow_dispatch`, branch `demo/metricas-falha`, commit 22ebb21). - **Unitários (mobile):** 0 falha(s) de 11 — job `success` - **API",
+    "commit_url": "https://github.com/mxs2/urbanize/commit/22ebb212f9941d845253338c87e7a7d20b358590",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-ts-012",
+   "repo": "nativewind/react-native-css",
+   "commit_sha": "2421ea77da52e5d241d0e4c2cbe50dcddcc7a7be",
+   "stated_as": "2421ea7",
+   "method": "short SHA stated in issue body/title, expanded via github.com/{repo}/commit/{short} redirect to the full SHA",
+   "evidence": {
+    "issue_url": "https://github.com/nativewind/react-native-css/issues/539",
+    "issue_api_url": "https://api.github.com/repos/nativewind/react-native-css/issues/539",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "receives still needs censoring here. ### Library version `main` at 2421ea7 (`0.0.0-nightly.2421ea7`) ### Environment info ```shell System: O",
+    "commit_url": "https://github.com/nativewind/react-native-css/commit/2421ea77da52e5d241d0e4c2cbe50dcddcc7a7be",
+    "commit_page_status": 200
+   }
+  },
+  {
+   "id": "real-ts-013",
+   "repo": "nativewind/react-native-css",
+   "commit_sha": "2421ea77da52e5d241d0e4c2cbe50dcddcc7a7be",
+   "stated_as": "2421ea77da52e5d241d0e4c2cbe50dcddcc7a7be",
+   "method": "full SHA stated in issue body/title; existence verified via commit page",
+   "evidence": {
+    "issue_url": "https://github.com/nativewind/react-native-css/issues/541",
+    "issue_api_url": "https://api.github.com/repos/nativewind/react-native-css/issues/541",
+    "live_issue_body_contains_stated": true,
+    "evidence_snippet": "WhereComponents`](https://github.com/nativewind/react-native-css/blob/2421ea77da52e5d241d0e4c2cbe50dcddcc7a7be/src/compiler/selector-builder.ts#L352) turns each `:is()` or `:where(",
+    "commit_url": "https://github.com/nativewind/react-native-css/commit/2421ea77da52e5d241d0e4c2cbe50dcddcc7a7be",
+    "commit_page_status": 200
+   }
+  }
+ ],
+ "candidates_not_adopted": [
+  {
+   "id": "real-go-002",
+   "candidate": "actions runs 31918722121 / 31921330459",
+   "reason": "Link text and href name different runs; their head_shas differ (ec183e4f... pull_request/failure vs 50f85f2a... main/schedule/success), so the failing commit cannot be determined without guessing."
+  },
+  {
+   "id": "real-go-005",
+   "candidate": "c719394656791416263f8bddee2165aa01221d83",
+   "reason": "Only a blob permalink pinning referenced code; body does not state it is the commit the failure occurred at."
+  },
+  {
+   "id": "real-go-007",
+   "candidate": "da0a110c1a5afb8cfa810282485d3dc5181040ee",
+   "reason": "Commit in a different repo (kilianc/base-golang repro), not the source repo."
+  },
+  {
+   "id": "real-js-006",
+   "candidate": "61050e9 (jestjs/jest)",
+   "reason": "Blob permalink in upstream jestjs/jest; issue repo is cherenkov/jest and body does not state a failure commit."
+  },
+  {
+   "id": "real-js-007",
+   "candidate": "61050e9 (jestjs/jest)",
+   "reason": "Blob permalink in upstream jestjs/jest; issue repo is cherenkov/jest and body does not state a failure commit."
+  },
+  {
+   "id": "real-js-016",
+   "candidate": "actions run 7771214636",
+   "reason": "Run lookup via API returned 404 (run deleted/expired); head_sha not recoverable."
+  },
+  {
+   "id": "real-js-019",
+   "candidate": "20ac5d3736811c98421f864f267745771b86fc8f",
+   "reason": "Only a blob permalink pinning a referenced line; not stated as the failure commit."
+  },
+  {
+   "id": "real-js-020",
+   "candidate": "82a37174990e31eaec609887a0ec262f06b454dd",
+   "reason": "Commit in a different repo (vuejs/component-compiler-utils), not the source repo."
+  },
+  {
+   "id": "real-py-002",
+   "candidate": "fd0a342133bb3f111435b2cb272483b35ce1f88a",
+   "reason": "'Exception in commit <sha>' inside application log output; what the SHA identifies (app build vs a domain object) is ambiguous."
+  },
+  {
+   "id": "real-py-016",
+   "candidate": "f7ddc0ba3",
+   "reason": "Stated source commit on an unreleased branch; commit page returns 404 in the repo today (likely force-pushed/deleted), so the full SHA cannot be recovered without guessing."
+  },
+  {
+   "id": "real-py-020",
+   "candidate": "17a26249",
+   "reason": "Commit of a CI run in a different repo (Lillecarl/nanopynix), not the source repo."
+  },
+  {
+   "id": "real-py-026",
+   "candidate": "3326071",
+   "reason": "EVE data version number, not a git commit."
+  },
+  {
+   "id": "real-rs-008",
+   "candidate": "4f0afb6111c5763c041156b6695165aefd254a63",
+   "reason": "Only a blob permalink pinning referenced code; not stated as the failure commit."
+  },
+  {
+   "id": "real-rs-017",
+   "candidate": "646bb8409b143093219faff19f3a685b874109d6",
+   "reason": "rustc toolchain commit-hash from --version output, not a rust-clippy repo commit."
+  },
+  {
+   "id": "real-rs-018",
+   "candidate": "646bb8409b143093219faff19f3a685b874109d6",
+   "reason": "rustc toolchain commit-hash from --version output, not a rust-clippy repo commit."
+  },
+  {
+   "id": "real-ts-006",
+   "candidate": "actions run 3211121002",
+   "reason": "Run lookup via API returned 404 (old run deleted/expired); head_sha not recoverable."
+  }
+ ],
+ "not_recovered_ids": [
+  "real-go-002",
+  "real-go-005",
+  "real-go-006",
+  "real-go-007",
+  "real-go-014",
+  "real-go-015",
+  "real-js-001",
+  "real-js-004",
+  "real-js-006",
+  "real-js-007",
+  "real-js-008",
+  "real-js-009",
+  "real-js-011",
+  "real-js-014",
+  "real-js-016",
+  "real-js-017",
+  "real-js-019",
+  "real-js-020",
+  "real-py-001",
+  "real-py-002",
+  "real-py-003",
+  "real-py-005",
+  "real-py-006",
+  "real-py-011",
+  "real-py-012",
+  "real-py-014",
+  "real-py-016",
+  "real-py-019",
+  "real-py-020",
+  "real-py-021",
+  "real-py-022",
+  "real-py-023",
+  "real-py-024",
+  "real-py-025",
+  "real-py-026",
+  "real-py-027",
+  "real-py-028",
+  "real-py-029",
+  "real-rs-002",
+  "real-rs-006",
+  "real-rs-008",
+  "real-rs-009",
+  "real-rs-010",
+  "real-rs-011",
+  "real-rs-015",
+  "real-rs-016",
+  "real-rs-017",
+  "real-rs-018",
+  "real-rs-019",
+  "real-rs-020",
+  "real-ts-006",
+  "real-ts-007",
+  "real-ts-010",
+  "real-ts-014",
+  "real-ts-015"
+ ]
+}

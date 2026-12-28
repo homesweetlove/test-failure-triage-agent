@@ -1,0 +1,467 @@
+{
+ "audit_date": "2026-12-28",
+ "scope": "20 cases whose repo license was unknown (12) or NOASSERTION (8) at collection, plus a redistribution assessment of all 105 cases.",
+ "disclaimer": "This audit is a good-faith engineering assessment, not legal advice. License identification is as of the audit date; repos can relicense or add LICENSE files later.",
+ "method": [
+  "Unauthenticated GET https://api.github.com/repos/{owner}/{repo}/license for each of the 18 distinct repos; where it returned a file, the LICENSE/copyright text was read and classified manually (GitHub NOASSERTION means its classifier could not match the text, not that no license exists).",
+  "Where the license endpoint returned 404, the public repo page (root tree + rendered README) was checked for LICENSE/COPYING/NOTICE files and license sections, and package manifests (package.json, Cargo.toml) were checked for license fields.",
+  "No authenticated requests were used for license identification."
+ ],
+ "issue_text_caveat": "Copyright in an issue body belongs in the first instance to the poster, not to the repo. A repo's software license covers the repo's code and does not by itself license issue text; GitHub's terms grant GitHub (and, for public repos, other GitHub users for viewing/forking within GitHub) certain rights, which is not a general redistribution grant for a standalone dataset. The excerpts kept here are short, factual test-runner output snippets, truncated, redacted, and kept with per-case source attribution for benchmarking; the redistribution assessment below therefore rests on (a) the repo license where it applies to the material, and (b) the short/factual/attributed nature of the excerpt. That residual risk applies to every tier, including permissive and copyleft, and is the reason cases with no clear grant at all had their log text removed rather than kept on the same rationale.",
+ "redistribution_assessment_all_105": {
+  "license_counts_after_audit": {
+   "AGPL-3.0": 6,
+   "Apache-2.0": 24,
+   "Apache-2.0 / Elastic-2.0 (path-dependent)": 1,
+   "BSD-2-Clause": 1,
+   "BSD-3-Clause": 4,
+   "CC-BY-NC-SA-4.0": 2,
+   "GPL-2.0": 2,
+   "GPL-3.0": 8,
+   "GPL-3.0-or-later (source) / CC0-1.0 (assets)": 1,
+   "LGPL-2.1": 1,
+   "MIT": 45,
+   "MIT (mixed per-file; see license_audit.json)": 1,
+   "unknown": 9
+  },
+  "tier_counts": {
+   "copyleft": 18,
+   "mixed_path_dependent_source_available": 1,
+   "permissive": 75,
+   "restrictive_noncommercial_sharealike": 2,
+   "unknown_no_grant": 9
+  },
+  "tiers": {
+   "permissive": {
+    "count": 75,
+    "assessment": "MIT/Apache-2.0/BSD-family grants permit copying and redistribution subject to retaining copyright/license notices. Excerpts kept with per-case license id + source URL as attribution/notice. See issue_text_caveat for the residual poster-copyright point."
+   },
+   "copyleft": {
+    "count": 18,
+    "assessment": "GPL/AGPL/LGPL grants permit redistribution subject to copyleft conditions (license text, notices, source availability, and for AGPL network-use terms where they apply). Excerpts are kept with per-case license id + source attribution and are NOT relicensed under this project's Apache-2.0 license; anyone redistributing the dataset must honour the copyleft terms for any excerpt that is covered material, and should not assume the dataset as a whole is Apache-2.0. See issue_text_caveat."
+   },
+   "restrictive_noncommercial_sharealike": {
+    "count": 2,
+    "assessment": "CC BY-NC-SA 4.0 (MistHelper): NonCommercial + ShareAlike. Incompatible with unrestricted public redistribution; log text removed."
+   },
+   "mixed_path_dependent_source_available": {
+    "count": 1,
+    "assessment": "elastic/beats: Apache-2.0 outside x-pack, Elastic License (source-available, restricted) inside x-pack. Which terms cover this excerpt cannot be determined; log text removed."
+   },
+   "unknown_no_grant": {
+    "count": 9,
+    "assessment": "No license grant found after recheck (one repo, pokeemerald-rs, intentionally ships no license). Default copyright; log text removed."
+   }
+  }
+ },
+ "summary": {
+  "reinvestigated_cases": 20,
+  "reinvestigated_repos": 18,
+  "license_resolved_cases": 11,
+  "still_unknown_cases": 9,
+  "log_removed_cases": 12,
+  "log_kept_of_reinvestigated": 8
+ },
+ "cases": [
+  {
+   "id": "real-go-009",
+   "repo": "bhanuprakaash/reef-bot",
+   "source_url": "https://github.com/bhanuprakaash/reef-bot/issues/433",
+   "previous_license": "unknown",
+   "found_license": "unknown (no license found)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/bhanuprakaash/reef-bot/license",
+    "https://github.com/bhanuprakaash/reef-bot",
+    "https://github.com/bhanuprakaash/reef-bot/blob/HEAD/package.json"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE/COPYING/NOTICE in repo tree; README has no license section; package.json has no license field (and is marked private).",
+   "redistribution_assessment": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-go-013",
+   "repo": "elastic/beats",
+   "source_url": "https://github.com/elastic/beats/issues/31736",
+   "previous_license": "NOASSERTION",
+   "found_license": "Apache-2.0 outside x-pack / Elastic License inside x-pack (path-dependent)",
+   "found_spdx": "Apache-2.0 AND Elastic-2.0 (path-dependent; not a choice)",
+   "evidence_urls": [
+    "https://api.github.com/repos/elastic/beats/license",
+    "https://github.com/elastic/beats/blob/main/LICENSE.txt"
+   ],
+   "evidence_summary": "License API returns NOASSERTION with LICENSE.txt stating source is variously Apache-2.0, an Apache-compatible license, or the Elastic License; outside x-pack Apache-2.0 unless otherwise noted, inside x-pack Elastic License unless otherwise noted.",
+   "redistribution_assessment": "Resolved as mixed/path-dependent, but which terms cover the code behind this log excerpt cannot be determined from the issue, and the Elastic License is source-available with use restrictions (not an OSI open-source license). Redistribution basis for this excerpt judged unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-js-004",
+   "repo": "Polyrhythm-Inc/react-native-feedback-widget",
+   "source_url": "https://github.com/Polyrhythm-Inc/react-native-feedback-widget/issues/2",
+   "previous_license": "unknown",
+   "found_license": "MIT (declared in package.json; no LICENSE file)",
+   "found_spdx": "MIT",
+   "evidence_urls": [
+    "https://api.github.com/repos/Polyrhythm-Inc/react-native-feedback-widget/license",
+    "https://github.com/Polyrhythm-Inc/react-native-feedback-widget/blob/HEAD/package.json"
+   ],
+   "evidence_summary": "License API 404 and no root LICENSE file, but package.json declares \"license\": \"MIT\".",
+   "redistribution_assessment": "Permissive grant declared by the project manifest. Keep excerpt with attribution; MIT notice condition noted. Absence of a LICENSE file/copyright notice is a residual imperfection.",
+   "action": "keep_log"
+  },
+  {
+   "id": "real-js-011",
+   "repo": "klevoya/docs",
+   "source_url": "https://github.com/klevoya/docs/issues/9",
+   "previous_license": "unknown",
+   "found_license": "unknown (no license found)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/klevoya/docs/license",
+    "https://github.com/klevoya/docs",
+    "https://github.com/klevoya/docs/blob/HEAD/package.json"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE/COPYING/NOTICE; README has no license section; package.json has no license field (marked private).",
+   "redistribution_assessment": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-js-018",
+   "repo": "sandeep-miriyala/AIHACK",
+   "source_url": "https://github.com/sandeep-miriyala/AIHACK/issues/3",
+   "previous_license": "unknown",
+   "found_license": "unknown (no license found)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/sandeep-miriyala/AIHACK/license",
+    "https://github.com/sandeep-miriyala/AIHACK",
+    "https://github.com/sandeep-miriyala/AIHACK/blob/HEAD/package.json"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE/COPYING/NOTICE; README has no license section; package.json has no license field (marked private).",
+   "redistribution_assessment": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-py-013",
+   "repo": "gbtweilai-star/GBT-V9",
+   "source_url": "https://github.com/gbtweilai-star/GBT-V9/issues/1",
+   "previous_license": "NOASSERTION",
+   "found_license": "MIT (LICENSE text, plus an attribution remark)",
+   "found_spdx": "MIT",
+   "evidence_urls": [
+    "https://api.github.com/repos/gbtweilai-star/GBT-V9/license",
+    "https://github.com/gbtweilai-star/GBT-V9/blob/main/LICENSE"
+   ],
+   "evidence_summary": "License API NOASSERTION; LICENSE file is the standard MIT text (copyright holder named in file) followed by a remark that the author's attribution/signature line must not be deleted or reattributed and license changes are the repo owner's decision.",
+   "redistribution_assessment": "Permissive MIT grant with an added attribution remark. Keep excerpt with attribution (source URL + license id retained per case); do not strip attribution.",
+   "action": "keep_log"
+  },
+  {
+   "id": "real-py-016",
+   "repo": "jmorrison-juniper/MistHelper",
+   "source_url": "https://github.com/jmorrison-juniper/MistHelper/issues/5565",
+   "previous_license": "NOASSERTION",
+   "found_license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+   "found_spdx": "CC-BY-NC-SA-4.0",
+   "evidence_urls": [
+    "https://api.github.com/repos/jmorrison-juniper/MistHelper/license",
+    "https://github.com/jmorrison-juniper/MistHelper/blob/main/LICENSE"
+   ],
+   "evidence_summary": "License API NOASSERTION; LICENSE file is a CC BY-NC-SA 4.0 summary (share/adapt with attribution, NonCommercial, ShareAlike).",
+   "redistribution_assessment": "NonCommercial + ShareAlike terms are incompatible with unrestricted public redistribution of this benchmark (downstream commercial use cannot be ruled out, and ShareAlike would impose same-license terms on adaptations). Basis for keeping the excerpt judged unclear/restrictive.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-py-017",
+   "repo": "jmorrison-juniper/MistHelper",
+   "source_url": "https://github.com/jmorrison-juniper/MistHelper/issues/5740",
+   "previous_license": "NOASSERTION",
+   "found_license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+   "found_spdx": "CC-BY-NC-SA-4.0",
+   "evidence_urls": [
+    "https://api.github.com/repos/jmorrison-juniper/MistHelper/license",
+    "https://github.com/jmorrison-juniper/MistHelper/blob/main/LICENSE"
+   ],
+   "evidence_summary": "License API NOASSERTION; LICENSE file is a CC BY-NC-SA 4.0 summary (share/adapt with attribution, NonCommercial, ShareAlike).",
+   "redistribution_assessment": "NonCommercial + ShareAlike terms are incompatible with unrestricted public redistribution of this benchmark (downstream commercial use cannot be ruled out, and ShareAlike would impose same-license terms on adaptations). Basis for keeping the excerpt judged unclear/restrictive.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-py-019",
+   "repo": "makehumancommunity/mpfb2",
+   "source_url": "https://github.com/makehumancommunity/mpfb2/issues/453",
+   "previous_license": "NOASSERTION",
+   "found_license": "GPL-3.0-or-later for source code; CC0 for bundled assets (per LICENSE.md)",
+   "found_spdx": "GPL-3.0-or-later (source) / CC0-1.0 (assets)",
+   "evidence_urls": [
+    "https://api.github.com/repos/makehumancommunity/mpfb2/license",
+    "https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md"
+   ],
+   "evidence_summary": "License API NOASSERTION; LICENSE.md states MPFB source code (program logic) is GPLv3 (version 3 or later per the reproduced grant) and bundled assets are under a separate CC0 setup; full code license in LICENSE.CODE.md.",
+   "redistribution_assessment": "Copyleft (source). Redistribution is permitted by the GPL subject to its conditions; excerpt kept with per-case license id + source attribution and is NOT relicensed under this project's Apache-2.0. Downstream users must honour copyleft if the excerpt is covered material.",
+   "action": "keep_log"
+  },
+  {
+   "id": "real-py-021",
+   "repo": "noDRM/DeDRM_tools",
+   "source_url": "https://github.com/noDRM/DeDRM_tools/issues/1083",
+   "previous_license": "unknown",
+   "found_license": "unknown (no license found)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/noDRM/DeDRM_tools/license",
+    "https://github.com/noDRM/DeDRM_tools",
+    "https://github.com/noDRM/DeDRM_tools/blob/HEAD/README.md",
+    "https://github.com/noDRM/DeDRM_tools/blob/HEAD/DeDRM_plugin/__init__.py"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE/COPYING/NOTICE; README/overview and plugin readme contain no license grant; spot-checked DeDRM_plugin/__init__.py header has no license notice. The repo aggregates tools from multiple origins, so a single grant cannot be assumed.",
+   "redistribution_assessment": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-py-022",
+   "repo": "p0ggo/FeelUP.final",
+   "source_url": "https://github.com/p0ggo/FeelUP.final/issues/1",
+   "previous_license": "unknown",
+   "found_license": "MIT (declared in README and package.json; no LICENSE file)",
+   "found_spdx": "MIT",
+   "evidence_urls": [
+    "https://api.github.com/repos/p0ggo/FeelUP.final/license",
+    "https://github.com/p0ggo/FeelUP.final",
+    "https://github.com/p0ggo/FeelUP.final/blob/HEAD/package.json"
+   ],
+   "evidence_summary": "License API 404 and no root LICENSE file, but README states the project is open source under the MIT license and package.json declares \"license\": \"MIT\".",
+   "redistribution_assessment": "Permissive grant declared by the project. Keep excerpt with attribution; MIT notice condition noted. Absence of a LICENSE file/copyright notice is a residual imperfection.",
+   "action": "keep_log"
+  },
+  {
+   "id": "real-py-028",
+   "repo": "silx-kit/pyFAI",
+   "source_url": "https://github.com/silx-kit/pyFAI/issues/3009",
+   "previous_license": "NOASSERTION",
+   "found_license": "MIT/X11 (BSD-like) for Files: *; some files BSD-3-Clause, GPL-3.0+ (debian packaging), public domain",
+   "found_spdx": "MIT (predominant; mixed per-file, see copyright file)",
+   "evidence_urls": [
+    "https://api.github.com/repos/silx-kit/pyFAI/license",
+    "https://github.com/silx-kit/pyFAI/blob/main/copyright"
+   ],
+   "evidence_summary": "License API NOASSERTION; Debian-format copyright file: Files: * MIT/X11 (BSD like), package/debian GPL-3.0+, specified third-party files BSD-3-Clause or public-domain.",
+   "redistribution_assessment": "Predominantly permissive for the project code. Keep excerpt with attribution; per-file exceptions noted here for downstream users.",
+   "action": "keep_log"
+  },
+  {
+   "id": "real-rs-001",
+   "repo": "LunchBox951/pokeemerald-rs",
+   "source_url": "https://github.com/LunchBox951/pokeemerald-rs/issues/4594",
+   "previous_license": "unknown",
+   "found_license": "unknown (intentionally no license)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/LunchBox951/pokeemerald-rs/license",
+    "https://github.com/LunchBox951/pokeemerald-rs"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE file; README License section states the project intentionally ships no license, matching the disassembly it ports, and reproduces behaviour owned by third parties. Cargo.toml has no license field.",
+   "redistribution_assessment": "Explicitly unlicensed. No redistribution grant; basis unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-rs-004",
+   "repo": "Styxiasy/Liquid-Hud",
+   "source_url": "https://github.com/Styxiasy/Liquid-Hud/issues/20",
+   "previous_license": "unknown",
+   "found_license": "unknown (no license found)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/Styxiasy/Liquid-Hud/license",
+    "https://github.com/Styxiasy/Liquid-Hud",
+    "https://github.com/Styxiasy/Liquid-Hud/blob/HEAD/package.json",
+    "https://github.com/Styxiasy/Liquid-Hud/blob/HEAD/src-tauri/Cargo.toml"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE/COPYING/NOTICE; README has no license section; package.json (marked private) and src-tauri/Cargo.toml have no license field.",
+   "redistribution_assessment": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-rs-008",
+   "repo": "cloudflare/boring",
+   "source_url": "https://github.com/cloudflare/boring/issues/640",
+   "previous_license": "unknown",
+   "found_license": "Apache-2.0 (boring/Cargo.toml); README dual-licenses contributions under Apache-2.0 and MIT; THIRD_PARTY covers BoringSSL/OpenSSL components",
+   "found_spdx": "Apache-2.0 (crate manifest; see summary)",
+   "evidence_urls": [
+    "https://api.github.com/repos/cloudflare/boring/license",
+    "https://github.com/cloudflare/boring/blob/HEAD/boring/Cargo.toml",
+    "https://github.com/cloudflare/boring",
+    "https://github.com/cloudflare/boring/blob/HEAD/THIRD_PARTY"
+   ],
+   "evidence_summary": "License API 404 and no root LICENSE file. boring/Cargo.toml declares license = \"Apache-2.0\"; README Contribution section dual-licenses contributions under Apache-2.0 and MIT; THIRD_PARTY reproduces BoringSSL/OpenSSL/SSLeay terms for vendored components.",
+   "redistribution_assessment": "Permissive for the crate itself. Keep excerpt with attribution; vendored-component terms noted for downstream users.",
+   "action": "keep_log"
+  },
+  {
+   "id": "real-ts-005",
+   "repo": "desagencydes-rgb/TimeLAB-showcase",
+   "source_url": "https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/15",
+   "previous_license": "unknown",
+   "found_license": "unknown (no license found)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/desagencydes-rgb/TimeLAB-showcase/license",
+    "https://github.com/desagencydes-rgb/TimeLAB-showcase",
+    "https://github.com/desagencydes-rgb/TimeLAB-showcase/blob/HEAD/package.json"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE/COPYING/NOTICE; README has no license section; root package.json has no license field.",
+   "redistribution_assessment": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-ts-008",
+   "repo": "khiyarusa/Atomia",
+   "source_url": "https://github.com/khiyarusa/Atomia/issues/26",
+   "previous_license": "NOASSERTION",
+   "found_license": "MIT (short-form LICENSE)",
+   "found_spdx": "MIT",
+   "evidence_urls": [
+    "https://api.github.com/repos/khiyarusa/Atomia/license",
+    "https://github.com/khiyarusa/Atomia/blob/main/LICENSE"
+   ],
+   "evidence_summary": "License API NOASSERTION; LICENSE file grants MIT-style permission (use, copy, modify, merge, publish, distribute, sublicense, sell) subject to including the notice, provided as-is. The text is abbreviated versus the canonical MIT template, which is presumably why GitHub did not classify it.",
+   "redistribution_assessment": "Permissive grant, albeit abbreviated text. Keep excerpt with attribution/notice retained per case.",
+   "action": "keep_log"
+  },
+  {
+   "id": "real-ts-009",
+   "repo": "khiyarusa/Atomia",
+   "source_url": "https://github.com/khiyarusa/Atomia/issues/40",
+   "previous_license": "NOASSERTION",
+   "found_license": "MIT (short-form LICENSE)",
+   "found_spdx": "MIT",
+   "evidence_urls": [
+    "https://api.github.com/repos/khiyarusa/Atomia/license",
+    "https://github.com/khiyarusa/Atomia/blob/main/LICENSE"
+   ],
+   "evidence_summary": "License API NOASSERTION; LICENSE file grants MIT-style permission (use, copy, modify, merge, publish, distribute, sublicense, sell) subject to including the notice, provided as-is. The text is abbreviated versus the canonical MIT template, which is presumably why GitHub did not classify it.",
+   "redistribution_assessment": "Permissive grant, albeit abbreviated text. Keep excerpt with attribution/notice retained per case.",
+   "action": "keep_log"
+  },
+  {
+   "id": "real-ts-010",
+   "repo": "merickvaughn/lifting-logbook",
+   "source_url": "https://github.com/merickvaughn/lifting-logbook/issues/1201",
+   "previous_license": "unknown",
+   "found_license": "unknown (no license found)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/merickvaughn/lifting-logbook/license",
+    "https://github.com/merickvaughn/lifting-logbook",
+    "https://github.com/merickvaughn/lifting-logbook/blob/HEAD/package.json"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE/COPYING/NOTICE; README has no license section; root package.json has no license field.",
+   "redistribution_assessment": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "action": "remove_log"
+  },
+  {
+   "id": "real-ts-011",
+   "repo": "mxs2/urbanize",
+   "source_url": "https://github.com/mxs2/urbanize/issues/47",
+   "previous_license": "unknown",
+   "found_license": "unknown (no license found)",
+   "found_spdx": null,
+   "evidence_urls": [
+    "https://api.github.com/repos/mxs2/urbanize/license",
+    "https://github.com/mxs2/urbanize",
+    "https://github.com/mxs2/urbanize/blob/HEAD/backend/package.json",
+    "https://github.com/mxs2/urbanize/blob/HEAD/mobile/package.json"
+   ],
+   "evidence_summary": "License API 404; no root LICENSE/COPYING/NOTICE; README has no license section; backend/package.json and mobile/package.json have no license field.",
+   "redistribution_assessment": "No redistribution grant found. Default copyright applies; basis unclear.",
+   "action": "remove_log"
+  }
+ ],
+ "excluded_log_manifest": [
+  {
+   "id": "real-go-009",
+   "repo": "bhanuprakaash/reef-bot",
+   "source_url": "https://github.com/bhanuprakaash/reef-bot/issues/433",
+   "found_license": "unknown (no license found)",
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear."
+  },
+  {
+   "id": "real-go-013",
+   "repo": "elastic/beats",
+   "source_url": "https://github.com/elastic/beats/issues/31736",
+   "found_license": "Apache-2.0 outside x-pack / Elastic License inside x-pack (path-dependent)",
+   "reason": "Resolved as mixed/path-dependent, but which terms cover the code behind this log excerpt cannot be determined from the issue, and the Elastic License is source-available with use restrictions (not an OSI open-source license). Redistribution basis for this excerpt judged unclear."
+  },
+  {
+   "id": "real-js-011",
+   "repo": "klevoya/docs",
+   "source_url": "https://github.com/klevoya/docs/issues/9",
+   "found_license": "unknown (no license found)",
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear."
+  },
+  {
+   "id": "real-js-018",
+   "repo": "sandeep-miriyala/AIHACK",
+   "source_url": "https://github.com/sandeep-miriyala/AIHACK/issues/3",
+   "found_license": "unknown (no license found)",
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear."
+  },
+  {
+   "id": "real-py-016",
+   "repo": "jmorrison-juniper/MistHelper",
+   "source_url": "https://github.com/jmorrison-juniper/MistHelper/issues/5565",
+   "found_license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+   "reason": "NonCommercial + ShareAlike terms are incompatible with unrestricted public redistribution of this benchmark (downstream commercial use cannot be ruled out, and ShareAlike would impose same-license terms on adaptations). Basis for keeping the excerpt judged unclear/restrictive."
+  },
+  {
+   "id": "real-py-017",
+   "repo": "jmorrison-juniper/MistHelper",
+   "source_url": "https://github.com/jmorrison-juniper/MistHelper/issues/5740",
+   "found_license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+   "reason": "NonCommercial + ShareAlike terms are incompatible with unrestricted public redistribution of this benchmark (downstream commercial use cannot be ruled out, and ShareAlike would impose same-license terms on adaptations). Basis for keeping the excerpt judged unclear/restrictive."
+  },
+  {
+   "id": "real-py-021",
+   "repo": "noDRM/DeDRM_tools",
+   "source_url": "https://github.com/noDRM/DeDRM_tools/issues/1083",
+   "found_license": "unknown (no license found)",
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear."
+  },
+  {
+   "id": "real-rs-001",
+   "repo": "LunchBox951/pokeemerald-rs",
+   "source_url": "https://github.com/LunchBox951/pokeemerald-rs/issues/4594",
+   "found_license": "unknown (intentionally no license)",
+   "reason": "Explicitly unlicensed. No redistribution grant; basis unclear."
+  },
+  {
+   "id": "real-rs-004",
+   "repo": "Styxiasy/Liquid-Hud",
+   "source_url": "https://github.com/Styxiasy/Liquid-Hud/issues/20",
+   "found_license": "unknown (no license found)",
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear."
+  },
+  {
+   "id": "real-ts-005",
+   "repo": "desagencydes-rgb/TimeLAB-showcase",
+   "source_url": "https://github.com/desagencydes-rgb/TimeLAB-showcase/issues/15",
+   "found_license": "unknown (no license found)",
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear."
+  },
+  {
+   "id": "real-ts-010",
+   "repo": "merickvaughn/lifting-logbook",
+   "source_url": "https://github.com/merickvaughn/lifting-logbook/issues/1201",
+   "found_license": "unknown (no license found)",
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear."
+  },
+  {
+   "id": "real-ts-011",
+   "repo": "mxs2/urbanize",
+   "source_url": "https://github.com/mxs2/urbanize/issues/47",
+   "found_license": "unknown (no license found)",
+   "reason": "No redistribution grant found. Default copyright applies; basis unclear."
+  }
+ ]
+}

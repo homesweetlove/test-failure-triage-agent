@@ -1,0 +1,199 @@
+{
+  "conditions": {
+    "A": "Existing baseline approximation (parsers disabled)",
+    "B": "Rules",
+    "C": "Rules + mock provider / MockLLM fixture",
+    "D": "Real LLM",
+    "E": "Real LLM + verification"
+  },
+  "trusted_local": true,
+  "token_source": "mock_estimate_chars_div_4",
+  "eval": {
+    "A": {
+      "status": "completed",
+      "cases": 27,
+      "denominators": {
+        "category_accuracy": 26,
+        "file_accuracy": 25,
+        "line_accuracy": 25,
+        "failed_test_accuracy": 24,
+        "root_cause_keyword_accuracy": 25,
+        "patch_success": 0,
+        "regression_pass": 0,
+        "false_success_rate": 0,
+        "false_positive_rate": 1
+      },
+      "category_accuracy": 0.07692307692307693,
+      "file_accuracy": 0,
+      "line_accuracy": 0,
+      "failed_test_accuracy": 0,
+      "root_cause_keyword_accuracy": 0,
+      "patch_success": null,
+      "regression_pass": null,
+      "false_success_rate": null,
+      "false_positive_rate": 0,
+      "mean_latency_ms": 0.00013455555555555557,
+      "p95_latency_ms": 0.000271,
+      "mean_tokens": 0,
+      "tool_calls": 0
+    },
+    "B": {
+      "status": "completed",
+      "cases": 27,
+      "denominators": {
+        "category_accuracy": 26,
+        "file_accuracy": 25,
+        "line_accuracy": 25,
+        "failed_test_accuracy": 24,
+        "root_cause_keyword_accuracy": 25,
+        "patch_success": 0,
+        "regression_pass": 0,
+        "false_success_rate": 0,
+        "false_positive_rate": 1
+      },
+      "category_accuracy": 0.9615384615384616,
+      "file_accuracy": 0.92,
+      "line_accuracy": 0.92,
+      "failed_test_accuracy": 0.9583333333333334,
+      "root_cause_keyword_accuracy": 0.92,
+      "patch_success": null,
+      "regression_pass": null,
+      "false_success_rate": null,
+      "false_positive_rate": 0,
+      "mean_latency_ms": 0.39323644444444444,
+      "p95_latency_ms": 0.93923,
+      "mean_tokens": 0,
+      "tool_calls": 0
+    },
+    "C": {
+      "status": "completed",
+      "cases": 27,
+      "denominators": {
+        "category_accuracy": 26,
+        "file_accuracy": 25,
+        "line_accuracy": 25,
+        "failed_test_accuracy": 24,
+        "root_cause_keyword_accuracy": 25,
+        "patch_success": 1,
+        "regression_pass": 1,
+        "false_success_rate": 1,
+        "false_positive_rate": 1
+      },
+      "category_accuracy": 0.9615384615384616,
+      "file_accuracy": 0.92,
+      "line_accuracy": 0.92,
+      "failed_test_accuracy": 0.9583333333333334,
+      "root_cause_keyword_accuracy": 0.92,
+      "patch_success": 1,
+      "regression_pass": 1,
+      "false_success_rate": 0,
+      "false_positive_rate": 0,
+      "mean_latency_ms": 34.154532592592595,
+      "p95_latency_ms": 0.435363,
+      "mean_tokens": 272.55555555555554,
+      "tool_calls": 4
+    },
+    "D": {
+      "status": "not_run",
+      "reason": "No API key supplied. Offline benchmark."
+    },
+    "E": {
+      "status": "not_run",
+      "reason": "No API key supplied. Offline benchmark."
+    }
+  },
+  "dev": {
+    "A": {
+      "status": "completed",
+      "cases": 27,
+      "denominators": {
+        "category_accuracy": 26,
+        "file_accuracy": 25,
+        "line_accuracy": 25,
+        "failed_test_accuracy": 23,
+        "root_cause_keyword_accuracy": 25,
+        "patch_success": 0,
+        "regression_pass": 0,
+        "false_success_rate": 0,
+        "false_positive_rate": 1
+      },
+      "category_accuracy": 0.038461538461538464,
+      "file_accuracy": 0,
+      "line_accuracy": 0,
+      "failed_test_accuracy": 0,
+      "root_cause_keyword_accuracy": 0,
+      "patch_success": null,
+      "regression_pass": null,
+      "false_success_rate": null,
+      "false_positive_rate": 0,
+      "mean_latency_ms": 0.00013240740740740742,
+      "p95_latency_ms": 0.00023,
+      "mean_tokens": 0,
+      "tool_calls": 0
+    },
+    "B": {
+      "status": "completed",
+      "cases": 27,
+      "denominators": {
+        "category_accuracy": 26,
+        "file_accuracy": 25,
+        "line_accuracy": 25,
+        "failed_test_accuracy": 23,
+        "root_cause_keyword_accuracy": 25,
+        "patch_success": 0,
+        "regression_pass": 0,
+        "false_success_rate": 0,
+        "false_positive_rate": 1
+      },
+      "category_accuracy": 0.9615384615384616,
+      "file_accuracy": 0.96,
+      "line_accuracy": 0.96,
+      "failed_test_accuracy": 1,
+      "root_cause_keyword_accuracy": 0.96,
+      "patch_success": null,
+      "regression_pass": null,
+      "false_success_rate": null,
+      "false_positive_rate": 0,
+      "mean_latency_ms": 0.20121444444444445,
+      "p95_latency_ms": 0.317737,
+      "mean_tokens": 0,
+      "tool_calls": 0
+    },
+    "C": {
+      "status": "completed",
+      "cases": 27,
+      "denominators": {
+        "category_accuracy": 26,
+        "file_accuracy": 25,
+        "line_accuracy": 25,
+        "failed_test_accuracy": 23,
+        "root_cause_keyword_accuracy": 25,
+        "patch_success": 0,
+        "regression_pass": 0,
+        "false_success_rate": 0,
+        "false_positive_rate": 1
+      },
+      "category_accuracy": 0.9615384615384616,
+      "file_accuracy": 0.96,
+      "line_accuracy": 0.96,
+      "failed_test_accuracy": 1,
+      "root_cause_keyword_accuracy": 0.96,
+      "patch_success": null,
+      "regression_pass": null,
+      "false_success_rate": null,
+      "false_positive_rate": 0,
+      "mean_latency_ms": 0.2542846296296296,
+      "p95_latency_ms": 0.489755,
+      "mean_tokens": 177.07407407407408,
+      "tool_calls": 0
+    },
+    "D": {
+      "status": "not_run",
+      "reason": "No API key supplied. Offline benchmark."
+    },
+    "E": {
+      "status": "not_run",
+      "reason": "No API key supplied. Offline benchmark."
+    }
+  }
+}

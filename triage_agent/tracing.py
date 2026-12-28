@@ -15,11 +15,14 @@ from __future__ import annotations
 import json
 import os
 import threading
+from contextlib import contextmanager, suppress
 from pathlib import Path
 from typing import Any
 
 import sentry_sdk
 from sentry_sdk.transport import HttpTransport, Transport
+
+from .redaction import redact
 
 # Placeholder DSN used ONLY when SENTRY_DSN is unset. It is never contacted:
 # the capture transport does not perform network I/O.
@@ -43,28 +46,35 @@ class CaptureTransport(Transport):
         self.events: list[dict[str, Any]] = []
         self._lock = threading.Lock()
         if self.jsonl_path:
-            self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
-            self.jsonl_path.write_text("")
+            try:
+                self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+                self.jsonl_path.write_text("")
+            except OSError:
+                self.jsonl_path = None
 
     def capture_envelope(self, envelope) -> None:
         records = []
         for item in envelope.items:
             payload = item.payload.json
+            if self.forward is not None and isinstance(payload, dict):
+                item.payload.json = redact(payload)
+                item.payload.bytes = None  # Discard any serialized copy of the original.
             if item.type == "span" and isinstance(payload, dict):
                 for raw in payload.get("items", []):
                     records.append(self._span_record(raw))
             elif item.type in ("transaction", "event") and isinstance(payload, dict):
                 with self._lock:
                     self.events.append({"type": item.type, "event_id": payload.get("event_id")})
-        records = [r for r in records if r]
+        records = [redact(r) for r in records if r]
         with self._lock:
             self.spans.extend(records)
             if self.jsonl_path and records:
-                with self.jsonl_path.open("a") as fh:
+                with suppress(OSError), self.jsonl_path.open("a") as fh:
                     for r in records:
                         fh.write(json.dumps(r, default=str) + "\n")
         if self.forward is not None:
-            self.forward.capture_envelope(envelope)
+            with suppress(Exception):
+                self.forward.capture_envelope(envelope)
 
     @staticmethod
     def _span_record(raw: dict[str, Any]) -> dict[str, Any] | None:
@@ -98,6 +108,15 @@ _transport: CaptureTransport | None = None
 def init_tracing(jsonl_path: Path | str | None = None, environment: str | None = None) -> CaptureTransport:
     """Initialise sentry-sdk once and return the capture transport."""
     global _transport
+    try:
+        return _initialize(jsonl_path, environment)
+    except Exception:
+        _transport = CaptureTransport(jsonl_path)
+        return _transport
+
+
+def _initialize(jsonl_path, environment):
+    global _transport
     dsn = os.environ.get("SENTRY_DSN", "").strip()
     out_path = Path(jsonl_path) if jsonl_path else None
     if dsn:
@@ -130,4 +149,34 @@ def sentry_cloud_enabled() -> bool:
 
 
 def flush() -> None:
-    sentry_sdk.flush(timeout=10)
+    with suppress(Exception):
+        sentry_sdk.flush(timeout=10)
+
+
+class _Span:
+    """Keep SDK failures separate from exceptions in the instrumented work."""
+    span = None
+    trace_id = None
+
+    def set_attribute(self, key, value):
+        with suppress(Exception):
+            self.span.set_attribute(key, redact(value))
+
+    def mark_error(self):
+        with suppress(Exception):
+            self.span.status = "error"
+
+
+@contextmanager
+def start_span(**kwargs):
+    capture = _Span()
+    with suppress(Exception):
+        manager = sentry_sdk.start_span(**redact(kwargs))
+        capture.span = manager.__enter__()
+        capture.trace_id = capture.span.trace_id
+    try:
+        yield capture
+    finally:
+        if capture.span is not None:
+            with suppress(Exception):
+                manager.__exit__(None, None, None)

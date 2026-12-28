@@ -1,0 +1,158 @@
+{
+ "attempts": [
+  {
+   "query": "language:python type:issue in:body pytest \"FAILED\" \"AssertionError\" created:2019-01-01..2021-12-31",
+   "language": "python",
+   "http_status": 200,
+   "total_count": 1451,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:python type:issue in:body \"ModuleNotFoundError\" \"Traceback\" created:2019-01-01..2021-12-31",
+   "language": "python",
+   "http_status": 200,
+   "total_count": 15873,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:python type:issue in:body pytest \"NoneType\" \"FAILED\" created:2019-01-01..2021-12-31",
+   "language": "python",
+   "http_status": 200,
+   "total_count": 154,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "type:issue in:body jest \"Cannot find module\" \"FAIL\" created:2019-01-01..2021-12-31",
+   "language": "javascript",
+   "http_status": 200,
+   "total_count": 656,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:javascript type:issue in:body jest \"Cannot read property\" created:2019-01-01..2021-12-31",
+   "language": "javascript",
+   "http_status": 200,
+   "total_count": 494,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:javascript type:issue in:body jest \"expect\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "language": "javascript",
+   "http_status": 200,
+   "total_count": 243,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:typescript type:issue in:body \"error TS\" created:2019-01-01..2021-12-31",
+   "language": "typescript",
+   "http_status": 200,
+   "total_count": 28025,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:typescript type:issue in:body jest \"FAIL\" \"expect\" created:2019-01-01..2021-12-31",
+   "language": "typescript",
+   "http_status": 200,
+   "total_count": 3410,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "type:issue in:body ts-jest \"FAIL\" \"Test Suites\" created:2019-01-01..2021-12-31",
+   "language": "typescript",
+   "http_status": 200,
+   "total_count": 270,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:rust type:issue in:body \"panicked at\" assertion created:2019-01-01..2021-12-31",
+   "language": "rust",
+   "http_status": 200,
+   "total_count": 2650,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:rust type:issue in:body \"could not compile\" \"error\" created:2019-01-01..2021-12-31",
+   "language": "rust",
+   "http_status": 200,
+   "total_count": 7508,
+   "returned": 99,
+   "message": null
+  },
+  {
+   "query": "language:rust type:issue in:body \"panicked at\" \"index out of bounds\" created:2019-01-01..2021-12-31",
+   "language": "rust",
+   "http_status": 200,
+   "total_count": 904,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:2019-01-01..2021-12-31",
+   "language": "go",
+   "http_status": 200,
+   "total_count": 23184,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:go type:issue in:body \"panic: runtime error\" goroutine created:2019-01-01..2021-12-31",
+   "language": "go",
+   "http_status": 200,
+   "total_count": 12309,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "language:go type:issue in:body \"test timed out\" created:2019-01-01..2021-12-31",
+   "language": "go",
+   "http_status": 200,
+   "total_count": 1339,
+   "returned": 100,
+   "message": null
+  }
+ ],
+ "rejected": {
+  "language_mismatch": 66,
+  "no_signature": 180,
+  "overlap_existing_105": 14,
+  "duplicate": 47,
+  "no_body": 1
+ },
+ "candidates": 1191,
+ "excluded_in_review": [
+  {
+   "url": "https://github.com/joltup/rn-fetch-blob/issues/706",
+   "reason": "manual review: three sequential distinct failures (unexpected token, catch of undefined, DocumentDir of undefined) as config changed; no single primary category"
+  },
+  {
+   "url": "https://github.com/PistonDevelopers/texture_packer/issues/79",
+   "reason": "manual review: two different panics in one excerpt (assertion failed: i < len, then index out of bounds after removing the assert); no single primary category"
+  },
+  {
+   "url": "https://github.com/alacritty/alacritty/issues/5203",
+   "reason": "manual review: competing panics (PTY reader index out of bounds vs main thread disconnected channel); primary is ambiguous"
+  }
+ ],
+ "selected": 35,
+ "license_rejected_in_shortlist": {
+  "NOASSERTION": 17,
+  "unknown": 21,
+  "AGPL-3.0": 1,
+  "GPL-2.0": 2,
+  "LGPL-3.0": 2,
+  "GPL-3.0": 3,
+  "MPL-2.0": 5,
+  "UPL-1.0": 1
+ },
+ "shortlist": 150
+}

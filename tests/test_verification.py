@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from triage_agent.llm import LLMError, MockLLM, parse_action
+from triage_agent.verification import VerificationPolicy
 from triage_agent.tools import ToolError, Toolbox, parse_failure_log
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
@@ -14,7 +15,7 @@ REPO = EXAMPLES / "sample_repo"
 
 @pytest.fixture
 def box():
-    return Toolbox(REPO, LOG)
+    return Toolbox(REPO, LOG, policy=VerificationPolicy(trusted_local=True))
 
 
 def test_real_baseline_and_fix(box):
@@ -82,5 +83,5 @@ def test_skipped_target_is_not_verified(box, monkeypatch):
         {"exit_code": 1, "failed_tests": ["tests/test_calc.py::test_add"]},
         {"passed": True, "applied": True, "passed_tests": ["tests/test_calc.py::test_other"]},
     ])
-    monkeypatch.setattr(box, "run_tests", lambda patch=None: next(responses))
+    monkeypatch.setattr(box, "run_tests", lambda patch=None, **kwargs: next(responses))
     assert not box.verify_patch({"path": "src/calc.py"})["passed"]

@@ -14,13 +14,14 @@ from __future__ import annotations
 import json
 import time
 import uuid
-from pathlib import Path
+from contextlib import suppress
 from typing import Any
 
-import sentry_sdk
 import sentry_sdk.ai
 
 from .llm import LLMError, SYSTEM_PROMPT, parse_action
+from .redaction import mask_secrets, redact
+from .tracing import start_span
 from .tools import TOOL_DEFINITIONS, ToolError, Toolbox
 
 AGENT_NAME = "TestFailureTriageAgent"
@@ -34,13 +35,16 @@ class TriageAgent:
     def __init__(self, llm, toolbox: Toolbox, max_steps: int = 12, conversation_id: str | None = None):
         self.llm = llm
         self.toolbox = toolbox
+        if type(max_steps) is not int or max_steps < 0:
+            raise ValueError("expected a nonnegative step limit")
         self.max_steps = max_steps
-        self.conversation_id = conversation_id or f"triage-{uuid.uuid4().hex[:12]}"
+        self.conversation_id = mask_secrets(conversation_id or f"triage-{uuid.uuid4().hex[:12]}", getattr(llm, "api_key", ""))
 
     def run(self, task: str) -> dict[str, Any]:
-        sentry_sdk.ai.set_conversation_id(self.conversation_id)
+        with suppress(Exception):
+            sentry_sdk.ai.set_conversation_id(self.conversation_id)
         messages: list[dict[str, str]] = [{"role": "user", "content": task}]
-        model = getattr(self.llm, "model", "unknown")
+        model = mask_secrets(getattr(self.llm, "model", "unknown"))
         stats: dict[str, Any] = {
             "llm_calls": 0, "tool_calls": 0, "tool_errors": 0, "retries": 0,
             "input_tokens": 0, "output_tokens": 0, "llm_errors": 0,
@@ -48,11 +52,12 @@ class TriageAgent:
         }
         last_failed_call: tuple[str, str] | None = None
         final: dict[str, Any] | None = None
+        checked_patch = checked_result = None
         steps = 0
         t0 = time.perf_counter()
 
-        with sentry_sdk.start_span(name="triage.run", attributes={"sentry.op": "agent.run", "triage.scenario": self.toolbox.scenario}) as root:
-            with sentry_sdk.start_span(
+        with start_span(name="triage.run", attributes={"sentry.op": "agent.run", "triage.scenario": self.toolbox.scenario}) as root:
+            with start_span(
                 name=f"invoke_agent {AGENT_NAME}",
                 attributes={
                     "sentry.op": "gen_ai.invoke_agent",
@@ -78,13 +83,15 @@ class TriageAgent:
                     if "final" in action:
                         final = action["final"]
                         break
-                    name = str(action.get("tool"))
+                    name = mask_secrets(str(action.get("tool")))
                     args = action.get("arguments") or {}
                     if self.toolbox.scenario != "buggy" and last_failed_call == (name, json.dumps(args, sort_keys=True)):
                         final = {"category": "repeated_tool_failure", "root_cause": f"{name} already failed with these arguments",
                                  "confidence": "low", "patch": None}
                         break
                     result, ok = self._tool(name, args, last_failed_call, stats)
+                    if name == "run_tests" and ok and args.get("patch") is not None:
+                        checked_patch, checked_result = args["patch"], result["result"]
                     if not ok and last_failed_call == (name, json.dumps(args, sort_keys=True)):
                         stats["retries"] += 1
                     last_failed_call = None if ok else (name, json.dumps(args, sort_keys=True))
@@ -92,7 +99,7 @@ class TriageAgent:
                 else:
                     final = {"category": "max_steps_exceeded", "root_cause": f"no final answer within {self.max_steps} steps", "confidence": "low", "patch": None}
 
-                verification = self._verify(final or {})
+                verification = self._verify(final or {}, checked_patch, checked_result)
                 if final is not None:
                     final["verified"] = verification["passed"]
                     if not verification["passed"]:
@@ -109,7 +116,7 @@ class TriageAgent:
             trace_id = root.trace_id
 
         wall_ms = round((time.perf_counter() - t0) * 1000, 3)
-        return {
+        return redact({
             "scenario": self.toolbox.scenario,
             "llm_backend": getattr(self.llm, "provider", "unknown"),
             "model": model,
@@ -120,11 +127,11 @@ class TriageAgent:
             "verification": verification,
             "stats": stats,
             "wall_ms": wall_ms,
-        }
+        }, getattr(self.llm, "api_key", ""))
 
     # ------------------------------------------------------------------
     def _chat(self, messages, model, stats) -> str:
-        with sentry_sdk.start_span(
+        with start_span(
             name=f"chat {model}",
             attributes={
                 "sentry.op": "gen_ai.chat",
@@ -141,7 +148,7 @@ class TriageAgent:
             try:
                 resp = self.llm.complete(messages)
             except Exception as exc:
-                span.status = "error"
+                span.mark_error()
                 span.set_attribute("error.type", type(exc).__name__)
                 raise
             span.set_attribute("gen_ai.response.model", resp.model)
@@ -161,7 +168,7 @@ class TriageAgent:
     def _tool(self, name, args, last_failed_call, stats):
         stats["tool_calls"] += 1
         key = (name, json.dumps(args, sort_keys=True))
-        with sentry_sdk.start_span(
+        with start_span(
             name=f"execute_tool {name}",
             attributes={
                 "sentry.op": "gen_ai.execute_tool",
@@ -176,21 +183,25 @@ class TriageAgent:
                 result = self.toolbox.call(name, args)
             except ToolError as exc:
                 stats["tool_errors"] += 1
-                span.status = "error"
+                span.mark_error()
                 span.set_attribute("error.type", exc.error_type)
                 span.set_attribute("sentry.status.message", exc.error_type)
                 return {"error": str(exc), "error_type": exc.error_type}, False
             span.set_attribute("gen_ai.tool.call.result", json.dumps(_summarize(name, result))[:4000])
             return {"result": result}, True
 
-    def _verify(self, final: dict[str, Any]) -> dict[str, Any]:
+    def _verify(self, final: dict[str, Any], checked_patch=None, checked_result=None) -> dict[str, Any]:
         """Deterministic post-check, independent of the model's own claims."""
         patch = final.get("patch") if isinstance(final, dict) else None
-        with sentry_sdk.start_span(name="verify_fix", attributes={"sentry.op": "triage.verify", "triage.patch_proposed": bool(patch)}) as span:
-            out = self.toolbox.verify_patch(patch)
+        with start_span(name="verify_fix", attributes={"sentry.op": "triage.verify", "triage.patch_proposed": bool(patch)}) as span:
+            # Reuse only this run's independent pipeline result for the exact proposal.
+            if checked_result is not None and patch == checked_patch:
+                out = checked_result
+            else:
+                out = self.toolbox.verify_patch(patch)
             span.set_attribute("triage.verified", out["passed"])
             if not out["passed"]:
-                span.set_attribute("triage.verify_reason", str(out.get("reason") or "suite failed"))
+                span.set_attribute("triage.verify_reason", mask_secrets(str(out.get("reason") or "suite failed")))
             return out
 
 

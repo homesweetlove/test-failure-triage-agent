@@ -1,0 +1,259 @@
+{
+ "attempts": [
+  {
+   "probe": "github_actions_run_logs",
+   "url": "https://api.github.com/repos/pytest-dev/pytest/actions/runs/1/logs",
+   "http_status": 403,
+   "note": "unauthenticated; public CI log download / code search require auth, so issue-pasted logs are the source"
+  },
+  {
+   "probe": "github_code_search",
+   "url": "https://api.github.com/search/code?q=FAILED+repo:pytest-dev/pytest",
+   "http_status": 401,
+   "note": "unauthenticated; public CI log download / code search require auth, so issue-pasted logs are the source"
+  },
+  {
+   "query": "language:python type:issue in:body pytest \"FAILED\" \"AssertionError\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 13087,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body pytest \"ModuleNotFoundError\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 6215,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body \"Traceback (most recent call last)\" \"TypeError\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 75293,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body \"Traceback (most recent call last)\" \"NoneType\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 37124,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body pytest \"IndexError\" \"FAILED\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 524,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body pytest \"TimeoutError\" \"FAILED\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 1495,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body \"ImproperlyConfigured\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 1141,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body pytest \"flaky\" \"FAILED\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 5109,
+   "returned": 100
+  },
+  {
+   "query": "language:javascript type:issue in:body jest \"Test Suites:\" \"failed\" created:>2022-01-01",
+   "language": "javascript",
+   "cached": true,
+   "total_count": 561,
+   "returned": 100
+  },
+  {
+   "query": "type:issue in:body jest \"Cannot find module\" \"FAIL\" created:>2022-01-01",
+   "language": "javascript",
+   "cached": true,
+   "total_count": 1352,
+   "returned": 100
+  },
+  {
+   "query": "type:issue in:body vitest \"FAIL\" \"AssertionError\" created:>2022-01-01",
+   "language": "javascript",
+   "cached": true,
+   "total_count": 7042,
+   "returned": 100
+  },
+  {
+   "query": "language:javascript type:issue in:body jest \"Cannot read properties\" created:>2022-01-01",
+   "language": "javascript",
+   "cached": true,
+   "total_count": 265,
+   "returned": 100
+  },
+  {
+   "query": "language:typescript type:issue in:body \"error TS\" created:>2022-01-01",
+   "language": "typescript",
+   "cached": true,
+   "total_count": 266077,
+   "returned": 100
+  },
+  {
+   "query": "language:typescript type:issue in:body jest \"FAIL\" \"expect\" created:>2022-01-01",
+   "language": "typescript",
+   "cached": true,
+   "total_count": 13052,
+   "returned": 100
+  },
+  {
+   "query": "language:rust type:issue in:body \"panicked at\" assertion created:>2022-01-01",
+   "language": "rust",
+   "cached": true,
+   "total_count": 17221,
+   "returned": 100
+  },
+  {
+   "query": "language:rust type:issue in:body \"could not compile\" \"error\" created:>2022-01-01",
+   "language": "rust",
+   "cached": true,
+   "total_count": 20943,
+   "returned": 100
+  },
+  {
+   "query": "language:rust type:issue in:body \"test result: FAILED\" created:>2022-01-01",
+   "language": "rust",
+   "cached": true,
+   "total_count": 17343,
+   "returned": 95
+  },
+  {
+   "query": "language:go type:issue in:body \"FAIL:\" \"go test\" created:>2022-01-01",
+   "language": "go",
+   "cached": true,
+   "total_count": 258736,
+   "returned": 100
+  },
+  {
+   "query": "language:go type:issue in:body \"panic: runtime error\" created:>2022-01-01",
+   "language": "go",
+   "cached": true,
+   "total_count": 29436,
+   "returned": 100
+  },
+  {
+   "query": "language:go type:issue in:body \"test timed out\" OR \"panic\" \"goroutine\" created:>2022-01-01",
+   "language": "go",
+   "cached": true,
+   "total_count": 124347,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body pytest \"MemoryError\" \"FAILED\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 124,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body \"ImproperlyConfigured\" \"Traceback\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 307,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body pytest \"environment variable\" \"not set\" created:>2022-01-01",
+   "language": "python",
+   "cached": true,
+   "total_count": 1638,
+   "returned": 100
+  },
+  {
+   "query": "type:issue in:body jest \"JavaScript heap out of memory\" created:>2022-01-01",
+   "language": "javascript",
+   "cached": true,
+   "total_count": 130,
+   "returned": 100
+  },
+  {
+   "query": "type:issue in:body \"OOMKilled\" test created:>2022-01-01",
+   "language": "javascript",
+   "cached": true,
+   "total_count": 3512,
+   "returned": 99
+  },
+  {
+   "query": "language:typescript type:issue in:body \"FAIL\" \"Test Suites:\" created:>2022-01-01",
+   "language": "typescript",
+   "cached": true,
+   "total_count": 34092,
+   "returned": 99
+  },
+  {
+   "query": "type:issue in:body vitest \".test.ts\" \"FAIL\" created:>2022-01-01",
+   "language": "typescript",
+   "cached": true,
+   "total_count": 8737,
+   "returned": 100
+  },
+  {
+   "query": "language:typescript type:issue in:body jest \"expect(received)\" created:>2022-01-01",
+   "language": "typescript",
+   "cached": true,
+   "total_count": 1969,
+   "returned": 100
+  },
+  {
+   "query": "language:go type:issue in:body \"Error Trace:\" \"Not equal\" created:>2022-01-01",
+   "language": "go",
+   "cached": true,
+   "total_count": 2817,
+   "returned": 100
+  },
+  {
+   "query": "language:rust type:issue in:body \"panicked at\" \"index out of bounds\" created:>2022-01-01",
+   "language": "rust",
+   "cached": true,
+   "total_count": 3562,
+   "returned": 100
+  },
+  {
+   "query": "language:python type:issue in:body \"requires Python\" \"ERROR\" pytest created:>2022-01-01",
+   "language": "python",
+   "http_status": 200,
+   "total_count": 2858,
+   "returned": 100,
+   "message": null
+  },
+  {
+   "query": "type:issue in:body jest \"Unsupported engine\" node created:>2022-01-01",
+   "language": "javascript",
+   "http_status": 200,
+   "total_count": 84,
+   "returned": 84,
+   "message": null
+  },
+  {
+   "query": "language:rust type:issue in:body \"requires rustc\" OR \"rustc version\" \"error\" created:>2022-01-01",
+   "language": "rust",
+   "http_status": 200,
+   "total_count": 1353547,
+   "returned": 98,
+   "message": null
+  }
+ ],
+ "rejected": {
+  "duplicate": 150,
+  "no_signature": 1324,
+  "language_mismatch": 198,
+  "no_body": 1
+ },
+ "candidates": 1602,
+ "excluded_in_review": [],
+ "selected": 105
+}
