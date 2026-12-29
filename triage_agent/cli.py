@@ -109,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
         return analyze_cli(argv[1:])
     ap = _Parser(epilog="Use triage_agent analyze --help for read-only log analysis.", prog="triage_agent", description="Trace test-failure triage with Sentry AI Agent Tracing.")
     ap.add_argument("--scenario", choices=["buggy", "fixed"], default="fixed")
-    ap.add_argument("--demo", action="store_true", help="run both scenarios with unsandboxed pytest on the bundled example")
+    ap.add_argument("--demo", action="store_true", help="run both bundled scenarios (unsandboxed unless --bwrap)")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--mock-llm", dest="llm", action="store_const", const="mock", help="deterministic offline model stand-in (default)")
     g.add_argument("--llm", dest="llm", choices=["mock", "openai"], help="'openai' = any OpenAI-compatible endpoint")
@@ -117,12 +117,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repo", type=Path, default=DEFAULT_REPO)
     ap.add_argument("--log", type=Path, default=DEFAULT_LOG)
     ap.add_argument("--out", type=Path, default=ROOT / "artifacts")
-    ap.add_argument("--trusted-local", action="store_true", help="Allow unsandboxed pytest and proposed code")
+    execution = ap.add_mutually_exclusive_group()
+    execution.add_argument("--bwrap", action="store_true", help="Require Linux bubblewrap for pytest")
+    execution.add_argument("--trusted-local", action="store_true", help="Allow unsandboxed pytest and proposed code")
     ap.add_argument("--max-fix-attempts", type=int, default=3)
     a = ap.parse_args(argv)
     if a.max_fix_attempts < 0:
         ap.error("expected nonnegative attempt limit")
-    policy = VerificationPolicy(trusted_local=a.trusted_local or a.demo, max_attempts=a.max_fix_attempts)
+    policy = VerificationPolicy(trusted_local=a.trusted_local or (a.demo and not a.bwrap), bwrap=a.bwrap, max_attempts=a.max_fix_attempts)
     if not a.repo.is_dir() or not a.log.is_file():
         ap.error("provide an existing --repo directory and --log file")
     if a.demo and (a.repo.resolve() != DEFAULT_REPO.resolve() or a.log.resolve() != DEFAULT_LOG.resolve()):
@@ -148,7 +150,7 @@ def _run(a, policy):
               f"tokens_in={r['stats']['input_tokens']} tokens_out={r['stats']['output_tokens']} ({r['stats']['token_source']}) "
               f"wall_ms={r['wall_ms']} spans={r['span_summary']['spans_total']}")
         if r["verification"]["analysis_only"]:
-            print("    analysis only (no enforced sandbox, --trusted-local required for pytest)")
+            print("    analysis only (no enforced sandbox, --bwrap or --trusted-local required for pytest)")
         print(f"    destination: {r['sentry_destination']}")
     if a.demo:
         comp = {"llm_backend": a.llm, "scenarios": results}

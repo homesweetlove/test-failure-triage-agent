@@ -58,11 +58,12 @@ def replay(rows, queries, cache):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--panel", choices=("cases", "reuse", "fresh"), default="cases")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--fetch", action="store_true")
     source.add_argument("--cache", type=Path)
     args = parser.parse_args()
-    with (HERE / "cases.csv").open(encoding="utf-8", newline="") as stream:
+    with (HERE / f"{args.panel}.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     for key in ("baseline", "candidate"):
         correct = sum(r[key] == r["reference"] for r in rows)

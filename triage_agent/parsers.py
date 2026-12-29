@@ -22,20 +22,22 @@ _RULES = {
     "resource_exhaustion": r"memoryerror|out of memory|oomkilled|no space left|too many open files|resource exhausted|maximum call stack size exceeded",
     "timeout": r"timeouterror|timed? out|\btimeout\b|deadline exceeded",
     "environment_mismatch": r"version mismatch|unsupported (?:python|node|runtime|version)|requires python|incompatible version|wrong (?:python|node) version",
-    "configuration_error": r"config(?:uration)?error|invalid config|missing (?:required )?(?:config|env)|environment variable .*not set|improperlyconfigured|\buri\b.{0,10}parameter.{0,80}must be a string, got [\"']?undefined\b",
+    "configuration_error": r"envvalidationerror|config(?:uration)?error|invalid config|missing (?:required )?(?:config|env)|environment variable .*not set|improperlyconfigured|\buri\b.{0,10}parameter.{0,80}must be a string, got [\"']?undefined\b",
     "dependency_error": r"cannot find module|missing dependency|failed to (?:resolve|select|load|get).*depend|dependency (?:conflict|error)|no required module provides",
     "import_error": r"importerror|modulenotfounderror|no module named|cannot import|unresolved import|error collecting",
     "compilation_error": (
-        r"syntaxerror|compil(?:ation error|ation failed|e error)|could not compile"
+        r"failed to compile\b|syntaxerror|compil(?:ation error|ation failed|e error)|could not compile"
         r"|error\[E\d+\]|\bTS\d{4,5}:|error TS\d+\b|build failed|undefined:"
     ),
     "null_reference": (
         r"\bnonetype['\"]? object (?:has no attribute|is not (?:subscriptable|callable))"
+        r"|assignment to entry in nil map|Option::unwrap\(\).{0,12}\bNone\b"
+        r"|cannot destructure property .{1,160} as it is (?:undefined|null)"
         r"|nullpointer|nullreference|nil pointer|cannot read (?:properties|property).*?(?:null|undefined)|null reference"
     ),
     "index_error": r"indexerror|index out of (?:range|bounds)|slice bounds|out of bounds",
-    "type_mismatch": r"typeerror|type mismatch|mismatched types|not subscriptable|is not a function",
-    "assertion_failure": r"assertion(?:error| failed| .*failed)|\bassert\b|expect\(|\bexpected\b|\bgot\b.*\bwant\b|not equal",
+    "type_mismatch": r"panic: (?:interface conversion:|reflect: call of reflect\.Value\.)|typeerror|type mismatch|mismatched types|not subscriptable|is not a function",
+    "assertion_failure": r"Failed: DID NOT RAISE\b|assertion(?:error| failed| .*failed)|\bassert\b|expect\(|\bexpected\b|\bgot\b.*\bwant\b|not equal",
 }
 CATEGORIES = (*_RULES, "unknown")
 

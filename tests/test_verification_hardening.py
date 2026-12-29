@@ -103,3 +103,32 @@ def test_environment_timeout_and_cleanup(repo, monkeypatch):
     monkeypatch.setattr(subprocess, "run", run)
     assert box(repo, timeout=2).run_tests(edit())["reason"] == "pytest timed out"
     assert copies and not Path(copies[0]).exists()
+
+
+def test_bwrap_missing_never_runs_local(repo, monkeypatch):
+    monkeypatch.setattr("shutil.which", lambda name: None)
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: pytest.fail("local fallback"))
+    tb = Toolbox(repo, repo.parent / "log", policy=VerificationPolicy(bwrap=True))
+    result = tb.verify_patch(edit())
+    assert not result["verified"] and not result["sandboxed"]
+    assert "bwrap" in result["reason"]
+
+
+def test_bwrap_failure_never_retries_locally(repo, monkeypatch):
+    calls = []
+    def fail(cmd, **kwargs):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 1)
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/bwrap")
+    monkeypatch.setattr(subprocess, "run", fail)
+    tb = Toolbox(repo, repo.parent / "log", policy=VerificationPolicy(bwrap=True))
+    result = tb.verify_patch(edit())
+    assert not result["verified"] and not result["network_isolated"]
+    assert len(calls) == 1 and calls[0][0] == "/usr/bin/bwrap"
+    assert "--unshare-all" in calls[0] and "--die-with-parent" in calls[0]
+    assert "--share-net" not in calls[0]
+
+
+def test_conflicting_modes():
+    with pytest.raises(ValueError):
+        VerificationPolicy(bwrap=True, trusted_local=True)

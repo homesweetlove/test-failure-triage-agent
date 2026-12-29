@@ -117,3 +117,17 @@ def test_rust_panic_after_build_output():
     parsed = parse_failure_log(log)
     assert parsed["category"] == "assertion_failure"
     assert parsed["error_type"] == "panic"
+
+
+@pytest.mark.parametrize("diagnostic,expected", [
+    ("panic: reflect: call of reflect.Value.IsNil on array Value", "type_mismatch"),
+    ("panic: interface conversion: interface {} is nil, not bool", "type_mismatch"),
+    ("panic: assignment to entry in nil map", "null_reference"),
+    ("thread 'a' panicked at src/lib.rs:1:1:\ncalled `Option::unwrap()` on a `None` value", "null_reference"),
+    ("thread 'a' panicked at src/lib.rs:1:1:\nFailed to compile test foo", "compilation_error"),
+    ("FAILED test_x.py::test_wrong - Failed: DID NOT RAISE <class 'ValueError'>", "assertion_failure"),
+    ("EnvValidationError: API_URL is not set.", "configuration_error"),
+    ("TypeError: Cannot destructure property 'x' of 'y' as it is undefined.", "null_reference"),
+])
+def test_runtime_diagnostics(diagnostic, expected):
+    assert parse_failure_log(diagnostic)["category"] == expected

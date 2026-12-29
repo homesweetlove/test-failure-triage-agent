@@ -55,3 +55,31 @@ Only links, extraction hashes, sampling metadata and labels are distributed.
 The earlier 93 public excerpts improved from 80 to 81 matches. The 35 holdout2
 excerpts stayed at 31. These three panels cover 328 cases with different
 sampling and labeling methods. Only the earlier 128 excerpts ship in full.
+
+## Follow-up on 2026-12-29
+
+The follow-up compares commit `3d50552` against parser SHA-256
+`cc5bb0051271f28065a481fb864ffbed1f90a8c2b1df3c11062d11bb392f8e76`.
+Use `python benchmark_real/field/replay.py --panel reuse` or `--panel fresh`
+with the same optional replay flags. Default cases.csv retains the historical run.
+
+| Panel | Before | After | Incorrect specific categories before → after |
+| --- | ---: | ---: | ---: |
+| [Reused](reuse.csv) | 170/199 | 178/199 | 15 → 14 |
+| [New repositories](fresh.csv) | 42/50 | 43/50 | 5 → 5 |
+
+One previously correct Python issue (rank 7) changed hash and was excluded.
+All 29 prior disagreements were recovered. Ten now agree (five Go, two Rust,
+one each for Python, JS and TS), while two previously matching unknowns now
+disagree. Both contain competing diagnostics. The 19 persistent disagreements
+include weak labels, multiple failures and unsupported configuration messages.
+The old 93 and 35 excerpts remained at 81 and 31 matches, respectively.
+
+The parser was frozen before review of 50 additional excerpts. We repeated the
+same queries and extraction, excluded the 200 repositories, sorted each group
+by URL digest, skipped 12 candidates per group to avoid the earlier review
+window, then used the next ten without filtering. The same AI reviewer assigned
+provisional categories before scoring. Summary-only failures were included as
+unknown. Go interface conversion was the single new match. At 86%, this fell
+short of the 90% goal. Shared search methods, a small sample and single-reviewer
+labels limit generalization. This panel should now be treated as exploratory.
