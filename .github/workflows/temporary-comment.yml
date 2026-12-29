@@ -1,0 +1,20 @@
+name: Temporary PR comment check
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    if: github.actor == github.repository_owner && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'test/pr-comment-isolated'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3d505522fd575c558d6342f94cefe5682f20cf11
+          persist-credentials: false
+      - uses: ./
+        with:
+          provider: mock
+          test-log: examples/pytest_failure.log
+          pr-comment: 'true'
