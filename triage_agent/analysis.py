@@ -73,13 +73,21 @@ def analyze_log(text: str, framework: str = "auto", patch: dict | None = None) -
     category = parsed["category"]
     detail = ": ".join(filter(None, (parsed["error_type"], parsed["error_message"])))
     supported = bool(detail and category != "unknown" and len(parsed["failed_tests"]) <= 1)
+    guidance = _GUIDANCE.get(category, "Collect the full traceback and rerun the failing test.")
+    if category == "unknown":
+        if parsed["error_type"] == "KeyError":
+            guidance = "Compare the missing key with the keys present in the mapping before lookup."
+        elif parsed["error_type"] == "ZeroDivisionError":
+            guidance = "Check where the denominator becomes zero and how empty inputs should be handled."
+        elif parsed["error_type"] == "ValueError" and "invalid literal for int()" in detail:
+            guidance = "Inspect the input to integer conversion for unit suffixes or an unexpected base."
     return AnalysisResult(
         failed_tests=parsed["failed_tests"], file=parsed["file"], line=parsed["line"], category=category,
         root_cause_candidates=[detail] if supported else [],
         evidence=[detail] if detail else [], confidence="medium" if supported else "low",
         uncertainty="The log alone cannot establish the underlying cause." if supported else
                     "Insufficient evidence to isolate a single cause.",
-        recommended_fix=_GUIDANCE.get(category, "Collect the full traceback and rerun the failing test."),
+        recommended_fix=guidance,
         unified_diff=mask_secrets(patch_diff(patch)) if patch else None,
         needs_confirmation=["Reproduce the failure and rerun the suite after any change."],
     )

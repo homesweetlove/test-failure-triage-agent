@@ -84,3 +84,50 @@ def test_unittest_verbose_ok_does_not_span_lines():
     result = parse_failure_log(log)
     assert result["framework"] == "unittest" and result["passed"]
     assert parse_failure_log("ok\texample.org/demo\t0.002s")["framework"] == "go"
+
+
+@pytest.mark.parametrize("kind,detail,hint", [
+    ("KeyError", "'retry'", "key"),
+    ("ZeroDivisionError", "division by zero", "denominator"),
+    ("ValueError", "invalid literal for int() with base 10: '12ms'", "integer"),
+])
+def test_exception_during_assertion_evaluation(kind, detail, hint):
+    from triage_agent.analysis import analyze_log
+
+    log = (f">   assert operation(value) == expected\nE   {kind}: {detail}\n"
+           f"tests/test_x.py:7: {kind}\nFAILED tests/test_x.py::test_eval - {kind}: {detail}\n1 failed")
+    result = analyze_log(log)
+    assert result.category == "unknown" and result.confidence == "low"
+    assert result.evidence == [f"{kind}: {detail}"]
+    assert hint in result.recommended_fix.lower()
+    assert not result.verified
+
+
+def test_real_assertion_is_not_hidden_by_error_in_trace():
+    log = ("KeyError: 'old'\nDuring handling of the above exception:\n"
+           "E   AssertionError: expected a value\nFAILED test_a.py::test_x")
+    assert parse_failure_log(log)["category"] == "assertion_failure"
+
+
+def test_rust_panic_after_build_output():
+    log = ("error: could not compile component\n"
+           "thread 'add' panicked at /home/<user>/src/lib.rs:6:7:\n"
+           "assertion `left == right` failed\n  left: 4\n right: 5\n"
+           "test result: FAILED. 0 passed; 1 failed\nerror: test failed")
+    parsed = parse_failure_log(log)
+    assert parsed["category"] == "assertion_failure"
+    assert parsed["error_type"] == "panic"
+
+
+@pytest.mark.parametrize("diagnostic,expected", [
+    ("panic: reflect: call of reflect.Value.IsNil on array Value", "type_mismatch"),
+    ("panic: interface conversion: interface {} is nil, not bool", "type_mismatch"),
+    ("panic: assignment to entry in nil map", "null_reference"),
+    ("thread 'a' panicked at src/lib.rs:1:1:\ncalled `Option::unwrap()` on a `None` value", "null_reference"),
+    ("thread 'a' panicked at src/lib.rs:1:1:\nFailed to compile test foo", "compilation_error"),
+    ("FAILED test_x.py::test_wrong - Failed: DID NOT RAISE <class 'ValueError'>", "assertion_failure"),
+    ("EnvValidationError: API_URL is not set.", "configuration_error"),
+    ("TypeError: Cannot destructure property 'x' of 'y' as it is undefined.", "null_reference"),
+])
+def test_runtime_diagnostics(diagnostic, expected):
+    assert parse_failure_log(diagnostic)["category"] == expected

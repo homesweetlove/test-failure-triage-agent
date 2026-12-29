@@ -1,6 +1,6 @@
 # GitHub Marketplace preparation
 
-**Unpublished.** No v1 tag or release exists. This checklist records future work and does not authorize publication.
+**Unpublished.** The GitHub release and Marketplace listing are separate. This checklist records future work and does not authorize publication.
 
 - [ ] Confirm repository eligibility, listing name availability, maintainer access and current Marketplace requirements.
 - [ ] Review [action.yml](../action.yml) inputs, defaults, outputs, description and optional branding against the README examples.

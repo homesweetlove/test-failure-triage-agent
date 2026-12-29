@@ -2,9 +2,9 @@
 
 테스트 로그에서 실패한 테스트와 소스 위치, 추정 원인, 다음 확인 사항을 정리해 보고서로 만듭니다.
 
-[English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
+[웹 데모 사용하기](https://homesweetlove.github.io/test-failure-triage-agent/play/) · [English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**운영 준비 상태 — 알파(0.5.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. GitHub 호스팅 러너에서 [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. [로컬 모델 실험](docs/ADVICE.md)으로 조언 기능을 확인했습니다. GitHub에서 [PR 댓글 생성과 수정](docs/PR_COMMENT_VERIFICATION.md)을 확인했습니다. 외부 모델 API는 미검증 상태입니다.
+**버전 1.0.0.** 분석 결과는 직접 검토하세요. 운영 환경에서의 사용은 아직 검증하지 않았습니다. Marketplace와 PyPI 게시는 준비 중입니다. [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. [로컬 모델 실험](docs/ADVICE.md)으로 조언 기능을 확인했습니다. GitHub에서 [PR 댓글 생성과 수정](docs/PR_COMMENT_VERIFICATION.md)을 확인했습니다. 외부 모델 API는 미검증 상태입니다.
 
 ## 30초 빠른 시작
 
@@ -107,6 +107,9 @@ triage-agent --repo ./my-project --log ./pytest.log --out ./local-results
 triage-agent --repo ./my-project --log ./pytest.log --out ./local-results --trusted-local --max-fix-attempts 3
 ```
 
+Linux에서 `triage-agent --demo --bwrap`을 실행하거나 `--trusted-local` 대신 `--bwrap`을 지정하면 임시 복사본에서 네트워크와 프로세스를 격리해 pytest를 실행합니다. 격리 설정에 실패하면 검증을 중단합니다. [보안 한계](SECURITY.md)를 확인하고 일회용 환경에서 신뢰하는 코드만 실행하세요.
+
+
 `result_fixed.json`과 `spans_fixed.jsonl`을 확인하세요. 단일 실행은 수정이 검증되면 0, 분석 전용 등 그 외에는 1을 반환합니다. pytest 요약에 실패한 테스트 ID가 하나여야 하며 원본에서 실패가 재현되어야 합니다. 수정 후 해당 테스트가 개별 및 전체 실행에서 명시적으로 통과하고, 기존 통과 항목을 유지한 채 전체 테스트가 성공해야 합니다. 수정은 임시 복사본에만 적용합니다.
 
 ## 모델 제공자
@@ -135,9 +138,11 @@ pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 �
 
 ## 벤치마크
 
+[CPU에서 소형 모델 3종을 비교](experiments/cpu_advice/README.md)했습니다. 자체 파서와 Qwen2.5 1.5B는 각각 15건 중 10건의 오류 유형을 맞혔습니다. AI 평가자 한 명이 원인 설명과 다음 조치를 모두 적절하다고 판단한 1.5B 응답은 새 Python 예제 10건 중 6건, 기존 공개 로그 5건 중 0건이었습니다.
+
 [Python 대조 실험](docs/PYTHON_CONTROLS.md)에서는 정상 실행 50건과 의도적으로 실패시킨 50건을 비교했습니다. 생성한 예제로 실패 감지 여부를 확인했으며 오류 유형 분류 정확도와는 별도로 집계했습니다.
 
-아래 정확도는 **규칙 기반 분류기**가 정답 범주와 일치한 비율입니다. 로컬 모델 실험에서는 조언 기능만 평가했습니다. mock은 정해진 규칙에 따라 응답합니다.
+아래 정확도는 **규칙 기반 분류기**가 정답 범주와 일치한 비율입니다. 위의 모델 비교 실험과는 평가 자료가 다릅니다. mock은 정해진 규칙에 따라 응답합니다.
 
 ### 원본 실제 로그 105건
 
@@ -146,6 +151,12 @@ pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 �
 ### 공개 배포용 실제 로그 93건
 
 [2026-12-28 라이선스 검토](benchmark_real/README.md)에서 12건은 로그 본문을 제외하고 메타데이터와 정답만 남겼습니다. [현재 결과](benchmark_real/RESULTS.md)에서 규칙 기반 정확도는 **86.0% (80/93)**였습니다. 규칙에 mock을 추가해도 정확도는 같았습니다. **평가 대상과 분모가 달라 원본과 직접 비교할 수 없습니다.** `python3 benchmark_real/evaluate.py`는 본문이 있는 93건만 오프라인에서 평가합니다.
+
+### 공개 이슈 200건 추가 평가
+
+[추가 평가](benchmark_real/field/README.md)에서 기존 표본과 겹치지 않는 저장소 200곳의 이슈를 분석했습니다. 규칙 파서와 AI가 임시로 붙인 분류의 일치율은 수정 전후 모두 **171/200(85.5%)**였습니다. 이 표본은 출처·해시·분류 결과만 배포합니다. 수정 후 기존 두 표본의 일치 건수는 각각 **81/93**, **31/35**였습니다.
+
+[후속 평가](benchmark_real/field/README.md)에서 기존 199건은 170건에서 178건으로, 새 50건은 42건에서 43건으로 일치 건수가 늘었습니다.
 
 ### 독립 평가용 실제 로그 35건 (holdout2)
 
