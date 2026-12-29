@@ -1,0 +1,37 @@
+name: GitHub release 1.0.0
+on:
+  push:
+    branches: [publish/github-1.0.0]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'homesweetlove/test-failure-triage-agent' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cd6f3ba8378a18243c9cf5ff7ebc740941ef035d
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git rev-parse HEAD)" = "cd6f3ba8378a18243c9cf5ff7ebc740941ef035d"
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+          cd dist
+          sha256sum *.whl *.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+      - name: Publish reviewed assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "cd6f3ba8378a18243c9cf5ff7ebc740941ef035d"
+          gh release create v1.0.0 dist/* --target cd6f3ba8378a18243c9cf5ff7ebc740941ef035d --title "Test Failure Triage Agent 1.0.0" --notes "Analyze test logs without running project code. Try four examples or paste a sanitized log in the [browser playground](https://homesweetlove.github.io/test-failure-triage-agent/play/).
+
+          Includes a read-only GitHub Action, optional model advice, and opt-in isolated pytest checks on Linux. Analysis alone does not verify fixes. Review diagnostics before acting. See the [release notes](https://github.com/homesweetlove/test-failure-triage-agent/blob/cd6f3ba8378a18243c9cf5ff7ebc740941ef035d/CHANGELOG.md) and [security limits](https://github.com/homesweetlove/test-failure-triage-agent/blob/cd6f3ba8378a18243c9cf5ff7ebc740941ef035d/SECURITY.md).
+
+          Install the attached wheel with Python 3.10 or newer. Verify the downloads against SHA256SUMS."
