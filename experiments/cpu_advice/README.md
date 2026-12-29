@@ -49,3 +49,34 @@ A single AI reviewer scored 60 shuffled responses with model names withheld. Wri
 - [Review protocol](PROTOCOL.md) and [fixtures with reference criteria](cases.py)
 - [Per-case score ledger](scores.csv) and [controlled responses](sample.json), joined by number. Public issue responses are omitted to avoid republishing excerpts.
 - [Model revisions and replay](MODELS.md). Run `python review.py report` here to recalculate totals without any weights or external services.
+
+## Short issue excerpts · 2026-12-29
+
+A second CPU run evaluated the Qwen2.5 0.5B Instruct Q4_K_M checkpoint from
+[MODELS.md](MODELS.md) with llama-cpp-python 0.3.38 and the unchanged
+[comparison prompt](compare.py). From the first five queries of the
+[original panel](../../benchmark_real/field/README.md), take the four shortest
+matching excerpts per search group by character count, breaking ties in ledger
+order. This reuses development data with provisional AI labels. The new 50 cases
+were excluded. The [20 predictions](field_scores.csv) cover seven categories.
+
+| Method | Category matches | Median time |
+| --- | ---: | ---: |
+| Rules | 19/20 | 0.673 ms |
+| Qwen classification | 0/20 | 6.25 s |
+| Rules plus Qwen advice | 19/20 | 20.20 s |
+
+Qwen chose environment_mismatch 14 times despite zero such references.
+Two classifications failed validation and counted as misses. Hybrid advice
+preserved every parser result by design. Nineteen responses passed structure
+checks and one fell back. Advice quality was not graded. Selective routing would
+have requested four replies. Times exclude model loading and reflect this
+shared CPU run only. Short excerpts, reused data, a single model and prompt
+make this unsuitable for estimating general LLM performance.
+
+Run `python field_report.py` here for an offline recount. With a private
+[cache](../../benchmark_real/field/README.md) containing the original first
+five batches, run `python field_run.py CACHE QWEN_GGUF PRIVATE.jsonl` followed by
+`python field_report.py --run PRIVATE.jsonl`. Check the checkpoint digest
+first. Keep private outputs outside the repository. Each case makes two
+local calls, one for classification and one for advice.

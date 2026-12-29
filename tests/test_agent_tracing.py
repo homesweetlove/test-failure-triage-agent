@@ -137,3 +137,25 @@ def test_cli_exit_codes(tmp_path, monkeypatch):
     monkeypatch.delenv("SENTRY_DSN", raising=False)
     assert main(["--scenario", "buggy", "--out", str(tmp_path)]) == 1
     assert main(["--demo", "--out", str(tmp_path)]) == 0
+
+
+def test_flush_waits_for_local_delivery(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import threading
+
+    cap = tracing.CaptureTransport(tmp_path / "record.jsonl")
+    monkeypatch.setattr(tracing, "_transport", cap)
+    monkeypatch.setattr(sentry_sdk, "flush", lambda timeout: None)
+    cap._pending_runs.add("wanted")
+    assert not cap.wait_for_runs(timeout=0)
+    cap._pending_runs.add("wanted")
+    item = SimpleNamespace(type="span", payload=SimpleNamespace(json={
+        "items": [{"name": "triage.run", "trace_id": "wanted"}]}))
+    worker = threading.Timer(0.03, cap.capture_envelope, [SimpleNamespace(items=[item])])
+    worker.start()
+    try:
+        tracing.flush()
+        assert json.loads(cap.jsonl_path.read_text())["trace_id"] == "wanted"
+        assert cap.wait_for_runs(timeout=0)
+    finally:
+        worker.join()

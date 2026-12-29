@@ -45,6 +45,8 @@ class CaptureTransport(Transport):
         self.spans: list[dict[str, Any]] = []
         self.events: list[dict[str, Any]] = []
         self._lock = threading.Lock()
+        self._written = threading.Condition(self._lock)
+        self._pending_runs: set[str] = set()
         if self.jsonl_path:
             try:
                 self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
@@ -72,6 +74,10 @@ class CaptureTransport(Transport):
                 with suppress(OSError), self.jsonl_path.open("a") as fh:
                     for r in records:
                         fh.write(json.dumps(r, default=str) + "\n")
+            for record in records:
+                if record["name"] == "triage.run":
+                    self._pending_runs.discard(record["trace_id"])
+            self._written.notify_all()
         if self.forward is not None:
             with suppress(Exception):
                 self.forward.capture_envelope(envelope)
@@ -96,6 +102,16 @@ class CaptureTransport(Transport):
             "duration_ms": round((end - start) * 1000, 3) if start is not None and end is not None else None,
             "attributes": attrs,
         }
+
+    def wait_for_runs(self, timeout=1.0):
+        # The SDK can remove a batch from its queue before delivery on a
+        # worker thread. Wait for local recording, bounded if delivery fails.
+        with self._written:
+            pending = self._pending_runs.copy()
+            delivered = self._written.wait_for(
+                lambda: pending.isdisjoint(self._pending_runs), timeout=timeout)
+            self._pending_runs.difference_update(pending)
+            return delivered
 
     def flush(self, timeout, callback=None) -> None:
         if self.forward is not None:
@@ -151,6 +167,8 @@ def sentry_cloud_enabled() -> bool:
 def flush() -> None:
     with suppress(Exception):
         sentry_sdk.flush(timeout=10)
+        if _transport is not None:
+            _transport.wait_for_runs()
 
 
 class _Span:
@@ -179,4 +197,8 @@ def start_span(**kwargs):
     finally:
         if capture.span is not None:
             with suppress(Exception):
+                transport = _transport
+                if transport and capture.trace_id and kwargs.get("name") == "triage.run":
+                    with transport._written:
+                        transport._pending_runs.add(capture.trace_id)
                 manager.__exit__(None, None, None)

@@ -68,3 +68,21 @@ def test_followup_panels():
                 seen.add(repo)
             assert all(r[k] in CATEGORIES for k in ("baseline", "candidate", "reference"))
         assert [sum(r[k] == r["reference"] for r in rows) for k in ("baseline", "candidate")] == expected
+
+
+def test_short_cpu_panel():
+    from experiments.cpu_advice.field_report import HERE as cpu_dir, summarize
+
+    with (HERE / "cases.csv").open(encoding="utf-8", newline="") as f:
+        refs = {r["source"] + r["rank"]: r for r in csv.DictReader(f)}
+    with (cpu_dir / "field_scores.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        ref = refs[row["id"]]
+        assert ref["reference"] == row["target"]
+        assert int(ref["query"][:2]) < 5
+        assert re.fullmatch("[0-9a-f]{64}", row["sha256"])
+        assert row["prediction"] in (*CATEGORIES, "invalid")
+    stats = summarize(rows)
+    assert (stats["rules"], stats["model"], stats["invalid"]) == (19, 0, 2)
+    assert (stats["available"], stats["selective"]) == (19, 4)
