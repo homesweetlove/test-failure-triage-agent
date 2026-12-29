@@ -1,0 +1,27 @@
+name: Publish reviewed v1.0.0 distributions
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'homesweetlove/test-failure-triage-agent' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Retrieve release assets and verify checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --dir dist --pattern 'test_failure_triage_agent-1.0.0-py3-none-any.whl' --pattern 'test_failure_triage_agent-1.0.0.tar.gz' --pattern SHA256SUMS
+          cd dist
+          test "$(wc -l < SHA256SUMS)" = 2
+          grep -Eq '^[0-9a-f]{64}  test_failure_triage_agent-1\.0\.0-py3-none-any\.whl$' SHA256SUMS
+          grep -Eq '^[0-9a-f]{64}  test_failure_triage_agent-1\.0\.0\.tar\.gz$' SHA256SUMS
+          sha256sum -c SHA256SUMS
+          mv SHA256SUMS ..
+      - uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e
