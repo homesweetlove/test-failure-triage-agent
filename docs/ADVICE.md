@@ -52,3 +52,5 @@ python scripts/benchmark_advice.py --model local --yes
 ```
 
 The replay accepts loopback endpoints only, supplies no API key, and records structured status and timing, not diagnosis quality. Check that your server does not forward requests.
+
+A [follow-up on 20 short issue excerpts](../experiments/cpu_advice/README.md#short-issue-excerpts--2026-12-29) found 19 category matches with rules and zero with standalone Qwen2.5 0.5B. Keep the parser's category when adding optional advice.

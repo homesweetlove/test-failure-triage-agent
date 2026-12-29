@@ -1,4 +1,4 @@
-"""Trusted-local pytest verification. Temporary copies provide rollback only."""
+"""Pytest verification with optional Linux namespace isolation."""
 from __future__ import annotations
 
 import ast
