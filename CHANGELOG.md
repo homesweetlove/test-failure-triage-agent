@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
-The working package version is 0.5.0. There is no v1 tag and v1.0.0 remains unreleased. Marketplace and PyPI publication are pending.
+Try the [interactive playground](https://homesweetlove.github.io/test-failure-triage-agent/play/) with four examples or a sanitized log. The browser runs the same Python rules as the CLI.
 
 ### Parser and evaluation
 

@@ -2,9 +2,9 @@
 
 테스트 로그에서 실패한 테스트와 소스 위치, 추정 원인, 다음 확인 사항을 정리해 보고서로 만듭니다.
 
-[English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
+[웹 데모 사용하기](https://homesweetlove.github.io/test-failure-triage-agent/play/) · [English](README.md) · [HTML 보고서 예시](docs/report-demo.html) · [트레이스 뷰어](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**운영 준비 상태 — 알파(0.5.0, 출시 전).** 운영 환경에서의 사용은 아직 검증하지 않았습니다. 도입을 검토할 때는 읽기 전용 분석을 사용하고 결과를 직접 확인하세요. v1 태그가 없고 v1.0.0도 아직 출시하지 않았으며 GitHub Marketplace와 PyPI에도 게시하지 않았습니다. GitHub 호스팅 러너에서 [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. [로컬 모델 실험](docs/ADVICE.md)으로 조언 기능을 확인했습니다. GitHub에서 [PR 댓글 생성과 수정](docs/PR_COMMENT_VERIFICATION.md)을 확인했습니다. 외부 모델 API는 미검증 상태입니다.
+**버전 1.0.0.** 분석 결과는 직접 검토하세요. 운영 환경에서의 사용은 아직 검증하지 않았습니다. Marketplace와 PyPI 게시는 준비 중입니다. [오프라인 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519)와 [모의 Action 테스트](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370)를 통과했습니다. [로컬 모델 실험](docs/ADVICE.md)으로 조언 기능을 확인했습니다. GitHub에서 [PR 댓글 생성과 수정](docs/PR_COMMENT_VERIFICATION.md)을 확인했습니다. 외부 모델 API는 미검증 상태입니다.
 
 ## 30초 빠른 시작
 

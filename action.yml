@@ -1,5 +1,8 @@
 name: Test failure triage agent
 description: Analyze a test log without executing repository code or verifying changes
+branding:
+  icon: activity
+  color: green
 inputs:
   mode:
     description: "direct (original behavior), hybrid (rules plus model advice), or selective (uncertain cases only)"

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Log playground · Test Failure Triage Agent</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><a href="https://github.com/homesweetlove/test-failure-triage-agent" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#173633"/><path d="M5 17h6l3-8 4 15 3-7h6" stroke="#9bf5c8" stroke-width="2.4" fill="none"/></svg> Test Failure Triage Agent</a><a href="../">Trace viewer ↗</a></nav></header>
+<main>
+<div class="eyebrow">DEVELOPER TOOLS &nbsp; / &nbsp; PLAYGROUND</div>
+<h1>Why did this test fail?</h1>
+<p>Try a sample or paste a sanitized log. Analysis runs in your browser.</p>
+<section aria-label="Log playground">
+<div class="editor">
+<div class="bar"><label for="log">Test output</label><button id="clear">Clear</button></div>
+<div id="samples" aria-label="Example logs"></div>
+<textarea id="log" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a test log here…" maxlength="65536"></textarea>
+<div class="actions"><small id="size"></small><button id="run" disabled>Analyze log &nbsp; →</button></div>
+</div>
+<article aria-live="polite">
+<div class="bar">Diagnosis <button id="save" disabled>Save JSON ↓</button></div>
+<div id="result"></div>
+</article>
+</section>
+<footer><span>Custom input loads Python from jsDelivr. No logs are uploaded. Limit 64 KiB.</span><a href="https://github.com/homesweetlove/test-failure-triage-agent#readme">CLI guide ↗</a></footer>
+</main>
+<script src="app.js"></script>
+</html>

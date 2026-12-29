@@ -1,0 +1,109 @@
+{
+  "examples": {
+    "pytest": {
+      "log": "tests/test_calc.py::test_add FAILED\n>   assert add(2, 3) == 5\n\nsrc/calc.py:5: in add\n>   return a + b[0]\nE   TypeError: 'int' object is not subscriptable\n\nFAILED tests/test_calc.py::test_add - TypeError: 'int' object is not subscriptable\n1 failed, 1 passed in 0.04s",
+      "report": {
+        "failed_tests": [
+          "tests/test_calc.py::test_add"
+        ],
+        "file": "src/calc.py",
+        "line": 5,
+        "category": "type_mismatch",
+        "root_cause_candidates": [
+          "TypeError: 'int' object is not subscriptable"
+        ],
+        "evidence": [
+          "TypeError: 'int' object is not subscriptable"
+        ],
+        "confidence": "medium",
+        "uncertainty": "The log alone cannot establish the underlying cause.",
+        "recommended_fix": "Check the failing operation and the types supplied by its caller.",
+        "unified_diff": null,
+        "verified": false,
+        "needs_confirmation": [
+          "Reproduce the failure and rerun the suite after any change."
+        ]
+      }
+    },
+    "Jest": {
+      "log": "FAIL src/user.test.js\n  ● renders the account\n    TypeError: Cannot read properties of null (reading 'name')\n      at render (src/user.js:18:4)\nTests: 1 failed, 3 passed",
+      "report": {
+        "failed_tests": [
+          "renders the account"
+        ],
+        "file": "src/user.js",
+        "line": 18,
+        "category": "null_reference",
+        "root_cause_candidates": [
+          "TypeError: Cannot read properties of null (reading 'name')"
+        ],
+        "evidence": [
+          "TypeError: Cannot read properties of null (reading 'name')"
+        ],
+        "confidence": "medium",
+        "uncertainty": "The log alone cannot establish the underlying cause.",
+        "recommended_fix": "Trace where the missing value originates and check the expected null handling.",
+        "unified_diff": null,
+        "verified": false,
+        "needs_confirmation": [
+          "Reproduce the failure and rerun the suite after any change."
+        ]
+      }
+    },
+    "Go": {
+      "log": "--- FAIL: TestLookup (0.00s)\npanic: runtime error: index out of range [2] with length 2\n    lookup_test.go:17\nFAIL example.org/lookup",
+      "report": {
+        "failed_tests": [
+          "TestLookup"
+        ],
+        "file": "lookup_test.go",
+        "line": 17,
+        "category": "index_error",
+        "root_cause_candidates": [
+          "panic: runtime error: index out of range [2] with length 2"
+        ],
+        "evidence": [
+          "panic: runtime error: index out of range [2] with length 2"
+        ],
+        "confidence": "medium",
+        "uncertainty": "The log alone cannot establish the underlying cause.",
+        "recommended_fix": "Compare the requested index with the collection length at the failing frame.",
+        "unified_diff": null,
+        "verified": false,
+        "needs_confirmation": [
+          "Reproduce the failure and rerun the suite after any change."
+        ]
+      }
+    },
+    "Rust": {
+      "log": "# Synthetic example: cargo test output shape (not produced by a real cargo run).\nrunning 2 tests\ntest calc::tests::test_divide ... ok\ntest calc::tests::test_add ... FAILED\n\nfailures:\n\n---- calc::tests::test_add stdout ----\n\nthread 'calc::tests::test_add' panicked at src/calc.rs:5:5:\nassertion `left == right` failed\n  left: -1\n right: 5\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nfailures:\n    calc::tests::test_add\n\ntest result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "report": {
+        "failed_tests": [
+          "calc::tests::test_add"
+        ],
+        "file": "src/calc.rs",
+        "line": 5,
+        "category": "assertion_failure",
+        "root_cause_candidates": [
+          "panic: assertion `left == right` failed"
+        ],
+        "evidence": [
+          "panic: assertion `left == right` failed"
+        ],
+        "confidence": "medium",
+        "uncertainty": "The log alone cannot establish the underlying cause.",
+        "recommended_fix": "Compare actual and expected values against the test contract.",
+        "unified_diff": null,
+        "verified": false,
+        "needs_confirmation": [
+          "Reproduce the failure and rerun the suite after any change."
+        ]
+      }
+    }
+  },
+  "sources": {
+    "parsers": "\"\"\"Extract diagnostics from untrusted text. Never resolve paths or execute log content.\"\"\"\nfrom __future__ import annotations\n\nimport re\n\n_DETECT = {\n    \"go\": r\"^--- FAIL:|^=== RUN|\\.go:\\d+|^ok[ \\t]+\\S+[ \\t]+\",\n    \"cargo\": r\"panicked at|\\.rs:\\d+|^test result:|^test \\S+ \\.\\.\\. FAILED|cargo test\",\n    \"unittest\": r\"^(?:FAIL|ERROR): test|^Ran \\d+ tests? in|^FAILED \\(\",\n    \"vitest\": r\"vitest|❯|^[ \\t]*FAIL\\s+\\S+\\.[cm]?[jt]sx?\\s+>\",\n    \"jest\": r\"jest|^[ \\t]*(?:FAIL\\s+|● |✕ |Tests:\\s+)\",\n    \"pytest\": r\"pytest|\\.py[: ]|^FAILED |\\b\\d+ passed\",\n}\n_EXPLICIT_FLAKY = r\"\\bflaky\\b|\\bpassed (?:on|after) retr(?:y|ies)\\b\"\n_RULES = {\n    \"flaky_test\": (\n        _EXPLICIT_FLAKY\n        + r\"|\\bpassed (?:on|after) (?:(?:a|one|the|first|\\d+) )?(?:retries|retry|re-?runs?)\\b\"\n        r\"|\\bintermittent(?:ly)? (?:test )?fail(?:s|ed|ing|ures?)?\\b\"\n        r\"|\\bfail(?:s|ed|ing|ures?)? intermittently\\b\"\n    ),\n    \"resource_exhaustion\": r\"memoryerror|out of memory|oomkilled|no space left|too many open files|resource exhausted|maximum call stack size exceeded\",\n    \"timeout\": r\"timeouterror|timed? out|\\btimeout\\b|deadline exceeded\",\n    \"environment_mismatch\": r\"version mismatch|unsupported (?:python|node|runtime|version)|requires python|incompatible version|wrong (?:python|node) version\",\n    \"configuration_error\": r\"envvalidationerror|config(?:uration)?error|invalid config|missing (?:required )?(?:config|env)|environment variable .*not set|improperlyconfigured|\\buri\\b.{0,10}parameter.{0,80}must be a string, got [\\\"']?undefined\\b\",\n    \"dependency_error\": r\"cannot find module|missing dependency|failed to (?:resolve|select|load|get).*depend|dependency (?:conflict|error)|no required module provides\",\n    \"import_error\": r\"importerror|modulenotfounderror|no module named|cannot import|unresolved import|error collecting\",\n    \"compilation_error\": (\n        r\"failed to compile\\b|syntaxerror|compil(?:ation error|ation failed|e error)|could not compile\"\n        r\"|error\\[E\\d+\\]|\\bTS\\d{4,5}:|error TS\\d+\\b|build failed|undefined:\"\n    ),\n    \"null_reference\": (\n        r\"\\bnonetype['\\\"]? object (?:has no attribute|is not (?:subscriptable|callable))\"\n        r\"|assignment to entry in nil map|Option::unwrap\\(\\).{0,12}\\bNone\\b\"\n        r\"|cannot destructure property .{1,160} as it is (?:undefined|null)\"\n        r\"|nullpointer|nullreference|nil pointer|cannot read (?:properties|property).*?(?:null|undefined)|null reference\"\n    ),\n    \"index_error\": r\"indexerror|index out of (?:range|bounds)|slice bounds|out of bounds\",\n    \"type_mismatch\": r\"panic: (?:interface conversion:|reflect: call of reflect\\.Value\\.)|typeerror|type mismatch|mismatched types|not subscriptable|is not a function\",\n    \"assertion_failure\": r\"Failed: DID NOT RAISE\\b|assertion(?:error| failed| .*failed)|\\bassert\\b|expect\\(|\\bexpected\\b|\\bgot\\b.*\\bwant\\b|not equal\",\n}\nCATEGORIES = (*_RULES, \"unknown\")\n\n\ndef classify(text: str) -> str:\n    return next((name for name, pattern in _RULES.items() if re.search(pattern, text, re.I)), \"unknown\")\n\n\n_NAMES = {\n    \"pytest\": r\"^(?:FAILED|ERROR) (.+?)(?: - .*)?$\",\n    \"unittest\": r\"^(?:FAIL|ERROR): (.+)$\",\n    \"cargo\": r\"^test (\\S+) \\.\\.\\. FAILED$\",\n    \"go\": r\"^--- FAIL: (\\S+)\",\n    \"jest\": r\"^● (.+)$\",\n    \"vitest\": r\"^FAIL\\s+\\S+\\s+>\\s+(.+)$\",\n}\n_FRAME = re.compile(r\"\"\"(?:^|[\\s(\\\"'])([^\\s(\"'<>]+\\.(?:py|[cm]?[jt]sx?|rs|go))(?::|\", line )(\\d{1,9})\\b(?::\\d+)?\"\"\")\n_ERROR = re.compile(r\"(?:^|\\s)([\\w.]*(?:Error|Exception)\\b|panic\\b|error\\[E\\d+\\]|error\\b|TS\\d{4,5}(?=:)):?\\s*(.*)$\")\n\n\ndef parse_failure_log(text: str, framework: str = \"auto\") -> dict:\n    text = re.sub(r\"\\x1b\\[[0-9;]*m\", \"\", text)\n    if framework == \"auto\":\n        framework = next((k for k, p in _DETECT.items() if re.search(p, text, re.I | re.M)), \"unknown\")\n    elif framework not in _NAMES:\n        raise ValueError(\"Unsupported test framework\")\n    names, frames, errors, short_names = [], [], [], []\n    suite = None\n    # A printed, explicitly handled exception is not a traceback. Only\n    # discount it when a Python runner also reports a completed passing run.\n    python_success = framework in (\"pytest\", \"unittest\", \"unknown\") and bool(re.search(\n        r\"^(?:[= \\t]*\\d+ passed in [\\d.]+s[= \\t]*\\r?$|Ran \\d+ tests? in [\\d.]+s\\s+OK\\r?$)\",\n        text, re.M))\n    lines = text.splitlines()\n    for i, raw in enumerate(lines):\n        line = raw.strip()\n        if framework in _NAMES and (match := re.match(_NAMES[framework], line)):\n            names.append(match[1])\n        if framework in (\"jest\", \"vitest\"):\n            if match := re.match(r\"^FAIL\\s+(\\S+)\", line):\n                suite = match[1]\n            if match := re.match(r\"^[×✕✖x]\\s+(.+?)(?:\\s+\\(?\\d+\\s*ms\\)?)?$\", line):\n                short_names.append(match[1])\n        frame = _FRAME.search(line)\n        if frame and int(frame[2]):\n            frames.append((frame[1], int(frame[2])))\n        # Code examples in issue reports can quote unrelated exceptions.\n        if line.startswith((\"//\", \"# \")):\n            continue\n        if \"panicked at\" in line:\n            msg = line.split(\"panicked at\", 1)[1].strip()\n            if frame:\n                msg = line[frame.end():].strip(\": \") or (lines[i + 1].strip() if i + 1 < len(lines) else \"\")\n            elif re.search(r\"\\.rs:\\d+:\\d+:$\", msg) and i + 1 < len(lines):\n                # Redacted paths (for example /home/<user>/...) need not\n                # match the path extractor to identify the next-line panic.\n                msg = lines[i + 1].strip()\n            errors.append((\"panic\", msg))\n        elif match := _ERROR.search(line):\n            prefix = line[:match.start(1)].strip()\n            if (python_success and match[1].endswith((\"Error\", \"Exception\"))\n                    and re.fullmatch(r\"(?:\\S+\\.py\\s+)?(?:handled|caught)\", prefix, re.I)):\n                continue\n            errors.append(match.groups())\n        elif framework == \"go\" and frame and (msg := line[frame.end():].strip(\": \")):\n            errors.append((\"failure\", msg))\n        elif re.match(r\"^(?:E\\s+assert|expect\\(|Expected|Cannot find module)\", line, re.I):\n            errors.append((\"assertion\" if \"module\" not in line else \"dependency\", line))\n    failed = list(dict.fromkeys(names or short_names))\n    if framework == \"pytest\":\n        frames = [f for f in frames if not f[0].replace(\"\\\\\", \"/\").split(\"/\")[-1].startswith(\"test_\")] or frames\n    path, number = frames[-1] if frames else (suite, None)\n    if not path and failed and framework == \"pytest\" and \"::\" in failed[0]:\n        path = failed[0].split(\"::\", 1)[0]\n    if len(failed) > 1:\n        path, number = None, None\n    diagnostic = \"\\n\".join(f\"{kind}: {msg}\" for kind, msg in errors)\n    error_type, message = errors[0] if errors else (None, None)\n    category = classify(diagnostic)\n    # A final concrete exception or compiler code can supersede earlier\n    # failures. Keep bare exception names and build summaries secondary.\n    for kind, msg in reversed(errors):\n        if not msg or not (\n            kind.endswith((\"Error\", \"Exception\")) or kind.startswith((\"panic\", \"error[\", \"TS\"))\n        ):\n            continue\n        specific = classify(f\"{kind}: {msg}\")\n        if specific != \"unknown\" and (specific != \"assertion_failure\" or kind == \"panic\"):\n            category = specific\n            error_type, message = kind, msg\n        break\n    # An exception raised while evaluating assert is not a failed comparison.\n    # Preserve the taxonomy when no specific category covers the exception.\n    last_exception = next(((k, m) for k, m in reversed(errors)\n                           if k.endswith((\"Error\", \"Exception\")) and m), None)\n    if (framework == \"pytest\" and last_exception\n            and last_exception[0] in (\"KeyError\", \"ZeroDivisionError\", \"ValueError\")\n            and category in (\"unknown\", \"assertion_failure\")\n            and len(failed) <= 1):\n        error_type, message = last_exception\n        category = \"unknown\"\n    elif category == \"unknown\":\n        category = classify(text)\n    elif re.search(_EXPLICIT_FLAKY, text, re.I) or (\n        category == \"assertion_failure\" and re.search(_RULES[\"flaky_test\"], text, re.I)\n    ):\n        category = \"flaky_test\"\n    failure = re.search(r\"\\b[1-9]\\d* (?:failed|errors?)\\b|^[ \\t]*(?:FAIL(?:ED)?\\b|ERROR\\b|--- FAIL:)\", text, re.M)\n    success = re.search(r\"\\b\\d+ passed\\b|^OK\\s*$|^PASS\\b|^ok[ \\t]+\\S+|test result: ok\", text, re.M)\n    passed = bool(success and not (failed or failure or errors or category == \"flaky_test\"))\n    if not message and category != \"unknown\" and not passed:\n        message = next((s.strip() for s in lines if classify(s) == category), None)\n    return dict(framework=framework, failed_tests=failed, file=path, line=number,\n                error_type=error_type, error_message=message, category=category, passed=passed)\n",
+    "redaction": "\"\"\"Best-effort masking for diagnostics, reports and model inputs.\"\"\"\nimport os\nimport re\n\nKEYS = (\"OPENAI_API_KEY\", \"ANTHROPIC_API_KEY\", \"GEMINI_API_KEY\", \"GOOGLE_API_KEY\", \"LLM_API_KEY\")\n\n\ndef mask_secrets(text: str, *extra: str) -> str:\n    for key in sorted(filter(None, [*extra, *(os.getenv(k) for k in KEYS)]), key=len, reverse=True):\n        text = text.replace(key, \"[REDACTED]\")\n    text = re.sub(r\"-----BEGIN [^-]*PRIVATE KEY-----.*?(?:-----END [^-]*PRIVATE KEY-----|\\Z)\",\n                  \"[REDACTED]\", text, flags=re.S)\n    text = re.sub(r\"(?i)(\\bbearer[ \\t]+|\\b(?-i:Basic)[ \\t]+|\\bbasic[ \\t]+(?=[\\w+/]*[+/=\\d]))[\\w.+/=-]+\", r\"\\1[REDACTED]\", text)\n    text = re.sub(r\"(?i)(\\bauthorization[ \\t]*[:=][ \\t]*)[^\\r\\n]+\", r\"\\1[REDACTED]\", text)\n    text = re.sub(r\"\"\"(?i)((?:\\bkey|api[_-]?key|_key|token|password|passwd|pwd|_pass|\\bpass|secret|authorization)[\"']?\\s*[:=]\\s*)(?:\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|[^\\s,;&]+)\"\"\",\n                  r\"\\1[REDACTED]\", text)\n    return re.sub(r\"\\beyJ[\\w-]+\\.[\\w-]+\\.[\\w-]+|\\b(?:sk-|gh[pousr]_|github_pat_|AIza|AKIA)[\\w-]+|(?<=://)[^/\\s]+@\", \"[REDACTED]\", text)\n\n\ndef redact(value, *extra):\n    if isinstance(value, str):\n        return mask_secrets(value, *extra)\n    if isinstance(value, list):\n        return [redact(v, *extra) for v in value]\n    if isinstance(value, dict):\n        return {\n            mask_secrets(k, *extra): \"[REDACTED]\" if re.search(\n                r\"(?i)(?:^key|api[_-]?key|_key|password|passwd|pwd|_pass|\\bpass|secret|token|authorization)$\", k)\n            else redact(v, *extra)\n            for k, v in value.items()\n        }\n    return value\n",
+    "analysis": "\"\"\"Read-only analysis. Only independent verification can establish a passing fix.\"\"\"\nfrom __future__ import annotations\n\nfrom dataclasses import asdict, dataclass, field\nfrom difflib import unified_diff\n\nfrom .parsers import CATEGORIES, parse_failure_log\nfrom .redaction import mask_secrets\n\n\n_GUIDANCE = {\n    \"assertion_failure\": \"Compare actual and expected values against the test contract.\",\n    \"type_mismatch\": \"Check the failing operation and the types supplied by its caller.\",\n    \"null_reference\": \"Trace where the missing value originates and check the expected null handling.\",\n    \"index_error\": \"Compare the requested index with the collection length at the failing frame.\",\n    \"dependency_error\": \"Check dependency declarations and restore the locked versions.\",\n    \"import_error\": \"Check the import path and installed modules in the test environment.\",\n    \"timeout\": \"Identify the blocked operation and check its termination conditions.\",\n    \"configuration_error\": \"Compare required settings with the test configuration.\",\n    \"resource_exhaustion\": \"Measure resource usage and check for leaks or restrictive limits.\",\n    \"flaky_test\": \"Repeat the test with the same seed and check for shared state or timing dependencies.\",\n    \"compilation_error\": \"Resolve the first compiler diagnostic and rebuild before rerunning tests.\",\n    \"environment_mismatch\": \"Compare runtime and toolchain versions with the project requirements.\",\n}\n\n\n@dataclass\nclass AnalysisResult:\n    failed_tests: list[str] = field(default_factory=list)\n    file: str | None = None\n    line: int | None = None\n    category: str = \"unknown\"\n    root_cause_candidates: list[str] = field(default_factory=list)\n    evidence: list[str] = field(default_factory=list)\n    confidence: str = \"low\"\n    uncertainty: str = \"\"\n    recommended_fix: str = \"\"\n    unified_diff: str | None = None\n    verified: bool = False\n    needs_confirmation: list[str] = field(default_factory=list)\n\n    def to_dict(self):\n        return asdict(self)\n\n    @classmethod\n    def from_dict(cls, data: dict) -> AnalysisResult:\n        if not isinstance(data, dict) or data.keys() != cls.__dataclass_fields__.keys():\n            raise ValueError(\"Unexpected analysis fields\")\n        result = cls(**data)\n        for items in (result.failed_tests, result.root_cause_candidates, result.evidence, result.needs_confirmation):\n            if not isinstance(items, list) or not all(isinstance(item, str) for item in items):\n                raise ValueError(\"Expected a list of strings\")\n        if (result.category not in CATEGORIES or result.confidence not in (\"low\", \"medium\", \"high\")\n                or type(result.verified) is not bool\n                or any(v is not None and not isinstance(v, str) for v in (result.file, result.unified_diff))\n                or not all(isinstance(v, str) for v in (result.uncertainty, result.recommended_fix))\n                or result.line is not None and (type(result.line) is not int or result.line < 1)):\n            raise ValueError(\"Invalid analysis value\")\n        return result\n\n\ndef patch_diff(patch: dict) -> str:\n    path = patch[\"path\"]\n    def lines(value):\n        return [s + \"\\n\" for s in value.splitlines()]\n    return \"\".join(unified_diff(lines(patch[\"old\"]), lines(patch[\"new\"]), \"a/\" + path, \"b/\" + path))\n\n\ndef analyze_log(text: str, framework: str = \"auto\", patch: dict | None = None) -> AnalysisResult | None:\n    parsed = parse_failure_log(mask_secrets(text), framework)\n    if parsed[\"passed\"]:\n        return None\n    category = parsed[\"category\"]\n    detail = \": \".join(filter(None, (parsed[\"error_type\"], parsed[\"error_message\"])))\n    supported = bool(detail and category != \"unknown\" and len(parsed[\"failed_tests\"]) <= 1)\n    guidance = _GUIDANCE.get(category, \"Collect the full traceback and rerun the failing test.\")\n    if category == \"unknown\":\n        if parsed[\"error_type\"] == \"KeyError\":\n            guidance = \"Compare the missing key with the keys present in the mapping before lookup.\"\n        elif parsed[\"error_type\"] == \"ZeroDivisionError\":\n            guidance = \"Check where the denominator becomes zero and how empty inputs should be handled.\"\n        elif parsed[\"error_type\"] == \"ValueError\" and \"invalid literal for int()\" in detail:\n            guidance = \"Inspect the input to integer conversion for unit suffixes or an unexpected base.\"\n    return AnalysisResult(\n        failed_tests=parsed[\"failed_tests\"], file=parsed[\"file\"], line=parsed[\"line\"], category=category,\n        root_cause_candidates=[detail] if supported else [],\n        evidence=[detail] if detail else [], confidence=\"medium\" if supported else \"low\",\n        uncertainty=\"The log alone cannot establish the underlying cause.\" if supported else\n                    \"Insufficient evidence to isolate a single cause.\",\n        recommended_fix=guidance,\n        unified_diff=mask_secrets(patch_diff(patch)) if patch else None,\n        needs_confirmation=[\"Reproduce the failure and rerun the suite after any change.\"],\n    )\n"
+  }
+}

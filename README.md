@@ -2,9 +2,9 @@
 
 Turn a failing test log into a report with the failed test, source location, likely cause and next check.
 
-[한국어](README.ko.md) · [Sample HTML report](docs/report-demo.html) · [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
+[Try the live demo](https://homesweetlove.github.io/test-failure-triage-agent/play/) · [한국어](README.ko.md) · [Sample HTML report](docs/report-demo.html) · [Trace viewer](https://homesweetlove.github.io/test-failure-triage-agent/)
 
-**Production readiness — alpha (0.5.0, unreleased).** Use read-only analysis with human review while evaluating the tool. Production use remains unverified. There is no v1 tag and v1.0.0 has not been released. The Action and Python package have not been published to Marketplace or PyPI. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. A [local model pilot](docs/ADVICE.md) exercised optional advice. [PR comment creation and updates](docs/PR_COMMENT_VERIFICATION.md) passed on GitHub. External model calls remain unverified.
+**Version 1.0.0.** Use read-only analysis with human review. Production use remains unverified. Marketplace and PyPI publication are pending. [Offline tests](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708519) and the [mock Action self-test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52178708370) passed on GitHub-hosted runners. A [local model pilot](docs/ADVICE.md) exercised optional advice. [PR comment creation and updates](docs/PR_COMMENT_VERIFICATION.md) passed on GitHub. External model calls remain unverified.
 
 ## 30-second quick start
 
