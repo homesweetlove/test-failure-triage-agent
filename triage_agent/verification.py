@@ -24,8 +24,11 @@ class VerificationPolicy:
     max_changed_lines: int = 200
     max_attempts: int = 3
     timeout: float = 120
+    bwrap: bool = False
 
     def __post_init__(self):
+        if type(self.bwrap) is not bool or (self.bwrap and self.trusted_local):
+            raise ValueError("Choose one execution mode")
         for limit in (self.max_files, self.max_changed_lines, self.max_attempts):
             if type(limit) is not int or limit < 0:
                 raise ValueError("Expected nonnegative integer limits")
@@ -39,7 +42,7 @@ def detect_sandbox():
 
 def isolation_status(policy):
     # Discovery alone does not establish a usable or enforced sandbox.
-    return dict(analysis_only=policy.trusted_local is not True, sandbox_detected=detect_sandbox(),
+    return dict(analysis_only=policy.trusted_local is not True and not policy.bwrap, sandbox_detected=detect_sandbox(),
                 sandboxed=False, network_isolated=False)
 
 
@@ -107,7 +110,26 @@ def _ignore(directory, names):
             or n.startswith(".env.") or (Path(directory) / n).is_symlink()]
 
 
-def _pytest(work, timeout, target=None):
+def _wrap(work, command):
+    binary = shutil.which("bwrap")
+    if not binary:
+        raise ValueError("bwrap unavailable, refusing local fallback")
+    args = [binary, "--unshare-all", "--die-with-parent", "--new-session",
+            "--cap-drop", "ALL", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp"]
+    roots = {"/usr", "/lib", "/lib64", "/bin", sys.base_prefix, sys.prefix}
+    for root in sorted(roots):
+        if Path(root).resolve() == Path("/"):
+            raise ValueError("Unsafe runtime prefix")
+        if Path(root).is_dir():
+            args.extend(["--ro-bind", root, root])
+    # No shell. The marker distinguishes setup failure from pytest exit code 1.
+    bootstrap = ("import sys,runpy; print('TRIAGE_BWRAP_READY',flush=True); "
+                 "sys.path.insert(0,'/work'); runpy.run_module('pytest',run_name='__main__')")
+    return args + ["--bind", str(work), "/work", "--chdir", "/work", "--",
+                   sys.executable, "-I", "-c", bootstrap, *command[3:]]
+
+
+def _pytest(work, timeout, target=None, *, bwrap=False):
     from .tools import parse_failure_log
 
     env = {k: v for k, v in os.environ.items() if k.upper() in
@@ -121,6 +143,9 @@ def _pytest(work, timeout, target=None):
                 or not (work / path).resolve().is_relative_to(work.resolve())):
             return dict(passed=False, reason="unsafe test target")
         command.extend(["--", target])
+    if bwrap:
+        command = _wrap(work, command)
+        env = dict(PATH="/usr/bin:/bin", HOME="/tmp", LANG="C.UTF-8", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
     try:
         with tempfile.TemporaryFile() as output:
             proc = subprocess.run(command, cwd=work, stdout=output, stderr=subprocess.DEVNULL,
@@ -133,8 +158,11 @@ def _pytest(work, timeout, target=None):
     except subprocess.TimeoutExpired:
         return dict(passed=False, reason="pytest timed out")
     lines = stdout.splitlines()
+    if bwrap and (not lines or lines.pop(0) != "TRIAGE_BWRAP_READY"):
+        return dict(passed=False, reason="bwrap setup failed, refusing local fallback")
     passed = [s[7:].strip().replace("\\", "/") for s in lines if s.startswith("PASSED ")]
     return dict(passed=proc.returncode == 0, exit_code=proc.returncode,
+                sandboxed=bwrap, network_isolated=bwrap,
                 summary=mask_secrets((lines or [""])[-1]), passed_tests=passed,
                 failed_tests=parse_failure_log(stdout)["failed_tests"])
 
@@ -155,11 +183,11 @@ def run_in_copy(repo, policy, patch=None, target=None):
                 _apply(work, patch, policy)
                 out["applied"] = True
             if target:
-                focused = _pytest(work, policy.timeout, target)
+                focused = _pytest(work, policy.timeout, target, bwrap=policy.bwrap)
                 out["focused"] = focused
                 if not focused["passed"] or target not in focused["passed_tests"]:
                     return dict(out, reason=focused.get("reason", "target did not explicitly pass"))
-            return dict(out, **_pytest(work, policy.timeout))
+            return dict(out, **_pytest(work, policy.timeout, bwrap=policy.bwrap))
     except (ToolError, ValueError, SyntaxError, OSError, RecursionError) as exc:
         return dict(out, reason=mask_secrets(str(exc)))
 

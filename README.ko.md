@@ -107,6 +107,9 @@ triage-agent --repo ./my-project --log ./pytest.log --out ./local-results
 triage-agent --repo ./my-project --log ./pytest.log --out ./local-results --trusted-local --max-fix-attempts 3
 ```
 
+Linux에서 `triage-agent --demo --bwrap`을 실행하거나 `--trusted-local` 대신 `--bwrap`을 지정하면 임시 복사본에서 네트워크와 프로세스를 격리해 pytest를 실행합니다. 격리 설정에 실패하면 검증을 중단합니다. [보안 한계](SECURITY.md)를 확인하고 일회용 환경에서 신뢰하는 코드만 실행하세요.
+
+
 `result_fixed.json`과 `spans_fixed.jsonl`을 확인하세요. 단일 실행은 수정이 검증되면 0, 분석 전용 등 그 외에는 1을 반환합니다. pytest 요약에 실패한 테스트 ID가 하나여야 하며 원본에서 실패가 재현되어야 합니다. 수정 후 해당 테스트가 개별 및 전체 실행에서 명시적으로 통과하고, 기존 통과 항목을 유지한 채 전체 테스트가 성공해야 합니다. 수정은 임시 복사본에만 적용합니다.
 
 ## 모델 제공자
@@ -152,6 +155,8 @@ pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 �
 ### 공개 이슈 200건 추가 평가
 
 [추가 평가](benchmark_real/field/README.md)에서 기존 표본과 겹치지 않는 저장소 200곳의 이슈를 분석했습니다. 규칙 파서와 AI가 임시로 붙인 분류의 일치율은 수정 전후 모두 **171/200(85.5%)**였습니다. 이 표본은 출처·해시·분류 결과만 배포합니다. 수정 후 기존 두 표본의 일치 건수는 각각 **81/93**, **31/35**였습니다.
+
+[후속 평가](benchmark_real/field/README.md)에서 기존 199건은 170건에서 178건으로, 새 50건은 42건에서 43건으로 일치 건수가 늘었습니다.
 
 ### 독립 평가용 실제 로그 35건 (holdout2)
 

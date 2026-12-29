@@ -105,6 +105,9 @@ triage-agent --repo ./my-project --log ./pytest.log --out ./local-results
 triage-agent --repo ./my-project --log ./pytest.log --out ./local-results --trusted-local --max-fix-attempts 3
 ```
 
+On Linux, add `--bwrap` to `triage-agent --demo` or replace `--trusted-local` with it. Each pytest run requires bubblewrap, separate network and process namespaces and a temporary project copy. Setup failure stops verification. Use trusted code on a disposable host. See [limits](SECURITY.md).
+
+
 Inspect `result_fixed.json` and `spans_fixed.jsonl`. A single agent run returns 0 for a verified fix and 1 otherwise, including analysis only. Verification requires one failing pytest ID in the summary, a fresh baseline reproducing it, explicit focused and full-suite passes for that test, and a successful full run retaining prior passes. Changes stay in temporary copies.
 
 ## Providers
@@ -150,6 +153,8 @@ The [2026-12-28 license audit](benchmark_real/README.md) removed 12 log excerpts
 ### Public issue panel · 200 additional cases
 
 [Field replay](benchmark_real/field/README.md) covers 200 new repositories. Rules matched **171/200 (85.5%)** provisional AI labels both before and after the parser fix. Only metadata and predictions are distributed for this panel. Replaying the earlier sets with the patch gave **81/93** and **31/35**.
+
+[Follow-up](benchmark_real/field/README.md) · 170 → 178/199 (reused), 42 → 43/50 (new).
 
 ### Independent holdout2 · 35 real logs
 

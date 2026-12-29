@@ -1,0 +1,31 @@
+name: Isolated pytest
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: |
+          if ! command -v bwrap; then
+            sudo apt-get update -qq
+            sudo apt-get install -y bubblewrap
+          fi
+          python -m pip install -e .
+          python -m triage_agent --demo --bwrap --out "$RUNNER_TEMP/isolated"
+          python - <<'PY'
+          import json, os, pathlib
+          report = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "isolated/comparison.json").read_text())
+          result = report["scenarios"]["fixed"]["verification"]
+          assert result["verified"] and result["baseline"]["exit_code"] == 1
+          for run in [result["baseline"], result["focused"], result]:
+              assert run["sandboxed"] and run["network_isolated"]
+          PY
+          git diff --exit-code -- examples/sample_repo

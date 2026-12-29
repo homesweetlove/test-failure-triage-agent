@@ -45,3 +45,26 @@ def test_replay_excludes_missing_and_edited_issues(tmp_path, capsys):
     rows = [dict(row, url=url) for url in "abc"]
     assert replay(rows, {"00-go": "unused"}, tmp_path) == 1
     assert "matched=1/3 missing=1 drift=1 agreement=1/1" in capsys.readouterr().out
+
+
+def test_followup_panels():
+    def read(name):
+        with (HERE / name).open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    original = {r["url"]: r for r in read("cases.csv")}
+    seen = previous() | {"/".join(url.split("/")[3:5]).lower() for url in original}
+    for name, size, expected in (("reuse.csv", 199, [170, 178]), ("fresh.csv", 50, [42, 43])):
+        rows = read(name)
+        assert len(rows) == len({r["sha256"] for r in rows}) == size
+        for r in rows:
+            if name == "reuse.csv":
+                old = original[r["url"]]
+                assert all(r[k] == old[k] for k in ("reference", "sha256", "query", "source"))
+                assert r["baseline"] == old["candidate"]
+            else:
+                repo = "/".join(r["url"].split("/")[3:5]).lower()
+                assert repo not in seen
+                seen.add(repo)
+            assert all(r[k] in CATEGORIES for k in ("baseline", "candidate", "reference"))
+        assert [sum(r[k] == r["reference"] for r in rows) for k in ("baseline", "candidate")] == expected

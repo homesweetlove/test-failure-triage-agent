@@ -41,3 +41,5 @@ jobs:
 ```
 
 This example assumes the repository is owned by an individual. Never run an untrusted PR checkout with write access. Keep comments opt-in. The default workflows retain read-only permissions.
+
+On 2026-12-29 a [second smoke test](https://github.com/homesweetlove/test-failure-triage-agent/actions/runs/52416505443) posted the [pytest report](https://github.com/homesweetlove/test-failure-triage-agent/pull/11#issuecomment-8169064655) from pinned commit 3d50552. PR #11 was closed without merging.
