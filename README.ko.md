@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="./README.md">English</a> |
+  <strong>한국어</strong> |
+  <a href="./README.ja.md">日本語</a> |
+  <a href="./README.zh-CN.md">简体中文</a> |
+  <a href="./README.es.md">Español</a> |
+  <a href="./README.de.md">Deutsch</a> |
+  <a href="./README.fr.md">Français</a>
+</p>
+
 # Test Failure Triage Agent
 
 테스트 로그에서 실패한 테스트와 소스 위치, 추정 원인, 다음 확인 사항을 정리해 보고서로 만듭니다.
@@ -146,25 +156,25 @@ pytest, unittest, Jest, Vitest, cargo test, go test 예제 로그로 분석을 �
 
 ### 원본 실제 로그 105건
 
-[원본 오류 분석](benchmark_real/ERROR_ANALYSIS.md)에서 규칙 기반 정확도는 **83.8% (88/105)**였습니다. 개발용은 90.6% (48/53), 별도로 보관한 평가용은 76.9% (40/52)였습니다. 저장소 단위로 두 집합을 나누고 규칙 조정에는 개발용만 사용했습니다. 공개 이슈에서 선별한 실패 로그라 통과 로그의 오탐률은 알 수 없습니다. `environment_mismatch` 사례도 없습니다.
+[원본 오류 분석](benchmark_real/ERROR_ANALYSIS.md)에서 규칙 기반 정확도는 <strong>83.8% (88/105)</strong>였습니다. 개발용은 90.6% (48/53), 별도로 보관한 평가용은 76.9% (40/52)였습니다. 저장소 단위로 두 집합을 나누고 규칙 조정에는 개발용만 사용했습니다. 공개 이슈에서 선별한 실패 로그라 통과 로그의 오탐률은 알 수 없습니다. `environment_mismatch` 사례도 없습니다.
 
 ### 공개 배포용 실제 로그 93건
 
-[2026-12-28 라이선스 검토](benchmark_real/README.md)에서 12건은 로그 본문을 제외하고 메타데이터와 정답만 남겼습니다. [현재 결과](benchmark_real/RESULTS.md)에서 규칙 기반 정확도는 **86.0% (80/93)**였습니다. 규칙에 mock을 추가해도 정확도는 같았습니다. **평가 대상과 분모가 달라 원본과 직접 비교할 수 없습니다.** `python3 benchmark_real/evaluate.py`는 본문이 있는 93건만 오프라인에서 평가합니다.
+[2026-12-28 라이선스 검토](benchmark_real/README.md)에서 12건은 로그 본문을 제외하고 메타데이터와 정답만 남겼습니다. [현재 결과](benchmark_real/RESULTS.md)에서 규칙 기반 정확도는 <strong>86.0% (80/93)</strong>였습니다. 규칙에 mock을 추가해도 정확도는 같았습니다. **평가 대상과 분모가 달라 원본과 직접 비교할 수 없습니다.** `python3 benchmark_real/evaluate.py`는 본문이 있는 93건만 오프라인에서 평가합니다.
 
 ### 공개 이슈 200건 추가 평가
 
-[추가 평가](benchmark_real/field/README.md)에서 기존 표본과 겹치지 않는 저장소 200곳의 이슈를 분석했습니다. 규칙 파서와 AI가 임시로 붙인 분류의 일치율은 수정 전후 모두 **171/200(85.5%)**였습니다. 이 표본은 출처·해시·분류 결과만 배포합니다. 수정 후 기존 두 표본의 일치 건수는 각각 **81/93**, **31/35**였습니다.
+[추가 평가](benchmark_real/field/README.md)에서 기존 표본과 겹치지 않는 저장소 200곳의 이슈를 분석했습니다. 규칙 파서와 AI가 임시로 붙인 분류의 일치율은 수정 전후 모두 <strong>171/200(85.5%)</strong>였습니다. 이 표본은 출처·해시·분류 결과만 배포합니다. 수정 후 기존 두 표본의 일치 건수는 각각 **81/93**, **31/35**였습니다.
 
 [후속 평가](benchmark_real/field/README.md)에서 기존 199건은 170건에서 178건으로, 새 50건은 42건에서 43건으로 일치 건수가 늘었습니다.
 
 ### 독립 평가용 실제 로그 35건 (holdout2)
 
-[holdout2](benchmark_real/holdout2/README.md)는 허용적 라이선스를 적용한 저장소의 2019–2021년 이슈에서 수집했습니다. 원본과 겹치는 저장소나 이슈 URL은 없습니다. 이 자료로 조정하지 않은 규칙의 정확도는 **88.6% (31/35)**였고, 구체적인 범주를 잘못 지정한 비율은 **11.4% (4/35)**였습니다. 표본이 작고 `resource_exhaustion`, `configuration_error`, `environment_mismatch`는 각각 0건입니다.
+[holdout2](benchmark_real/holdout2/README.md)는 허용적 라이선스를 적용한 저장소의 2019–2021년 이슈에서 수집했습니다. 원본과 겹치는 저장소나 이슈 URL은 없습니다. 이 자료로 조정하지 않은 규칙의 정확도는 <strong>88.6% (31/35)</strong>였고, 구체적인 범주를 잘못 지정한 비율은 <strong>11.4% (4/35)</strong>였습니다. 표본이 작고 `resource_exhaustion`, `configuration_error`, `environment_mismatch`는 각각 0건입니다.
 
 ### 별도 합성 로그 54건
 
-[합성 로그 결과](benchmark/RESULTS.md)에서 개발용과 평가용은 각각 실패 26건과 통과 1건입니다. 규칙만 사용하거나 mock을 추가한 경우 모두 각 집합에서 실패 범주 정확도가 **96.2% (25/26)**였습니다. mock으로 패치를 검증한 예제는 1건뿐이므로 일반적인 수정 성공률은 알 수 없습니다.
+[합성 로그 결과](benchmark/RESULTS.md)에서 개발용과 평가용은 각각 실패 26건과 통과 1건입니다. 규칙만 사용하거나 mock을 추가한 경우 모두 각 집합에서 실패 범주 정확도가 <strong>96.2% (25/26)</strong>였습니다. mock으로 패치를 검증한 예제는 1건뿐이므로 일반적인 수정 성공률은 알 수 없습니다.
 
 `python scripts/run_benchmark.py --trusted-local`은 포함된 Python 예제를 실행합니다. 분석만 하려면 플래그를 빼세요.
 
